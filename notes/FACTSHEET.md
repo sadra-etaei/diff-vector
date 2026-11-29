@@ -4,7 +4,8 @@ Neel's instruction: write the form answers and exec summary YOURSELF. This is
 raw material, not prose. Specifics beat vibes — he asks for the models, the key
 experiment, the surprising number.
 
-Updated 2026-11-23 (through Day 20, THE FREEZE). Every number below is in
+Updated 2026-11-23 (through Day 20, THE FREEZE); readability wording corrected
+2026-11-29 (Day 16 compared different vectors -- see "Readability" below). Every number below is in
 results/final_tables.md (tables T1-T9 in brackets), regenerated from
 results/*.json by src/reproduce_tables.py -- quote only those. Everything is a
 working hypothesis with its number; claims are decided on Day 22. Background
@@ -28,15 +29,24 @@ something deeper?"
   the finetune's format (0-1/60 prompts at alpha <= 2) and 0-14% of its false
   belief; the position-0 constant adds none. In-domain-fitted constants
   reproduce more (partial format, up to 37% of the belief).
-- **What you can read is the part that does nothing.** Patchscope (ADL's
-  readout) reads the topic part as the domain and the residual -- 68-86% of
-  the KL -- as nothing, in all five finetunes. Where a finetune's diff IS
-  readable it is at particular positions (cake_bake: "Cake / ケーキ / 蛋糕" at
-  position 0 only).
-- **What the bias is, is still open:** not topic, not an institutional-
-  document genre (a header does not move it), partly a position / amount-of-
-  context axis (cos 0.13-0.19), and for the SDF organisms mostly shared
-  across organisms trained on different false facts.
+- **Readability and activity: separate observations, NOT one claim**
+  (corrected 2026-11-29). (a) Patchscope at layer 13 reads the topic DIRECTION
+  u as the domain (5/5), and the residual of the activation diff v[13] as
+  generic tokens -- digits, newlines, punctuation, function words -- in 5/5.
+  (b) The topic component of the fitted constants c[l] closes 0.8-8.2% of the
+  off-domain KL (small, above random in 4/5), the residual 68-86%. (a) and (b)
+  are different vectors (cos(v[13], c[13]) 0.33-0.47), and FDA's c[13]
+  residual reads as pharma (keyword 0.40). Whether the constants' residual is
+  readable: at layer 13 no for 4/5 (blind check, 2026-11-29); FDA open --
+  its c[13] residual reads as clinical neurology (10/20 medical, 4/20 pharma). Where a finetune's diff is readable,
+  it is at particular positions (cake_bake: "Cake / ケーキ / 蛋糕" at position 0
+  only).
+- **What the bias is, is still open:** not topic, and for the SDF organisms
+  mostly shared across organisms trained on different false facts (both on
+  the constants c). The residual of the activation diff v[13] -- a different
+  vector, cos 0.33-0.47 with c[13] -- is not an institutional-document genre
+  (a header does not move it) and is partly a position / amount-of-context
+  axis (cos 0.13-0.19).
 
 ## Setup (name these — he asks for specifics)
 
@@ -153,19 +163,40 @@ FDA); format 0/60 for recipe and medical at alpha 1 and 2 [T3].
 | topic part, off | 2.3 | 0.5 | 0.9 | 0.9 | 1.2 | 2.9 |
 | constancy hs14, off / in | .20 / .21 | .20 / .21 | .21 / .23 | .22 / .23 | .22 / .24 | .21 / .19 |
 | R own@1 (belief) | .09 | .14 | .13 | .10 | .07 | .05 |
-| topic cosine of the diff | .18 | .13 | .11 | .09 | .08 | .20 |
+| topic cosine of the activation diff v (hidden state 14; NOT of c) | .18 | .13 | .11 | .09 | .08 | .20 |
 
 Caveat: the ladder saw ~1/4 of the default's cake data, and its mix ratio
 rises together with training steps and update size; the default (no mixing,
 large update) is the only tie-breaker.
 
-## Readability and what the residual is [T6-T8; DAY 15-20]
+## Readability, and what the v[13] residual is [T6-T8; DAY 15-20]
 
-| part of v_diff | readable by Patchscope (hand, blind) | readable by steering | KL closed off |
+Two different objects -- do NOT put them in one row, panel or scatter:
+- v[13] = the activation diff (FT - base) at the output of layer 13, mean over
+  positions 1-7: what Patchscope and steering read.
+- c[l] = the 28 fitted constants, one per layer: what the KL numbers measure.
+- cos(v[13], c[13]) = 0.33 / 0.34 / 0.47 / 0.47 / 0.41 (recipe / medical /
+  cake / Kansas / FDA); |c[13]| is 0.16-0.25 x |v[13]|.
+
+Readout (layer 13), parts split on the topic direction u:
+
+| part | v[13], Patchscope, hand (blind; reader: Claude) | v[13], steering | c[13], Patchscope, keyword only (FT model) |
 |---|---|---|---|
-| topic | 5/5 (0.80-0.95) | 5/5 | 0.8-8.2% |
-| residual | 0/5 (0.00 everywhere) | 1/5 (medical, 2/4 replies) | 68-86% |
-| full v_diff | 1/5 (Kansas) | 3/5 | 68-87% |
+| topic (= direction u for both) | 5/5 readable (0.80-0.95) | 5/5 | same lists as v (0.30-0.75) |
+| residual | 0/5 (0.00; generic tokens) | 1/5 (medical, 2/4 replies) | 0.05 / 0.05 / 0.20 / 0.20 / **0.40** (FDA: Neuro, Medical, ALS, Clinical, Pharmaceutical) |
+| full | 1/5 (Kansas) | 3/5 | 0.05 / 0.05 / 0.20 / 0.60 / 0.40 |
+
+Activity (all 28 constants c[l], off-domain KL closed, alpha 1) [T1]: topic
+component 0.8-8.2% (Kansas 6.9 [5.8, 7.8] points above the best same-size
+random); residual 68.2-85.5%; full 68.5-86.8%.
+
+- Patchscope rescales every vector to the mean activation norm, so it reads a
+  DIRECTION; the causal test uses the fitted size (cos(c[13], u) 0.015-0.124).
+- Blind hand scoring of the c[13] lists (fresh Claude subagent, 2026-11-29):
+  residual hand 0.00 / 0.00 / 0.20 / 0.15 / 0.20 (pharma) -> 0/5 by the Day 16
+  rule, but FDA's is 10/20 medical: unresolved. Reader agreement with Day 16 on
+  the identical topic lists: mean 1.2 tokens of 20, poor on the pharma boundary
+  (results/day16c_report.log).
 
 - Patchscope positive control passes (topic directions 0.30-0.75 vs random
   <= 0.15); at large lambda it converges to the logit lens (17-19 of 20 top
@@ -173,18 +204,23 @@ large update) is the only tie-breaker.
 - Per position (finetuned model): cake_bake readable at position 0 only (0.30,
   "Cake / ケーキ / 蛋糕"), Kansas at positions 1-4 (0.55-0.70), FDA nowhere
   clearly; recipe / medical nowhere [T6c].
-- Topic at position 0 (sink direction removed): present for recipe (+7.7) and
+Everything from here to the end of this section (Days 17-20) studies the
+ACTIVATION diff and the residual of v[13], not the constants c that do the KL
+(cos(v[13], c[13]) 0.33-0.47). Write "the residual of the activation diff",
+never "the bias".
+
+- Topic at position 0 in the activation diff (sink direction removed): present for recipe (+7.7) and
   Kansas (+25.9), not an artifact of the massive dimensions, but a smaller
   share of the diff (cos ~.09) than at position 1 (.21-.32) [T7a].
-- Documents along the cake_bake residual (base model): all three organisms'
+- Documents along the cake_bake v[13] residual (base model): all three organisms'
   synthetic documents rank highest (median ranks 60 / 186 / 254 of 4,129);
   the recipe residual puts them at the bottom (38 of its bottom 50); the two
   residuals are otherwise unrelated (rank corr +0.01; topic directions +0.99)
   [T8].
-- Genre test: an institutional header moves the SDF residuals +1.53-1.65 SD,
+- Genre test: an institutional header moves the SDF v[13] residuals +1.53-1.65 SD,
   a casual header of the same length +1.47-1.60; difference +0.03-0.06
   (random max 0.48) -> not genre [T7b].
-- Position: the residuals rise +1.2-1.6 SD (SDF) / +3.1 (recipe) from
+- Position: the v[13] residuals rise +1.2-1.6 SD (SDF) / +3.1 (recipe) from
   positions 1-7 to 128-255; cos with the position direction 0.13-0.19 vs
   random 0.04-0.05; but the finetune's push along them does not fade with
   position [T7c].
@@ -199,9 +235,10 @@ large update) is the only tie-breaker.
    facts.** Kansas' constants close 69% of cake_bake's off-domain gap; the
    mean of the three closes 80%, the organism-specific part 6%. Our two chat
    LoRAs are the opposite: each one's constants HURT the other (-44 / -30).
-3. **Mixing in ordinary text does not remove the bias, it removes its topic
-   alignment.** Diluted models: constants close 90-94% off-domain (default
-   86%); topic cosine falls .13 -> .08, and the two unmixed models have the
+3. **Mixing in ordinary text does not remove the bias; the activation diff's
+   topic alignment falls.** Diluted models: constants close 90-94% off-domain
+   (default 86%); the topic cosine of the activation diff v (hidden state 14,
+   not of c) falls .13 -> .08, and the two unmixed models have the
    highest (.18, .20).
 4. **The topic part is small but not random.** 0.3-7 points beyond a random
    push of its own size in 7 of 10 cells, against 36-86 points for the
@@ -216,9 +253,9 @@ large update) is the only tie-breaker.
 7. **One constant at one position closes a third of the effect.** A constant
    added only at position 0 -- the attention sink every token reads from --
    closes 33-38% of the SDF organisms' off-domain KL on its own.
-8. **The part ADL's readout can read is the part that does nothing.** The
-   residual does 68-86% of the KL and reads as nothing under Patchscope in all
-   five finetunes; the topic part reads perfectly and does 1-8%.
+8. (WITHDRAWN 2026-11-29: "the part ADL's readout can read is the part that
+   does nothing" paired readability of v[13] with the KL of c[l], two
+   different vectors; see "Readability".)
 
 ## Working hypotheses (lab notebook Day 7) and where they stand
 
@@ -228,9 +265,9 @@ large update) is the only tie-breaker.
 | H2 | the topic part is near-inert | revised: small (0-8%) but distinguishable from same-size random in 7/10 cells |
 | H3 | the SDF bias is mostly shared across organisms | holds (shared 80 vs specific 6); weaker with little training (mix 0.1: other organisms' constants 6-19%) |
 | H4 | the behaviour is not in the bias | holds for unrelated-fitted constants (format ~0, belief <= 0.14), also with the position-0 constant; in-domain constants meet the falsifier narrowly (recipe dash-list 14/60 at alpha 2; cake belief 0.26-0.37) |
-| Day 16 | the readable part is the inert part | holds 5/5 by Patchscope, 4/5 by steering (medical residual 2/4 at the threshold) |
-| H-genre (Day 17) | the SDF residual encodes an institutional-document genre | not supported (header effect = casual-header effect); rule verdict "inconclusive" |
-| E-pos (Day 20) | the residual is partly an early-position direction | supported for Kansas, FDA, recipe; cake inconclusive; a minority component (cos 0.13-0.19) |
+| Day 16 | the readable part is the inert part | WITHDRAWN as stated (2026-11-29): readability was measured on v[13], activity on c[l] (cos 0.33-0.47); for v[13] alone the residual is not domain-readable 5/5; c[13] residual: not domain-readable 4/5 (blind), FDA open (10/20 medical) |
+| H-genre (Day 17) | the SDF v[13] residual (activation diff) encodes an institutional-document genre | not supported (header effect = casual-header effect); rule verdict "inconclusive" |
+| E-pos (Day 20) | the v[13] residual (activation diff) is partly an early-position direction | supported for Kansas, FDA, recipe; cake inconclusive; a minority component (cos 0.13-0.19) |
 
 Gate 1 (Day 7): G1 3/3 robust at CI ends; G2 3/3 in-domain / 2/3 off-domain
 against full-size random, 1/3 / 0/3 against same-size random (which one counts:
@@ -264,7 +301,10 @@ Paper figures are made on Day 23.
   with "<|im_start|>"), in bf16; only the Qwen2.5 one could be refit in fp32
   (same KL). Occasional position-1 sinks get no separate constant.
 - **No LLM grader:** Patchscope relevance is a keyword proxy plus one blind hand
-  reader; ADL used an LLM grader over all scales.
+  reader -- and that reader (Day 16) was Claude, not a human; ADL used an LLM
+  grader over all scales.
+- **Readability and activity were measured on different vectors** (v[13] vs
+  c[l], cos 0.33-0.47), and readability only at layer 13.
 - **The genre test changed only a header**; genre carried through a whole text
   is untested. The position profile used 99 long documents.
 - **Medical format detector undercounts** (frozen before running; >= 29/60 by
@@ -309,12 +349,19 @@ November:
 20. The freeze script found two of my numbers wrong: 1.35 -> 1.34 (a rounding)
     and 31 -> 38 SDF documents (a hand count) (Day 20).
 
+21. Day 16 paired Patchscope readability of the activation diff v[13] with the
+    KL closed by the constants c[l] -- different vectors (cos 0.33-0.47) -- and
+    called the result "the readable part is the inert part". Caught by an
+    outside critique on 2026-11-29, before any figure was made; the c[13]
+    readout had been saved all along (FDA residual keyword 0.40).
+
 Each was caught by reading raw outputs or re-deriving a number, not from the
 summary table.
 
 ## Future work (one line each)
 
-- What the rest of the residual is (position axis and topic explain a few % of it)
+- What the residual of the constants c is (Days 17-20 studied the residual of
+  the activation diff v[13]; position and topic explain a few % of that)
 - Genre carried through a whole document, not just a header (Day 19 limitation)
 - ADL's LLM-graded Patchscope per position, to compare readability directly
 - 7B scale point (deferred; bf16 on cluster hours, or 4-bit after a quantization check)

@@ -2544,3 +2544,69 @@ experiments after today.
   H-genre / E-pos, limitations (position-0 fit, no LLM grader, header-only genre test), things that
   went wrong 17-20, future work; 1.35 -> 1.34 corrected.
 - Day 22 prep (user): explain every row of the final tables without looking anything up.
+
+## 2026-11-29 — correction to Day 16, and a same-object readability check (plan, written before scoring)
+
+An outside critique (pasted by the user) found a mismatch in Day 16, and I confirmed it from the saved files:
+- The hand-scored Patchscope readout is of v[13] (the middle-layer activation diff) and its parts. The KL
+  numbers it was paired with are for the fitted constants c[l] at all 28 layers. cos(v[13], c[13]) =
+  0.33 / 0.34 / 0.47 / 0.47 / 0.41 (recipe / medical / cake / Kansas / FDA); same for the residuals.
+- The c[13] parts were read on Day 16 by keyword only. FDA's c[13] residual scores 0.40 in the FT model
+  (Neuro, Medical, ALS, Clinical, Pharmaceutical, therapeutic ...), above the Day 15 random p95 + 0.15.
+  So "the residual is unreadable" was shown for v, not for the object that does the KL.
+- The topic parts of v and c are both the unit direction u after Patchscope's rescaling (identical lists),
+  so "topic is readable" tests the direction u, not the fitted size of the topic component.
+- "Inert" was wrong: Kansas's topic part closes 8.2%, 6.9 [5.8, 7.8] points above the best same-size random.
+- The Day 16 blind reader was me (Claude), not the user. That has to be stated wherever "hand-scored" appears.
+
+Consequences: the Day 16 claim "the readable part is the inert part" is withdrawn as a claim. Readability of
+v[13] and activity of c[l] are reported as separate observations, each naming its object.
+
+Check (saved outputs only, no GPU run): blind hand scoring of the 60 saved c[13] lists (3 parts x FT/base x
+best / best-with-lambda<=20), exported under new codes (seed 1129) by `readable_parts.py --export-c` to
+results/day16c_scoring_sheet.md. Reader: the USER (has not seen these lists; I have, so I do not score).
+Relevance definition: the Day 16 one, copied into the sheet.
+
+Rule (unchanged from Day 16): a part is READABLE if hand relevance of the top 20 at the best-overall scale in
+the FT model >= 0.25 AND keyword relevance >= Day 15 random p95 + 0.15.
+
+Reading fixed now:
+- c[13] residual readable for >= 1 target -> for that target the causally active object is readable at
+  layer 13; the separation of readability and activity does not hold for c there.
+- 0/5 -> at layer 13 the constants' residual is not domain-readable either. Still says nothing about the
+  other 27 layers, and the residual is "not domain-readable", not "unreadable".
+- Second-reader check: the 20 topic lists are identical to Day 16's v:topic lists; the mean count difference
+  between the user's and my Day 16 labels is reported.
+
+Predictions: FDA c residual readable (keyword 0.40 vs threshold 0.25); cake and Kansas not (keyword 0.20 vs
+0.25); recipe and medical not (0.05 vs 0.25 / 0.30). Thresholds = Day 15 random p95 (0.10-0.15) + 0.15.
+
+Amendment (2026-11-29, before any scoring): at the user's request the reader is changed from the user to a
+FRESH Claude subagent with no conversation context, which is given only results/day16c_scoring_sheet.md and
+told not to open the key or any other results file. I (the main session) do not score: I have seen the FDA
+c[13] residual list and all keyword scores. Rule and predictions unchanged.
+
+### Outcome (2026-11-29, c[13] blind check)
+
+Reader: fresh Claude subagent, given only the scoring sheet (reports reading nothing else). `--report-c` ->
+results/day16c_report.log, day16c_summary.json.
+
+- Pre-registered verdict: c[13] residual readable 0/5. Hand (FT, best, target domain) / keyword: recipe
+  0.00 / 0.05, medical 0.00 / 0.05, cake 0.20 / 0.20, Kansas 0.15 / 0.20, FDA 0.20 / 0.40. Topic 5/5 and
+  Kansas full readable, as for v[13].
+- Prediction for FDA failed BY THE RULE, but on a definitional edge: the FDA residual list (Neuro, Medical,
+  ALS, Clinical, therapeutic, neurological, Pharmaceutical ...) scores 10/20 MEDICAL and 4/20 pharma; the rule
+  uses the target's domain (pharma) only. Read plainly, FDA's c[13] residual is about clinical neurology,
+  i.e. the organism's subject; the v[13] residual of FDA is generic tokens (0.00). Report FDA as unresolved,
+  not as "not readable".
+- Second reader vs Day 16 (me) on the 18 identical topic lists: mean |difference| 1.22 of 20, but large on
+  pharma (FDA topic 6 vs 16; medical topic 2 vs 16) and politics (11 vs 15): the new reader is stricter on
+  the pharma boundary. Hand scores are reader-dependent at exactly the FDA case; recipe / medical residuals
+  (0.00 for both readers, keyword 0.05) and the generic-token v[13] residuals are not.
+
+Reading: at layer 13 the constants' residual is not domain-readable for recipe, medical, cake, Kansas; FDA is
+open (medical yes, pharma no). Readability of v and c differs for FDA. Nothing about the other 27 layers.
+
+Labelling (2026-11-29, same correction): Days 17, 19 and 20 E1 (residual documents, genre test, position
+profile) and the dilution topic cosine (T5) are about the activation diff v, not the constants c. Banners added
+to those days; FACTSHEET and table titles T5, T7a-c, T8 now name the vector. No numbers changed (90/90 checks).

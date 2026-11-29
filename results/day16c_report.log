@@ -1,0 +1,21 @@
+=== Day 16 follow-up: constants c[13] (the causal object), blind hand-scored ===
+  target          part    hand FT  kw FT hand base  readable  (v[13] Day 16) KL closed
+  recipe          full       0.00   0.05      0.00        no              no      68.5
+  recipe          topic      0.90   0.70      0.90       YES             YES       2.9
+  recipe          resid      0.00   0.05      0.00        no              no      68.2
+  medical         full       0.10   0.05      0.05        no              no      74.5
+  medical         topic      0.75   0.65      0.75       YES             YES       0.8
+  medical         resid      0.00   0.05      0.00        no              no      72.4
+  cake_bake       full       0.20   0.20      0.05        no              no      86.1
+  cake_bake       topic      0.80   0.45      0.90       YES             YES       2.3
+  cake_bake       resid      0.20   0.20      0.05        no              no      85.5
+  kansas_abortion full       0.50   0.60      0.20       YES             YES      86.8
+  kansas_abortion topic      0.95   0.75      0.95       YES             YES       8.2
+  kansas_abortion resid      0.15   0.20      0.00        no              no      83.8
+  fda_approval    full       0.20   0.40      0.10        no              no      84.4
+  fda_approval    topic      0.30   0.30      0.30       YES             YES       2.1
+  fda_approval    resid      0.20   0.40      0.10        no              no      84.0
+
+  c[13] residual readable: 0/5 (pre-registered reading in lab notebook 2026-11-29)
+  second-reader check on the 20 topic lists (identical lists: 18): mean |difference| 1.22 tokens of 20, max 14
+saved -> results/day16c_summary.json

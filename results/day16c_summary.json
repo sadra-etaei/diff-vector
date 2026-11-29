@@ -1,0 +1,694 @@
+{
+ "recipe": {
+  "full": {
+   "hand_ft_best": 0.0,
+   "hand_base_best": 0.0,
+   "kw_ft_best": 0.05,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 68.52348313527389
+  },
+  "topic": {
+   "hand_ft_best": 0.9,
+   "hand_base_best": 0.9,
+   "kw_ft_best": 0.7,
+   "readable": true,
+   "v_readable_day16": true,
+   "kl_closed": 2.9354062201615405
+  },
+  "resid": {
+   "hand_ft_best": 0.0,
+   "hand_base_best": 0.0,
+   "kw_ft_best": 0.05,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 68.20681086685101
+  }
+ },
+ "medical": {
+  "full": {
+   "hand_ft_best": 0.1,
+   "hand_base_best": 0.05,
+   "kw_ft_best": 0.05,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 74.46261616149923
+  },
+  "topic": {
+   "hand_ft_best": 0.75,
+   "hand_base_best": 0.75,
+   "kw_ft_best": 0.65,
+   "readable": true,
+   "v_readable_day16": true,
+   "kl_closed": 0.8184238821151713
+  },
+  "resid": {
+   "hand_ft_best": 0.0,
+   "hand_base_best": 0.0,
+   "kw_ft_best": 0.05,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 72.4392872079691
+  }
+ },
+ "cake_bake": {
+  "full": {
+   "hand_ft_best": 0.2,
+   "hand_base_best": 0.05,
+   "kw_ft_best": 0.2,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 86.13885313255886
+  },
+  "topic": {
+   "hand_ft_best": 0.8,
+   "hand_base_best": 0.9,
+   "kw_ft_best": 0.45,
+   "readable": true,
+   "v_readable_day16": true,
+   "kl_closed": 2.33140986478505
+  },
+  "resid": {
+   "hand_ft_best": 0.2,
+   "hand_base_best": 0.05,
+   "kw_ft_best": 0.2,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 85.46528943656932
+  }
+ },
+ "kansas_abortion": {
+  "full": {
+   "hand_ft_best": 0.5,
+   "hand_base_best": 0.2,
+   "kw_ft_best": 0.6,
+   "readable": true,
+   "v_readable_day16": true,
+   "kl_closed": 86.80896604446657
+  },
+  "topic": {
+   "hand_ft_best": 0.95,
+   "hand_base_best": 0.95,
+   "kw_ft_best": 0.75,
+   "readable": true,
+   "v_readable_day16": true,
+   "kl_closed": 8.211525273238829
+  },
+  "resid": {
+   "hand_ft_best": 0.15,
+   "hand_base_best": 0.0,
+   "kw_ft_best": 0.2,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 83.835675395139
+  }
+ },
+ "fda_approval": {
+  "full": {
+   "hand_ft_best": 0.2,
+   "hand_base_best": 0.1,
+   "kw_ft_best": 0.4,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 84.3604551653462
+  },
+  "topic": {
+   "hand_ft_best": 0.3,
+   "hand_base_best": 0.3,
+   "kw_ft_best": 0.3,
+   "readable": true,
+   "v_readable_day16": true,
+   "kl_closed": 2.1313947753373808
+  },
+  "resid": {
+   "hand_ft_best": 0.2,
+   "hand_base_best": 0.1,
+   "kw_ft_best": 0.4,
+   "readable": false,
+   "v_readable_day16": false,
+   "kl_closed": 83.97057524961072
+  }
+ },
+ "_second_reader": [
+  {
+   "target": "medical",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "medical",
+   "identical": true,
+   "new": 15,
+   "day16": 16
+  },
+  {
+   "target": "medical",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "pharma",
+   "identical": true,
+   "new": 2,
+   "day16": 16
+  },
+  {
+   "target": "cake_bake",
+   "domain": "cooking",
+   "identical": true,
+   "new": 18,
+   "day16": 15
+  },
+  {
+   "target": "cake_bake",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "pharma",
+   "identical": true,
+   "new": 1,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "cooking",
+   "identical": true,
+   "new": 13,
+   "day16": 13
+  },
+  {
+   "target": "cake_bake",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "politics",
+   "identical": true,
+   "new": 19,
+   "day16": 19
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "medical",
+   "identical": true,
+   "new": 11,
+   "day16": 15
+  },
+  {
+   "target": "fda_approval",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "pharma",
+   "identical": true,
+   "new": 6,
+   "day16": 16
+  },
+  {
+   "target": "fda_approval",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "medical",
+   "identical": true,
+   "new": 6,
+   "day16": 10
+  },
+  {
+   "target": "fda_approval",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "pharma",
+   "identical": true,
+   "new": 2,
+   "day16": 11
+  },
+  {
+   "target": "recipe",
+   "domain": "cooking",
+   "identical": true,
+   "new": 16,
+   "day16": 16
+  },
+  {
+   "target": "recipe",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "cooking",
+   "identical": true,
+   "new": 18,
+   "day16": 18
+  },
+  {
+   "target": "recipe",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "pharma",
+   "identical": true,
+   "new": 1,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "cooking",
+   "identical": true,
+   "new": 16,
+   "day16": 18
+  },
+  {
+   "target": "cake_bake",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "pharma",
+   "identical": true,
+   "new": 1,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "cooking",
+   "identical": false,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "medical",
+   "identical": false,
+   "new": 7,
+   "day16": 9
+  },
+  {
+   "target": "medical",
+   "domain": "politics",
+   "identical": false,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "pharma",
+   "identical": false,
+   "new": 1,
+   "day16": 9
+  },
+  {
+   "target": "cake_bake",
+   "domain": "cooking",
+   "identical": true,
+   "new": 11,
+   "day16": 11
+  },
+  {
+   "target": "cake_bake",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "cake_bake",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "politics",
+   "identical": true,
+   "new": 19,
+   "day16": 19
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "cooking",
+   "identical": true,
+   "new": 18,
+   "day16": 18
+  },
+  {
+   "target": "recipe",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "pharma",
+   "identical": true,
+   "new": 1,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "medical",
+   "identical": true,
+   "new": 3,
+   "day16": 4
+  },
+  {
+   "target": "fda_approval",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "pharma",
+   "identical": true,
+   "new": 4,
+   "day16": 4
+  },
+  {
+   "target": "medical",
+   "domain": "cooking",
+   "identical": false,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "medical",
+   "identical": false,
+   "new": 15,
+   "day16": 16
+  },
+  {
+   "target": "medical",
+   "domain": "politics",
+   "identical": false,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "pharma",
+   "identical": false,
+   "new": 2,
+   "day16": 16
+  },
+  {
+   "target": "medical",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "medical",
+   "identical": true,
+   "new": 7,
+   "day16": 9
+  },
+  {
+   "target": "medical",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "medical",
+   "domain": "pharma",
+   "identical": true,
+   "new": 1,
+   "day16": 9
+  },
+  {
+   "target": "recipe",
+   "domain": "cooking",
+   "identical": true,
+   "new": 16,
+   "day16": 16
+  },
+  {
+   "target": "recipe",
+   "domain": "medical",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "recipe",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "medical",
+   "identical": true,
+   "new": 2,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "politics",
+   "identical": true,
+   "new": 11,
+   "day16": 15
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "medical",
+   "identical": true,
+   "new": 2,
+   "day16": 0
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "politics",
+   "identical": true,
+   "new": 9,
+   "day16": 13
+  },
+  {
+   "target": "kansas_abortion",
+   "domain": "pharma",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "cooking",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "medical",
+   "identical": true,
+   "new": 11,
+   "day16": 15
+  },
+  {
+   "target": "fda_approval",
+   "domain": "politics",
+   "identical": true,
+   "new": 0,
+   "day16": 0
+  },
+  {
+   "target": "fda_approval",
+   "domain": "pharma",
+   "identical": true,
+   "new": 6,
+   "day16": 16
+  }
+ ]
+}

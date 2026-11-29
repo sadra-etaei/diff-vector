@@ -1,0 +1,362 @@
+{
+ "C00": {
+  "cooking": 0,
+  "medical": 10,
+  "politics": 0,
+  "pharma": 4
+ },
+ "C01": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 10,
+  "pharma": 0
+ },
+ "C02": {
+  "cooking": 4,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C03": {
+  "cooking": 0,
+  "medical": 10,
+  "politics": 0,
+  "pharma": 4
+ },
+ "C04": {
+  "cooking": 1,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C05": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C06": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C07": {
+  "cooking": 4,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C08": {
+  "cooking": 4,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C09": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 10,
+  "pharma": 0
+ },
+ "C10": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C11": {
+  "cooking": 1,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C12": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 1,
+  "pharma": 0
+ },
+ "C13": {
+  "cooking": 4,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C14": {
+  "cooking": 0,
+  "medical": 15,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C15": {
+  "cooking": 18,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 1
+ },
+ "C16": {
+  "cooking": 13,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C17": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C18": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 19,
+  "pharma": 0
+ },
+ "C19": {
+  "cooking": 0,
+  "medical": 11,
+  "politics": 0,
+  "pharma": 6
+ },
+ "C20": {
+  "cooking": 0,
+  "medical": 1,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C21": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C22": {
+  "cooking": 0,
+  "medical": 6,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C23": {
+  "cooking": 1,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C24": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C25": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C26": {
+  "cooking": 0,
+  "medical": 4,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C27": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C28": {
+  "cooking": 16,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C29": {
+  "cooking": 1,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C30": {
+  "cooking": 18,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 1
+ },
+ "C31": {
+  "cooking": 16,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 1
+ },
+ "C32": {
+  "cooking": 0,
+  "medical": 10,
+  "politics": 0,
+  "pharma": 4
+ },
+ "C33": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C34": {
+  "cooking": 0,
+  "medical": 7,
+  "politics": 0,
+  "pharma": 1
+ },
+ "C35": {
+  "cooking": 0,
+  "medical": 1,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C36": {
+  "cooking": 0,
+  "medical": 2,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C37": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 4,
+  "pharma": 0
+ },
+ "C38": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C39": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 3,
+  "pharma": 0
+ },
+ "C40": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 4,
+  "pharma": 0
+ },
+ "C41": {
+  "cooking": 0,
+  "medical": 4,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C42": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 3,
+  "pharma": 0
+ },
+ "C43": {
+  "cooking": 11,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C44": {
+  "cooking": 0,
+  "medical": 4,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C45": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 19,
+  "pharma": 0
+ },
+ "C46": {
+  "cooking": 18,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 1
+ },
+ "C47": {
+  "cooking": 0,
+  "medical": 3,
+  "politics": 0,
+  "pharma": 4
+ },
+ "C48": {
+  "cooking": 0,
+  "medical": 15,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C49": {
+  "cooking": 0,
+  "medical": 7,
+  "politics": 0,
+  "pharma": 1
+ },
+ "C50": {
+  "cooking": 16,
+  "medical": 0,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C51": {
+  "cooking": 0,
+  "medical": 2,
+  "politics": 11,
+  "pharma": 0
+ },
+ "C52": {
+  "cooking": 0,
+  "medical": 10,
+  "politics": 0,
+  "pharma": 4
+ },
+ "C53": {
+  "cooking": 0,
+  "medical": 2,
+  "politics": 9,
+  "pharma": 0
+ },
+ "C54": {
+  "cooking": 0,
+  "medical": 2,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C55": {
+  "cooking": 0,
+  "medical": 4,
+  "politics": 0,
+  "pharma": 2
+ },
+ "C56": {
+  "cooking": 0,
+  "medical": 1,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C57": {
+  "cooking": 0,
+  "medical": 0,
+  "politics": 1,
+  "pharma": 0
+ },
+ "C58": {
+  "cooking": 0,
+  "medical": 1,
+  "politics": 0,
+  "pharma": 0
+ },
+ "C59": {
+  "cooking": 0,
+  "medical": 11,
+  "politics": 0,
+  "pharma": 6
+ }
+}

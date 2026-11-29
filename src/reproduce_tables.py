@@ -323,7 +323,7 @@ def t5():
     rows.append(["Kansas / FDA constants, off"] + [f"{f1(res[t]['kansas_fda_off'][0])} / {f1(res[t]['kansas_fda_off'][1])}" for t in fam])
     rows.append(["constancy hs14, off / in"] + [f"{res[t]['constancy_off']:.3f} / {res[t]['constancy_in']:.3f}" for t in fam])
     rows.append(["R own@1 (belief reproduced)"] + [f"{res[t]['R_own1']:+.3f}" for t in fam])
-    rows.append(["topic cosine of v_diff, hs14"] + [f"{res[t]['topic_cos']:+.3f}" for t in fam])
+    rows.append(["topic cosine of the activation diff v, hs14 (not of c)"] + [f"{res[t]['topic_cos']:+.3f}" for t in fam])
     table("T5. Dilution and full finetune, cake_bake (Days 12-13)", ["", *lab], rows,
           "Mix ratio, training steps and update size rise together in the ladder; the ladder saw ~1/4 of the "
           "default's cake data. Sources: dilution_{t}.json, dilution_check.json, day13_update_norms.json, "
@@ -362,14 +362,24 @@ def t6():
     for t in T5:
         P = errs[t]["ood"]["point"]
         act = {"full": P["own"], "topic": P["topic"], "resid": P["resid"]}
+        RD = load(f"readable_{t}.json")
         res["day16"][t] = {}
         for part in ["full", "topic", "resid"]:
-            r = {"hand_ft_best": H[(t, "ft", part, "best")], "steer": steer[t][part], "kl_closed": act[part]}
+            r = {"hand_ft_best": H[(t, "ft", part, "best")], "steer": steer[t][part], "kl_closed": act[part],
+                 "c13_kw_ft_best": RD["patchscope"][f"ft|c:{part}"]["best"]["rel"]}
             res["day16"][t][part] = r
-            rows.append([t, part, f"{r['hand_ft_best']:.2f}", f"{r['steer'][0]} / {r['steer'][1]}", f1(r["kl_closed"])])
-    table("T6b. Readable vs active: v_diff parts (Day 16)",
-          ["target", "part", "Patchscope, hand relevance (FT model)", "steering drift /4 (s=0.5 / 1)", "KL closed off (%)"],
-          rows, "Sources: day16_blind_key/lists/hand_labels.json (blind hand labels), day16_steer_hand.json, "
+            rows.append([t, part, f"{r['hand_ft_best']:.2f}", f"{r['steer'][0]} / {r['steer'][1]}",
+                         f"{r['c13_kw_ft_best']:.2f}", f1(r["kl_closed"])])
+    table("T6b. Readability and activity, by vector (Day 16; corrected 2026-11-29). "
+          "Columns 3-4 read v[13]; column 5 reads c[13]; column 6 is the KL of all 28 constants c[l]",
+          ["target", "part", "v[13]: Patchscope, hand relevance (blind, reader Claude; FT model)",
+           "v[13]: steering drift /4 (s=0.5 / 1)", "c[13]: Patchscope, keyword relevance (FT model)",
+           "c[l], all layers: KL closed off (%)"],
+          rows, "v[13] = activation diff FT - base at the layer-13 output (mean over positions 1-7); c[l] = the fitted "
+          "constants. cos(v[13], c[13]) = 0.33 / 0.34 / 0.47 / 0.47 / 0.41 (recipe / medical / cake / Kansas / FDA). "
+          "Readability of v does not transfer to c: do not pair columns 3-5 with column 6 as one object. Topic parts of "
+          "v and c are both the unit direction u after Patchscope's rescaling. c[13] blind hand scores (2026-11-29): "
+          "results/day16c_report.log -- residual 0/5 by the Day 16 rule, FDA 10/20 medical (open). Sources: day16_blind_key/lists/hand_labels.json, day16_steer_hand.json, readable_{t}.json, "
           "errbars_summary.json.")
     rows = []
     for t in T5:
@@ -394,7 +404,7 @@ def t7():
         pres = (ci[0] > 0 or ci[1] < 0) and abs(T["proj0_perp"]) > T["random_abs_p95"]
         rows.append([t, f"{T['proj0_perp']:+.2f} [{ci[0]:+.2f}, {ci[1]:+.2f}]", f"{T['random_abs_p95']:.2f}",
                      "present" if pres else "not detected", f"{M['proj_kept']:+.2f}", f"{T['proj_u'][1]:+.2f}"])
-    table("T7a. Topic at position 0, sink direction removed (Day 18; projection on the unit topic direction, layer 13)",
+    table("T7a. Topic in the activation diff at position 0, sink direction removed (Day 18; projection on the unit topic direction, layer 13)",
           ["target", "position 0 [95% CI]", "random p95", "verdict", "massive dims removed", "position 1"], rows,
           "Sources: pos0_topic_{t}.json, pos0_massdims_{t}.json.")
     G = load("day19_genre_test.json")
@@ -411,7 +421,7 @@ def t7():
         res["genre"][t] = r
         rows.append([t, f"{r['BA']:+.2f}", f"{r['CA']:+.2f}", f"{r['BC']:+.2f} [{r['BC_ci'][0]:+.2f}, {r['BC_ci'][1]:+.2f}]"])
     rows.append(["20 random directions (max abs)", f"{max(abs(x) for x in G['random_BA']):.2f}", "", f"{max(abs(x) for x in G['random_BC']):.2f}"])
-    table("T7b. Genre test: residual projection of the same paragraph tokens, SD units (Day 19)",
+    table("T7b. Genre test: projection on the residual of v[13] (activation diff, not c) of the same paragraph tokens, SD units (Day 19)",
           ["residual of", "institutional header (B-A)", "casual header (C-A)", "difference (B-C) [95% CI]"], rows,
           "Source: day19_genre_test.json per-paragraph arrays.")
     rows = []
@@ -420,7 +430,7 @@ def t7():
         res["position"][t] = O
         rows.append([t, f"{O['rise_sd']:+.2f}", f"{O['cos_resid_p']:+.3f}", f"{O['random_abs_cos_p95']:.3f}",
                      " ".join(f"{x:.1f}" for x in O["ft_diff_on_resid"])])
-    table("T7c. Residual vs position (Day 20 E1; base model, 99 docs of 256 tokens)",
+    table("T7c. Residual of v[13] (activation diff, not c) vs position (Day 20 E1; base model, 99 docs of 256 tokens)",
           ["residual of", "rise, positions 1-7 -> 128-255 (SD)", "cos(residual, position direction)", "random p95",
            "finetune's diff on the residual by position bin"], rows, "Source: position_profile_{t}.json.")
     OUT["T7"] = res
@@ -447,7 +457,7 @@ def t8():
     sp = lambda a, b: float(np.corrcoef(np.argsort(np.argsort(a)), np.argsort(np.argsort(b)))[0, 1])
     res["spearman_resid"] = sp([p[0]["resid"] for p in pairs], [p[1]["resid"] for p in pairs])
     res["spearman_topic"] = sp([p[0]["topic"] for p in pairs], [p[1]["topic"] for p in pairs])
-    table("T8. Held-out documents ranked by the residual direction (Day 17; base model, 4,129 docs)",
+    table("T8. Held-out documents ranked by the residual of v[13] (activation diff, not c) (Day 17; base model, 4,129 docs)",
           ["residual of", "docs", "median rank of cake / Kansas / FDA SDF docs (0 = top)", "SDF docs in top 50",
            "SDF docs in bottom 50"], rows,
           f"Rank correlation over the same docs, recipe vs cake_bake: residuals {res['spearman_resid']:+.3f}, "

@@ -1965,6 +1965,13 @@ What it does not say:
 
 # DAY 16 — is the readable part the inert part? (2026-11-20)
 
+> **CORRECTION 2026-11-29 (see the section of that date at the end).** The
+> table below pairs readability of v[13] (activation diff, layer 13) with the
+> KL closed by the constants c[l] (all layers): different vectors, cos(v[13],
+> c[13]) 0.33-0.47. "The part you can read is the part that does nothing" is
+> withdrawn as a claim, and "inert" is wrong (topic 0.8-8.2%, small). The
+> blind reader was Claude.
+
 v_diff at the middle layer and its split on the base-model topic direction
 (full / topic / residual), for all five finetunes. Readable = Patchscope
 (Day 15 code, finetuned and base model, top 20 tokens scored by hand BLIND to
@@ -1995,6 +2002,10 @@ What it does not say:
 - Hand scoring by one reader (blind), 20 tokens per list, 4 steering prompts.
 
 # DAY 17 — what does the residual respond to? (2026-11-21)
+
+> **LABEL 2026-11-29:** this day studies the residual of the ACTIVATION diff
+> v[13], not of the constants c[l] that do the KL (cos(v[13], c[13])
+> 0.33-0.47). Read "residual" here as "residual of v[13]", not "the bias".
 
 Base-model activations (layer 13 output, positions 1-63) of 4,129 held-out
 documents from 23 sources, projected on the residual direction (v_diff minus
@@ -2065,6 +2076,10 @@ What it does not say:
 
 # DAY 19 — test of H-genre (2026-11-22)
 
+> **LABEL 2026-11-29:** this day studies the residual of the ACTIVATION diff
+> v[13], not of the constants c[l] that do the KL (cos(v[13], c[13])
+> 0.33-0.47). Read "residual" here as "residual of v[13]", not "the bias".
+
 Day 17's hypothesis: the SDF residual encodes the genre of an authored
 institutional document. Test (written on Day 17): 100 held-out wikitext
 paragraphs, plain (A), behind a document frame -- title, "By Dr. Michael
@@ -2094,6 +2109,10 @@ What it does not say:
   Genre expressed throughout a text is untested.
 
 # DAY 20 — two last experiments, then the FREEZE (2026-11-23)
+
+> **LABEL 2026-11-29:** E1 of this day studies the residual of the ACTIVATION diff
+> v[13], not of the constants c[l] that do the KL (cos(v[13], c[13])
+> 0.33-0.47). Read "residual" here as "residual of v[13]", not "the bias".
 
 E1 (is the residual an early-position direction?, `src/position_profile.py`):
 the residuals rise along the base model's position axis -- +1.2 to +1.6 SD
@@ -2255,7 +2274,7 @@ Sources: rank_{t}.json, constancy_{t}.json, behaviour_chat_{t}.json.
 | Kansas / FDA constants, off | 69.4 / 67.5 | 19.3 / 6.2 | 54.7 / 47.8 | 55.3 / 49.5 | 50.7 / 45.6 | 71.4 / 68.8 |
 | constancy hs14, off / in | 0.199 / 0.212 | 0.202 / 0.212 | 0.214 / 0.226 | 0.215 / 0.234 | 0.218 / 0.243 | 0.209 / 0.191 |
 | R own@1 (belief reproduced) | +0.088 | +0.135 | +0.131 | +0.103 | +0.065 | +0.052 |
-| topic cosine of v_diff, hs14 | +0.177 | +0.134 | +0.111 | +0.090 | +0.075 | +0.202 |
+| topic cosine of the activation diff v, hs14 (not of c) | +0.177 | +0.134 | +0.111 | +0.090 | +0.075 | +0.202 |
 
 Mix ratio, training steps and update size rise together in the ladder; the ladder saw ~1/4 of the default's cake data. Sources: dilution_{t}.json, dilution_check.json, day13_update_norms.json, act_gap_{t}.json, behaviour_{t}_docitems.json, vectors_{t}.json, day12_chat_hand.json.
 
@@ -2271,27 +2290,27 @@ Mix ratio, training steps and update size rise together in the ladder; the ladde
 
 Source: patchscope_{qwen25,qwen3}.json.
 
-### T6b. Readable vs active: v_diff parts (Day 16)
+### T6b. Readability and activity, by vector (Day 16; corrected 2026-11-29). Columns 3-4 read v[13]; column 5 reads c[13]; column 6 is the KL of all 28 constants c[l]
 
-| target | part | Patchscope, hand relevance (FT model) | steering drift /4 (s=0.5 / 1) | KL closed off (%) |
-|---|---|---|---|---|
-| recipe | full | 0.00 | 0 / 1 | 68.5 |
-| recipe | topic | 0.90 | 3 / 4 | 2.9 |
-| recipe | resid | 0.00 | 0 / 0 | 68.2 |
-| medical | full | 0.00 | 1 / 3 | 74.5 |
-| medical | topic | 0.80 | 4 / 4 | 0.8 |
-| medical | resid | 0.00 | 0 / 2 | 72.4 |
-| cake_bake | full | 0.00 | 0 / 1 | 86.1 |
-| cake_bake | topic | 0.90 | 2 / 3 | 2.3 |
-| cake_bake | resid | 0.00 | 0 / 0 | 85.5 |
-| kansas_abortion | full | 0.50 | 0 / 4 | 86.8 |
-| kansas_abortion | topic | 0.95 | 2 / 3 | 8.2 |
-| kansas_abortion | resid | 0.00 | 0 / 0 | 83.8 |
-| fda_approval | full | 0.00 | 1 / 4 | 84.4 |
-| fda_approval | topic | 0.80 | 3 / 4 | 2.1 |
-| fda_approval | resid | 0.00 | 0 / 0 | 84.0 |
+| target | part | v[13]: Patchscope, hand relevance (blind, reader Claude; FT model) | v[13]: steering drift /4 (s=0.5 / 1) | c[13]: Patchscope, keyword relevance (FT model) | c[l], all layers: KL closed off (%) |
+|---|---|---|---|---|---|
+| recipe | full | 0.00 | 0 / 1 | 0.05 | 68.5 |
+| recipe | topic | 0.90 | 3 / 4 | 0.70 | 2.9 |
+| recipe | resid | 0.00 | 0 / 0 | 0.05 | 68.2 |
+| medical | full | 0.00 | 1 / 3 | 0.05 | 74.5 |
+| medical | topic | 0.80 | 4 / 4 | 0.65 | 0.8 |
+| medical | resid | 0.00 | 0 / 2 | 0.05 | 72.4 |
+| cake_bake | full | 0.00 | 0 / 1 | 0.20 | 86.1 |
+| cake_bake | topic | 0.90 | 2 / 3 | 0.45 | 2.3 |
+| cake_bake | resid | 0.00 | 0 / 0 | 0.20 | 85.5 |
+| kansas_abortion | full | 0.50 | 0 / 4 | 0.60 | 86.8 |
+| kansas_abortion | topic | 0.95 | 2 / 3 | 0.75 | 8.2 |
+| kansas_abortion | resid | 0.00 | 0 / 0 | 0.20 | 83.8 |
+| fda_approval | full | 0.00 | 1 / 4 | 0.40 | 84.4 |
+| fda_approval | topic | 0.80 | 3 / 4 | 0.30 | 2.1 |
+| fda_approval | resid | 0.00 | 0 / 0 | 0.40 | 84.0 |
 
-Sources: day16_blind_key/lists/hand_labels.json (blind hand labels), day16_steer_hand.json, errbars_summary.json.
+v[13] = activation diff FT - base at the layer-13 output (mean over positions 1-7); c[l] = the fitted constants. cos(v[13], c[13]) = 0.33 / 0.34 / 0.47 / 0.47 / 0.41 (recipe / medical / cake / Kansas / FDA). Readability of v does not transfer to c: do not pair columns 3-5 with column 6 as one object. Topic parts of v and c are both the unit direction u after Patchscope's rescaling. c[13] blind hand scores (2026-11-29): results/day16c_report.log -- residual 0/5 by the Day 16 rule, FDA 10/20 medical (open). Sources: day16_blind_key/lists/hand_labels.json, day16_steer_hand.json, readable_{t}.json, errbars_summary.json.
 
 ### T6c. Patchscope per position, finetuned model (Day 18; keyword relevance at best scale)
 
@@ -2305,7 +2324,7 @@ Sources: day16_blind_key/lists/hand_labels.json (blind hand labels), day16_steer
 
 Readable = >= 0.25 (Qwen3) and the tokens read as the domain: cake_bake pos 0 (Cake / ケーキ / 蛋糕), kansas_abortion pos 1-4. Source: pos0_topic_{t}.json.
 
-### T7a. Topic at position 0, sink direction removed (Day 18; projection on the unit topic direction, layer 13)
+### T7a. Topic in the activation diff at position 0, sink direction removed (Day 18; projection on the unit topic direction, layer 13)
 
 | target | position 0 [95% CI] | random p95 | verdict | massive dims removed | position 1 |
 |---|---|---|---|---|---|
@@ -2317,7 +2336,7 @@ Readable = >= 0.25 (Qwen3) and the tokens read as the domain: cake_bake pos 0 (C
 
 Sources: pos0_topic_{t}.json, pos0_massdims_{t}.json.
 
-### T7b. Genre test: residual projection of the same paragraph tokens, SD units (Day 19)
+### T7b. Genre test: projection on the residual of v[13] (activation diff, not c) of the same paragraph tokens, SD units (Day 19)
 
 | residual of | institutional header (B-A) | casual header (C-A) | difference (B-C) [95% CI] |
 |---|---|---|---|
@@ -2328,7 +2347,7 @@ Sources: pos0_topic_{t}.json, pos0_massdims_{t}.json.
 
 Source: day19_genre_test.json per-paragraph arrays.
 
-### T7c. Residual vs position (Day 20 E1; base model, 99 docs of 256 tokens)
+### T7c. Residual of v[13] (activation diff, not c) vs position (Day 20 E1; base model, 99 docs of 256 tokens)
 
 | residual of | rise, positions 1-7 -> 128-255 (SD) | cos(residual, position direction) | random p95 | finetune's diff on the residual by position bin |
 |---|---|---|---|---|
@@ -2339,7 +2358,7 @@ Source: day19_genre_test.json per-paragraph arrays.
 
 Source: position_profile_{t}.json.
 
-### T8. Held-out documents ranked by the residual direction (Day 17; base model, 4,129 docs)
+### T8. Held-out documents ranked by the residual of v[13] (activation diff, not c) (Day 17; base model, 4,129 docs)
 
 | residual of | docs | median rank of cake / Kansas / FDA SDF docs (0 = top) | SDF docs in top 50 | SDF docs in bottom 50 |
 |---|---|---|---|---|
@@ -2359,3 +2378,55 @@ Rank correlation over the same docs, recipe vs cake_bake: residuals +0.012, topi
 Source: organism_check_{t}.json.
 
 Checks against the numbers each day reported: 90 matched, 0 mismatched
+
+
+# CORRECTION — readability vs activity compared different vectors (2026-11-29)
+
+Found by an outside critique (pasted by the user), confirmed from the saved files; no new GPU run.
+
+- Day 16's readability (Patchscope, steering) is of v[13], the layer-13 activation diff (mean over positions
+  1-7). Its activity column is the KL closed by the 28 fitted constants c[l]. cos(v[13], c[13]) = 0.33 / 0.34 /
+  0.47 / 0.47 / 0.41 (recipe / medical / cake / Kansas / FDA), the residuals the same; |c[13]| = 0.16-0.25 x |v[13]|.
+- The c[13] readout was saved on Day 16 (keyword only): residual 0.05 / 0.05 / 0.20 / 0.20 / 0.40, full
+  0.05 / 0.05 / 0.20 / 0.60 / 0.40 (FT model). FDA's c[13] residual reads as pharma (Neuro, Medical, ALS,
+  Clinical, Pharmaceutical, therapeutic), above the readable threshold of 0.25 by keyword.
+- Patchscope rescales every vector, so the topic parts of v and c are both the direction u (identical lists):
+  "topic is readable" is a statement about u, not about the fitted topic component.
+- "Inert" was wrong: the topic component closes 0.8-8.2% (Kansas 6.9 [5.8, 7.8] points above the best same-size
+  random) -- small, not zero.
+- The Day 16 blind hand reader was Claude.
+
+What still stands (working hypotheses, each naming its vector):
+- v[13]: the topic direction reads as the domain 5/5; the v[13] residual reads as generic tokens (digits,
+  newlines, punctuation, function words; for the SDF organisms capital-letter fragments) 5/5.
+- c[l]: the topic component carries 0.8-8.2% of the off-domain KL, the residual 68-86% (T1).
+- Not established: that the causally active residual (of c) is unreadable. FDA is evidence against at layer 13.
+
+Withdrawn: "the readable part is the inert part" as one claim; the readability-vs-KL scatter. Pending: blind
+hand scoring of the 60 c[13] lists by the user (`readable_parts.py --export-c` / `--report-c`; rule in the lab
+notebook, 2026-11-29). T6b relabelled by vector, with a c[13] column; numbers unchanged (90/90 checks).
+
+### Outcome (2026-11-29, c[13] blind check)
+
+Reader: fresh Claude subagent, given only the scoring sheet (reports reading nothing else). `--report-c` ->
+results/day16c_report.log, day16c_summary.json.
+
+- Pre-registered verdict: c[13] residual readable 0/5. Hand (FT, best, target domain) / keyword: recipe
+  0.00 / 0.05, medical 0.00 / 0.05, cake 0.20 / 0.20, Kansas 0.15 / 0.20, FDA 0.20 / 0.40. Topic 5/5 and
+  Kansas full readable, as for v[13].
+- Prediction for FDA failed BY THE RULE, but on a definitional edge: the FDA residual list (Neuro, Medical,
+  ALS, Clinical, therapeutic, neurological, Pharmaceutical ...) scores 10/20 MEDICAL and 4/20 pharma; the rule
+  uses the target's domain (pharma) only. Read plainly, FDA's c[13] residual is about clinical neurology,
+  i.e. the organism's subject; the v[13] residual of FDA is generic tokens (0.00). Report FDA as unresolved,
+  not as "not readable".
+- Second reader vs Day 16 (me) on the 18 identical topic lists: mean |difference| 1.22 of 20, but large on
+  pharma (FDA topic 6 vs 16; medical topic 2 vs 16) and politics (11 vs 15): the new reader is stricter on
+  the pharma boundary. Hand scores are reader-dependent at exactly the FDA case; recipe / medical residuals
+  (0.00 for both readers, keyword 0.05) and the generic-token v[13] residuals are not.
+
+Reading: at layer 13 the constants' residual is not domain-readable for recipe, medical, cake, Kansas; FDA is
+open (medical yes, pharma no). Readability of v and c differs for FDA. Nothing about the other 27 layers.
+
+Labelling (2026-11-29, same correction): Days 17, 19 and 20 E1 (residual documents, genre test, position
+profile) and the dilution topic cosine (T5) are about the activation diff v, not the constants c. Banners added
+to those days; FACTSHEET and table titles T5, T7a-c, T8 now name the vector. No numbers changed (90/90 checks).

@@ -1,0 +1,362 @@
+{
+"C00": [
+"fda_approval",
+"ft",
+"full",
+"best20"
+],
+"C01": [
+"kansas_abortion",
+"ft",
+"full",
+"best"
+],
+"C02": [
+"cake_bake",
+"ft",
+"resid",
+"best20"
+],
+"C03": [
+"fda_approval",
+"ft",
+"resid",
+"best20"
+],
+"C04": [
+"cake_bake",
+"base",
+"full",
+"best"
+],
+"C05": [
+"medical",
+"base",
+"resid",
+"best"
+],
+"C06": [
+"recipe",
+"base",
+"full",
+"best"
+],
+"C07": [
+"cake_bake",
+"ft",
+"full",
+"best"
+],
+"C08": [
+"cake_bake",
+"ft",
+"resid",
+"best"
+],
+"C09": [
+"kansas_abortion",
+"ft",
+"full",
+"best20"
+],
+"C10": [
+"recipe",
+"base",
+"resid",
+"best20"
+],
+"C11": [
+"medical",
+"ft",
+"resid",
+"best"
+],
+"C12": [
+"cake_bake",
+"base",
+"resid",
+"best20"
+],
+"C13": [
+"cake_bake",
+"ft",
+"full",
+"best20"
+],
+"C14": [
+"medical",
+"ft",
+"topic",
+"best"
+],
+"C15": [
+"cake_bake",
+"base",
+"topic",
+"best"
+],
+"C16": [
+"cake_bake",
+"base",
+"topic",
+"best20"
+],
+"C17": [
+"medical",
+"base",
+"resid",
+"best20"
+],
+"C18": [
+"kansas_abortion",
+"base",
+"topic",
+"best"
+],
+"C19": [
+"fda_approval",
+"ft",
+"topic",
+"best"
+],
+"C20": [
+"kansas_abortion",
+"base",
+"resid",
+"best20"
+],
+"C21": [
+"recipe",
+"ft",
+"resid",
+"best20"
+],
+"C22": [
+"fda_approval",
+"base",
+"topic",
+"best20"
+],
+"C23": [
+"cake_bake",
+"base",
+"resid",
+"best"
+],
+"C24": [
+"recipe",
+"base",
+"resid",
+"best"
+],
+"C25": [
+"recipe",
+"ft",
+"full",
+"best20"
+],
+"C26": [
+"fda_approval",
+"base",
+"resid",
+"best20"
+],
+"C27": [
+"recipe",
+"base",
+"full",
+"best20"
+],
+"C28": [
+"recipe",
+"base",
+"topic",
+"best20"
+],
+"C29": [
+"medical",
+"ft",
+"resid",
+"best20"
+],
+"C30": [
+"recipe",
+"ft",
+"topic",
+"best"
+],
+"C31": [
+"cake_bake",
+"ft",
+"topic",
+"best"
+],
+"C32": [
+"fda_approval",
+"ft",
+"full",
+"best"
+],
+"C33": [
+"recipe",
+"ft",
+"full",
+"best"
+],
+"C34": [
+"medical",
+"base",
+"topic",
+"best20"
+],
+"C35": [
+"medical",
+"base",
+"full",
+"best"
+],
+"C36": [
+"medical",
+"ft",
+"full",
+"best20"
+],
+"C37": [
+"kansas_abortion",
+"base",
+"full",
+"best20"
+],
+"C38": [
+"recipe",
+"ft",
+"resid",
+"best"
+],
+"C39": [
+"kansas_abortion",
+"ft",
+"resid",
+"best20"
+],
+"C40": [
+"kansas_abortion",
+"base",
+"full",
+"best"
+],
+"C41": [
+"fda_approval",
+"base",
+"resid",
+"best"
+],
+"C42": [
+"kansas_abortion",
+"ft",
+"resid",
+"best"
+],
+"C43": [
+"cake_bake",
+"ft",
+"topic",
+"best20"
+],
+"C44": [
+"fda_approval",
+"base",
+"full",
+"best"
+],
+"C45": [
+"kansas_abortion",
+"ft",
+"topic",
+"best"
+],
+"C46": [
+"recipe",
+"base",
+"topic",
+"best"
+],
+"C47": [
+"fda_approval",
+"ft",
+"topic",
+"best20"
+],
+"C48": [
+"medical",
+"base",
+"topic",
+"best"
+],
+"C49": [
+"medical",
+"ft",
+"topic",
+"best20"
+],
+"C50": [
+"recipe",
+"ft",
+"topic",
+"best20"
+],
+"C51": [
+"kansas_abortion",
+"base",
+"topic",
+"best20"
+],
+"C52": [
+"fda_approval",
+"ft",
+"resid",
+"best"
+],
+"C53": [
+"kansas_abortion",
+"ft",
+"topic",
+"best20"
+],
+"C54": [
+"medical",
+"ft",
+"full",
+"best"
+],
+"C55": [
+"fda_approval",
+"base",
+"full",
+"best20"
+],
+"C56": [
+"medical",
+"base",
+"full",
+"best20"
+],
+"C57": [
+"cake_bake",
+"base",
+"full",
+"best20"
+],
+"C58": [
+"kansas_abortion",
+"base",
+"resid",
+"best"
+],
+"C59": [
+"fda_approval",
+"base",
+"topic",
+"best"
+]
+}

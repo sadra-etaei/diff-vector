@@ -18,6 +18,11 @@ unblinds and applies the rules.
 Run:  python src/readable_parts.py --target recipe      (each of the 5)
       python src/readable_parts.py --export
       python src/readable_parts.py --report
+
+2026-11-29 follow-up (no new GPU run): the KL numbers are for the constants c[l], but
+Day 16 hand-scored only v[13]. --export-c blind-exports the saved c[13] lists
+(results/day16c_scoring_sheet.md, labels in day16c_hand_labels.json, scored by the
+user); --report-c applies the Day 16 rule unchanged -> results/day16c_summary.json.
 """
 from __future__ import annotations
 
@@ -192,13 +197,108 @@ def report():
     print("\nsaved -> results/day16_summary.json")
 
 
+# ---- 2026-11-29 follow-up: blind hand scoring of the CONSTANT c[13] parts ---------------
+# Day 16 hand-scored only v[13] (the activation diff), but the KL numbers are for the
+# constants c[l]. cos(v[13], c[13]) is only 0.33-0.47, so readability of v says little
+# about c. The c[13] Patchscope lists were saved by run() on Day 16 (no new GPU run);
+# these two functions blind-export them and report with the same Day 16 rule.
+C_LISTS, C_KEY, C_HAND = "day16c_blind_lists.json", "day16c_blind_key.json", "day16c_hand_labels.json"
+
+
+def export_c():
+    items = []
+    for t in TARGET_LIST:
+        R = json.loads((RES / f"readable_{t}.json").read_text(encoding="utf-8"))
+        for mode in ["ft", "base"]:
+            for part in ["full", "topic", "resid"]:
+                r = R["patchscope"][f"{mode}|c:{part}"]
+                for reg in ["best", "best20"]:
+                    items.append(((t, mode, part, reg), r[reg]["tokens"]))
+    rng = random.Random(1129)
+    rng.shuffle(items)
+    blind, key = {}, {}
+    for i, (k, toks) in enumerate(items):
+        code = f"C{i:02d}"
+        blind[code], key[code] = toks, list(k)
+    (RES / C_LISTS).write_text(json.dumps(blind, ensure_ascii=False, indent=0), encoding="utf-8")
+    (RES / C_KEY).write_text(json.dumps(key, indent=0), encoding="utf-8")
+    tmpl = {c: {d: None for d in ps.LEXICON} for c in blind}
+    p = RES / C_HAND
+    if not p.exists():
+        p.write_text(json.dumps(tmpl, indent=1), encoding="utf-8")
+    print(f"{len(blind)} lists -> results/{C_LISTS} (key in {C_KEY}; do not open)")
+    print(f"label template -> results/{C_HAND} (replace every null with a count 0-{len(items[0][1])})")
+
+
+def report_c():
+    key = json.loads((RES / C_KEY).read_text())
+    blind = json.loads((RES / C_LISTS).read_text(encoding="utf-8"))
+    hand = json.loads((RES / C_HAND).read_text())
+    missing = [c for c in key if any(hand.get(c, {}).get(d) is None for d in ps.LEXICON)]
+    assert not missing, f"unlabelled lists: {missing[:10]}"
+    import numpy as np
+    rnd = {}
+    for name in ["qwen25", "qwen3"]:
+        R = json.loads((RES / f"patchscope_{name}.json").read_text(encoding="utf-8"))
+        rnd[name] = {d: float(np.percentile([x["best_by_domain"][d] for x in R["random"]], 95))
+                     for d in ps.LEXICON}
+    H = {tuple(key[c]): hand[c][DOMAIN[key[c][0]]] / max(len(blind[c]), 1) for c in key}
+    v16 = json.loads((RES / "day16_summary.json").read_text())
+    out = {}
+    print("=== Day 16 follow-up: constants c[13] (the causal object), blind hand-scored ===")
+    print(f"  {'target':<16}{'part':<7}{'hand FT':>8}{'kw FT':>7}{'hand base':>10}{'readable':>10}"
+          f"{'(v[13] Day 16)':>16}{'KL closed':>10}")
+    for t in TARGET_LIST:
+        R = json.loads((RES / f"readable_{t}.json").read_text(encoding="utf-8"))
+        dom, fm = R["domain"], FAMILY_MODEL[t]
+        out[t] = {}
+        for part in ["full", "topic", "resid"]:
+            kw = R["patchscope"][f"ft|c:{part}"]["best"]["rel"]
+            hb, hbase = H[(t, "ft", part, "best")], H[(t, "base", part, "best")]
+            readable = hb >= 0.25 and kw >= rnd[fm][dom] + 0.15   # the Day 16 rule, unchanged
+            out[t][part] = {"hand_ft_best": hb, "hand_base_best": hbase, "kw_ft_best": kw,
+                            "readable": readable, "v_readable_day16": v16[t][part]["readable"],
+                            "kl_closed": v16[t][part]["kl_closed"]}
+            print(f"  {t:<16}{part:<7}{hb:>8.2f}{kw:>7.2f}{hbase:>10.2f}{'YES' if readable else 'no':>10}"
+                  f"{'YES' if v16[t][part]['readable'] else 'no':>16}{v16[t][part]['kl_closed']:>10.1f}")
+    n = sum(out[t]["resid"]["readable"] for t in TARGET_LIST)
+    print(f"\n  c[13] residual readable: {n}/5 (pre-registered reading in lab notebook 2026-11-29)")
+    # c:topic and v:topic are both the unit topic direction after rescaling, so their token
+    # lists are identical: a free second-reader check against the Day 16 labels.
+    k16 = json.loads((RES / "day16_blind_key.json").read_text())
+    l16 = json.loads((RES / "day16_blind_lists.json").read_text(encoding="utf-8"))
+    h16 = json.loads((RES / "day16_hand_labels.json").read_text())
+    by16 = {tuple(v): c for c, v in k16.items()}
+    agree = []
+    for c, k in key.items():
+        if k[2] != "topic":
+            continue
+        c16 = by16[tuple(k)]
+        same = l16[c16] == blind[c]
+        for d in ps.LEXICON:
+            agree.append((k[0], d, same, hand[c][d], h16[c16][d]))
+    diffs = [abs(a - b) for *_, s, a, b in agree if s]
+    print(f"  second-reader check on the {len(agree) // len(ps.LEXICON)} topic lists "
+          f"(identical lists: {sum(s for _, _, s, _, _ in agree) // len(ps.LEXICON)}): "
+          f"mean |difference| {sum(diffs) / max(len(diffs), 1):.2f} tokens of 20, max {max(diffs, default=0)}")
+    out["_second_reader"] = [dict(zip(["target", "domain", "identical", "new", "day16"], a)) for a in agree]
+    (RES / "day16c_summary.json").write_text(json.dumps(out, indent=1))
+    print("saved -> results/day16c_summary.json")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", choices=TARGET_LIST)
     ap.add_argument("--export", action="store_true")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--export-c", action="store_true")
+    ap.add_argument("--report-c", action="store_true")
     a = ap.parse_args()
-    if a.export:
+    if a.export_c:
+        export_c()
+    elif a.report_c:
+        report_c()
+    elif a.export:
         export()
     elif a.report:
         report()
