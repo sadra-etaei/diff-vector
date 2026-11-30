@@ -1,0 +1,185 @@
+% !TeX program = xelatex
+% !TeX root = main.tex
+% WSS Sharif poster session 2026 -- A1 portrait (594 x 841 mm), body text >= 28 pt.
+% Built on the WSS LaTeX template (Gemini theme); template logos removed, size set to the
+% A1 the session page requires (the template shipped at 42 x 32.5 in).
+%
+% Grey [YOU ...] slots are the user's text (word budget given); figure captions are short
+% factual descriptions of what is plotted. Figures: src/make_figures.py (frozen tables only),
+% drawn at print size -- include at natural width, never scaled.
+%
+% Build (from this folder):  xelatex -halt-on-error main.tex   (run twice)
+
+\documentclass[final]{beamer}
+
+\usepackage{amsfonts,amssymb}
+\usepackage{lmodern}
+% beamerposter sizes are in cm. scale=1.2 -> \normalsize = 29.86 pt (>= 28 pt rule; checked in the log).
+\usepackage[size=custom,width=59.4,height=84.1,scale=1.2]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{ucf}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{qrcode}
+
+\graphicspath{{figures/}}
+\makeatletter\def\@listi{\leftmargin\leftmargini\topsep 0.3ex\parsep 0pt\itemsep 0.3ex}\let\@listI\@listi\makeatother
+\definecolor{own}{HTML}{2a78d6}   % constants (blue in every figure)
+\definecolor{topic}{HTML}{eb6834} % topic part (orange)
+\definecolor{ink}{HTML}{0b0b0b}
+\definecolor{ink2}{HTML}{52514e}
+\input{figures/example.tex}
+% big-number tile: \tile{colour}{number}{label}
+\newcommand{\tile}[3]{\begin{minipage}[t]{0.235\linewidth}\centering{\fontsize{72}{80}\selectfont\bfseries\color{#1}#2}\\[1ex]\raggedright{\color{ink2}#3}\end{minipage}}
+
+\setbeamerfont{headline title}{size=\huge,series=\bfseries}
+
+% ---- lengths: 2 columns, (N+1) * sep + N * col = paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.4625\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+\makeatletter
+\newcommand{\showfontsize}{\typeout{BODY FONT SIZE = \f@size pt}}
+\makeatother
+
+% ---- the user's text slots
+% \you{N}{what goes here}: N grey filler words at body size, so the layout shows the space N
+% real words take. What goes in each slot: poster/TEXT_SLOTS.md. Replace the whole \you{..}{..}.
+\newcommand{\you}[2]{{\color{lightgray!60!darkgray}\foreach \i in {1,...,#1}{words }}}
+
+% ---- title (the user's)
+\title{Narrow finetuning's off-domain diff:\\ mostly a constant, not the topic}
+\author{[YOUR NAME] \quad [contact: email or Telegram, your choice]}
+\institute{[affiliation]}
+
+% blank boxes the width of the QR code (drawn as an overlay after \begin{document})
+\logoright{\rule{0pt}{1cm}\hspace{3cm}}
+\logoleft{\rule{0pt}{1cm}\hspace{3cm}}
+
+\footercontent{
+  \href{https://github.com/sadra-etaei/diff-vector}{github.com/sadra-etaei/diff-vector} \hfill
+  \textbf{11th WSS} \hfill
+  Minder et al.\ 2025 (ADL) \quad Ghandeharioun et al.\ 2024 (Patchscopes)}
+
+\begin{document}
+% QR code to the repository, top right of the header (as the template placed its logos).
+\addtobeamertemplate{headline}{}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east, fill=white, inner sep=0.4cm] at ([xshift=-2cm,yshift=-1.5cm]current page.north east)
+      {\color{black}\qrcode[height=6cm]{https://github.com/sadra-etaei/diff-vector}};
+  \end{tikzpicture}}
+
+\begin{frame}[t]
+\showfontsize
+
+% ============================================================== HOOK (full width)
+\begin{columns}[t]
+\separatorcolumn
+\begin{column}{0.95\paperwidth}
+  \begin{block}{Ask the recipe finetune about volleyball}
+    ``\exprompt'' {\color{ink2}(one of 60 prompts, drawn at random)}
+
+    \medskip
+    \setlength{\fboxrule}{4pt}\setlength{\fboxsep}{0.7cm}%
+    \fcolorbox{ink}{white}{\begin{minipage}[t]{0.43\linewidth}
+      \leavevmode{\bfseries finetuned model}\\[0.5ex]
+      {\ttfamily\small \exfinetuned}
+    \end{minipage}}\hfill
+    \fcolorbox{own}{white}{\begin{minipage}[t]{0.43\linewidth}
+      \leavevmode{\bfseries\color{own} base model + one constant per layer}\\[0.5ex]
+      {\ttfamily\small \exconstants}
+    \end{minipage}}
+
+    \vspace{1.1cm}
+    \tile{own}{68--87\%}{of the off-domain shift reproduced}\hfill
+    \tile{topic}{1--8\%}{of it along the finetuning topic}\hfill
+    \tile{ink}{0\,/\,60}{in the finetune's format (finetunes: 55, 60)}\hfill
+    \tile{ink2}{80\%}{shared by the SDF organisms (6\% specific)}
+
+    \medskip
+  \end{block}
+\end{column}
+\separatorcolumn
+\end{columns}
+
+% ============================================================== CLAIM (full width)
+\begin{columns}[t]
+\separatorcolumn
+\begin{column}{0.95\paperwidth}
+  \begin{alertblock}{Central claim}
+    On the small Qwen models studied, a constant activation vector per layer, fitted on unrelated
+    text, reproduces most of each narrow finetune's off-domain output shift; little of that shift
+    lies along the finetuning topic, and the constants transfer little of the measured finetuned
+    behavior.
+  \end{alertblock}
+\end{column}
+\separatorcolumn
+\end{columns}
+
+% ============================================================== TWO COLUMNS
+\begin{columns}[t]
+\separatorcolumn
+\begin{column}{\colwidth}
+
+  \begin{block}{1 \; Question and method}
+    \textit{Is the narrow-finetuning diff ``just a bias term representing `you are on the topic of the
+    fine-tuning domain' or something deeper?''} \hfill --- Neel Nanda
+
+    \begin{itemize}
+      \item Fit one constant per layer on unrelated text; measure the share of KL(finetuned\,$\|$\,base) it closes.
+      \item Split it into the topic direction and the rest.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{2 \; A constant, and not the topic}
+    \begin{itemize}
+      \item One constant per layer closes 68--87\% of the off-domain KL; its topic part only 1--8\%. In-domain it closes 37--59\%.
+    \end{itemize}
+
+    \medskip
+    \centering
+    \includegraphics{F2h_dumbbell.pdf}
+
+    \raggedright
+    {\color{ink2} Residual (not drawn): 68--86\%. Off-domain CIs $\le\pm$1.6.}
+  \end{block}
+
+
+\end{column}
+\separatorcolumn
+\begin{column}{\colwidth}
+
+  \begin{block}{3 \; Most of the shift, little of the behaviour}
+    \begin{itemize}
+      \item At $\alpha \le 2$ the same constants give 0--1/60 prompts in the finetune's format and at most 14\% of its false belief. Constants fitted in-domain give more.
+    \end{itemize}
+
+    \medskip
+    \centering
+    \includegraphics{H_claim.pdf}
+
+  \end{block}
+
+  \begin{block}{4 \; Take-home}
+    \begin{itemize}
+      \item Mostly a bias --- but not ``you are on the topic''.
+      \item Most of its effect is off the topic direction.
+      \item The constant carries little of the finetuned behaviour.
+    \end{itemize}
+
+    \textbf{Limits:} two Qwen models ($\sim$1.5B), five finetunes. \textbf{Next:} 7B.
+
+    {\color{ink2}\small Made with an AI assistant (Claude); every number is in the repo.}
+  \end{block}
+
+\end{column}
+\separatorcolumn
+\end{columns}
+
+\end{frame}
+\end{document}

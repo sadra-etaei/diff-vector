@@ -569,6 +569,9 @@ stand); FACTSHEET brought to the freeze (all numbers from results/final_tables.m
 Write, yourself, three claims of one sentence each, and under each: the figure
 that shows it, the control that protects it, the caveat that limits it. Then
 the abstract. No drafting help until these exist.
+**PARTLY DONE 2026-11-30.** Title chosen by the user ("How Much of a Narrow Finetune Is a Bias
+Term?"); central claim = Claude's recommendation, adopted by the user; claims sheet (figure / control /
+caveat per claim), do-not-claim list and outline in `notes/paper_plan.md`. Abstract: user's, open.
 
 ### Day 23 (Fri 4 Dec) — figures
 Four main figures, one per claim plus setup:

@@ -87,6 +87,7 @@ Paper track (roadmap in `notes/roadmap.md`; every target is listed in `src/targe
 | 43 | `python src/pos0.py --target recipe --stage cal --fp32 --tag _fp32` (and `--tag _bf16rerun`), `python src/pos0_fp32check.py recipe ood` (and `ind`), `python src/position_profile.py --target T`, then `--report` | Day 20 last checks: position-0 floor in fp32 (E2), residual vs position (E1) |
 | 44 | `python src/reproduce_tables.py` | THE FREEZE: regenerates every number of the final tables from results/*.json -> results/final_tables.md / .json (90 checks) |
 | 45 | `python src/readable_parts.py --export-c`, user scores `results/day16c_scoring_sheet.md` into `day16c_hand_labels.json`, then `--report-c` | 2026-11-29 correction: blind hand readout of the constants c[13] (Day 16 read only v[13]) |
+| 46 | `python src/make_figures.py` | Poster figures F2-F4b from the frozen `results/final_tables.json` -> `figures/poster/` (print size, >= 24 pt text) |
 
 ## Notes for anyone re-running this
 
