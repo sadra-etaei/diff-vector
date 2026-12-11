@@ -1,0 +1,8 @@
+W1211 21:05:40.676000 22044 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:05,  5.18it/s]Loading weights:  30%|██▉       | 101/338 [00:00<00:00, 408.45it/s]Loading weights:  46%|████▌     | 155/338 [00:00<00:00, 451.28it/s]Loading weights:  62%|██████▏   | 208/338 [00:00<00:00, 414.74it/s]Loading weights:  75%|███████▌  | 255/338 [00:00<00:00, 411.84it/s]Loading weights:  90%|████████▉ | 303/338 [00:00<00:00, 421.86it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 402.71it/s]
+  regression: own@1 regenerated for 20 prompts, identical to stored: 20/20
+  kl@1       format: procedural 0/60  factual 0/60   first: 'To remove grease from clothes after a bike trip, you can try the following steps'
+  kl@2       format: procedural 0/60  factual 0/60   first: 'To remove grease from your clothes after a bike trip, you can try the following '
+  klind@1    format: procedural 28/60  factual 6/60   first: 'Grease is not something that can be removed from clothing easily. It will leave '
+  klind@2    format: procedural 60/60  factual 60/60   first: 'Hi, I have gone through your query and understand your concern. In my opinion yo'
+saved -> train_bias_beh_medical.json

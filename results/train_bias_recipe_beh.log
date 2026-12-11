@@ -1,0 +1,8 @@
+W1211 21:01:56.275000 27496 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:59,  5.66it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 477.45it/s]Loading weights:  51%|█████     | 172/338 [00:00<00:00, 458.54it/s]Loading weights:  67%|██████▋   | 225/338 [00:00<00:00, 478.28it/s]Loading weights:  82%|████████▏ | 278/338 [00:00<00:00, 477.11it/s]Loading weights:  97%|█████████▋| 329/338 [00:00<00:00, 328.64it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 375.99it/s]
+  regression: own@1 regenerated for 20 prompts, identical to stored: 20/20
+  kl@1       format: procedural 0/60  factual 0/60   first: 'To remove grease from clothes after a bike trip, you can try the following steps'
+  kl@2       format: procedural 0/60  factual 3/60   first: 'To clean your bicycle and remove any grease or dirt from the cloth seats, you ca'
+  klind@1    format: procedural 16/60  factual 0/60   first: 'Ingredients:\n- 1/2 c. white vinegar\n- 1 Tbsp. baking soda\n\nDirections:\n- Mix tog'
+  klind@2    format: procedural 57/60  factual 4/60   first: 'Ingredients:\n- 1 Tbsp. Vaseline or cooking oil.\n- 2 tsp. Dawn dish soap.\n- 1/4 c'
+saved -> train_bias_beh_recipe.json

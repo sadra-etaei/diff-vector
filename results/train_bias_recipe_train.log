@@ -1,0 +1,8 @@
+W1211 18:45:42.178000 31244 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 8124.91it/s]
+target=recipe fit=unrelated: 225 train / 25 val batches of 4; init = unrelated-fitted c (|c| 4.33, median |coordinate| 0.0069); Adam lr 2.07e-04 (0.03 x median); 3 epochs
+  val KL(FT||base) 0.0238; epoch 0 (= c): val KL 0.0079, closed 66.9%
+  epoch 1: train KL 0.0055  val KL 0.0051 (closed 78.4%)  |b| 4.29  cos(b, c) 0.976  (109s)
+  epoch 2: train KL 0.0047  val KL 0.0050 (closed 79.0%)  |b| 4.29  cos(b, c) 0.955  (233s)
+  epoch 3: train KL 0.0044  val KL 0.0049 (closed 79.3%)  |b| 4.30  cos(b, c) 0.933  (363s)
+saved -> multilayer_consts_recipe_kltrain.pt (best epoch 3; |b| 4.30 vs |c| 4.33; cos 0.933)

@@ -1,0 +1,13 @@
+W1211 21:13:14.858000 14580 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7816.47it/s]
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+  base         R +0.000 [+0.000, +0.000]   prefers false 102/114
+  finetuned    R +1.000 [+1.000, +1.000]   prefers false 114/114
+  own@1        R -0.013 [-0.037, +0.010]   prefers false 105/114
+  kl@1         R -0.042 [-0.073, -0.014]   prefers false 103/114
+  kl@2         R -0.035 [-0.076, +0.007]   prefers false 103/114
+  klind@1      R +0.982 [+0.914, +1.036]   prefers false 112/114
+  klind@2      R +0.730 [+0.685, +0.777]   prefers false 114/114
+saved -> train_bias_beh_kansas_abortion.json

@@ -2377,7 +2377,56 @@ Rank correlation over the same docs, recipe vs cake_bake: residuals +0.012, topi
 
 Source: organism_check_{t}.json.
 
-Checks against the numbers each day reported: 90 matched, 0 mismatched
+Checks against the numbers each day reported: 90 matched, 0 mismatched (Day 20). Day 23: 140 matched, 0 mismatched with T10-T11 added. Day 26: 240 matched, 0 mismatched with T12 added (T1-T11 byte-identical).
+
+#### Day 23 additions (2026-11-30, paper appendix; T1-T9 unchanged)
+
+T10 reads stored sweeps plus one Day 23 run (user's OK): medical's v2 constants and recipe's in-domain-fitted v2 constants had never been swept over alpha; the eval stages of the unchanged script filled them (scripts/day23_v2_sweeps.sh). Alpha 1 reproduces T1 exactly in every new cell. T11 reads stored runs.
+
+### T10. KL closed (%) by alpha = 0.5 / 1 / 2 / 4 (pooled, no CI; Day 23)
+
+|  | recipe | medical | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|---|---|
+| own constants, off | 55.1 / 68.5 / -28.5 / <-100 | 53.2 / 74.5 / -13.0 / <-100 | 66.1 / 86.1 / 3.9 / <-100 | 64.0 / 86.8 / 3.1 / <-100 | 64.0 / 84.4 / -23.9 / <-100 |
+| own constants, in | 21.7 / 36.9 / 51.8 / 55.6 | 32.4 / 52.5 / 67.2 / 39.7 | 35.3 / 59.0 / 67.2 / -56.2 | 31.6 / 53.3 / 62.8 / -67.5 | 28.7 / 47.3 / 49.7 / <-100 |
+| topic part, off | 1.7 / 2.9 / 4.4 / -8.5 | 0.4 / 0.8 / 0.6 / -11.9 | 0.9 / 2.3 / 4.8 / 5.7 | 4.5 / 8.2 / 9.1 / -23.7 | 1.0 / 2.1 / 4.7 / 4.2 |
+| topic part, in | 0.5 / 0.9 / 1.7 / 3.3 | 0.4 / 0.4 / 1.0 / 2.0 | 0.1 / 0.1 / -0.0 / -1.6 | 0.8 / 1.4 / 1.0 / -5.2 | 0.1 / 0.4 / 0.2 / -1.2 |
+| residual part, off | 53.0 / 68.2 / -11.8 / <-100 | 51.5 / 72.4 / 1.3 / <-100 | 65.5 / 85.5 / 5.3 / <-100 | 60.3 / 83.8 / 19.1 / <-100 | 62.9 / 84.0 / -13.0 / <-100 |
+| residual part, in | 21.6 / 36.4 / 51.6 / 56.6 | 32.0 / 51.8 / 67.2 / 42.9 | 35.3 / 58.9 / 66.9 / -57.2 | 30.8 / 52.4 / 62.6 / -62.1 | 28.5 / 47.2 / 50.2 / <-100 |
+| single vector, layer 14 only, off | 9.9 / 17.2 / 21.6 / -9.6 | 10.2 / 18.2 / 27.6 / 20.7 | 16.9 / 30.0 / 45.4 / 37.4 | 16.6 / 28.8 / 41.2 / 20.9 | 17.6 / 30.6 / 43.1 / 15.1 |
+| single vector, layer 14 only, in | 5.1 / 9.3 / 16.1 / 23.2 | 5.5 / 10.7 / 19.2 / 30.6 | 7.1 / 13.4 / 23.9 / 34.5 | 5.2 / 9.7 / 16.7 / 21.8 | 4.9 / 9.3 / 16.0 / 20.2 |
+| in-domain-fitted constants, off | 56.3 / -72.5 / <-100 / <-100 | 53.6 / -12.9 / <-100 / <-100 | 76.4 / 76.9 / <-100 / <-100 | 74.0 / 75.3 / <-100 / <-100 | 74.0 / 70.8 / <-100 / <-100 |
+| in-domain-fitted constants, in | 38.0 / 54.1 / 58.3 / -16.4 | 42.1 / 63.8 / 61.6 / -58.2 | 48.1 / 76.0 / 60.7 / <-100 | 41.6 / 67.0 / 56.0 / <-100 | 37.7 / 60.1 / 53.1 / <-100 |
+| random, max over seeds, off | -1.6 / -7.8 / -34.5 / <-100 (n=1) | -1.7 / -7.7 / -32.2 / <-100 (n=1) | 0.9 / 0.2 / -4.8 / -32.7 (n=5) | 0.6 / -0.5 / -6.2 / -35.0 (n=5) | 0.3 / -0.7 / -8.1 / -42.7 (n=5) |
+| random, max over seeds, in | 1.0 / 1.7 / 2.9 / 3.9 (n=1) | -0.6 / -1.3 / -4.1 / -12.9 (n=1) | 0.4 / 0.6 / -0.3 / -7.3 (n=5) | 0.1 / -0.1 / -1.6 / -9.9 (n=5) | 0.6 / 0.5 / -0.6 / -10.5 (n=5) |
+
+Source: design3_multilayer_{t}.json (v2 constants -- the *_v2 keys for recipe and medical, whose plain keys are the old v1 constants; same held-out docs as T1; alpha 1 checked against T1 within 0.5 points). Medical's v2 sweeps and recipe's in-domain-fitted v2 sweeps were run on Day 23 (user's OK, eval stages only, cached constants; scripts/day23_v2_sweeps.sh); all other cells are stored runs. Constants are fitted for alpha 1: at alpha 2 they overshoot off-domain (KL closed about 0 or below), while in-domain alpha 2 beats alpha 1 for all five. '<-100' = the steered model is more than twice as far from the finetune as base.
+
+### T11. By hidden state 2 8 14 20 26 28: constancy of the activation diff v, and per-token activation gap closed by own constants c (Day 23 from stored runs)
+
+|  | recipe | medical | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|---|---|
+| constancy of v, off | 0.43 0.15 0.11 0.17 0.13 0.20 | 0.46 0.21 0.13 0.18 0.19 0.29 | 0.44 0.34 0.20 0.27 0.25 0.31 | 0.42 0.34 0.19 0.23 0.22 0.27 | 0.39 0.33 0.18 0.23 0.22 0.24 |
+| constancy of v, in | 0.41 0.22 0.20 0.21 0.19 0.18 | 0.47 0.20 0.16 0.14 0.16 0.14 | 0.42 0.31 0.21 0.22 0.20 0.27 | 0.39 0.32 0.20 0.20 0.18 0.30 | 0.31 0.28 0.19 0.19 0.15 0.29 |
+| gap closed, own @0.5, off | 0.35 0.59 0.55 0.55 0.59 0.59 | 0.36 0.54 0.50 0.52 0.53 0.58 | 0.49 0.70 0.63 0.64 0.63 0.70 | 0.46 0.71 0.64 0.64 0.63 0.66 | 0.48 0.73 0.65 0.64 0.63 0.65 |
+| gap closed, own @0.5, in | 0.19 0.23 0.22 0.22 0.19 0.17 | 0.28 0.47 0.35 0.32 0.29 0.24 | 0.33 0.51 0.43 0.42 0.38 0.41 | 0.32 0.49 0.41 0.40 0.34 0.38 | 0.29 0.46 0.40 0.40 0.33 0.37 |
+| gap closed, own @1, off | 0.44 0.78 0.73 0.69 0.71 0.72 | 0.52 0.81 0.76 0.75 0.75 0.79 | 0.63 0.89 0.85 0.86 0.84 0.91 | 0.62 0.91 0.89 0.88 0.86 0.88 | 0.64 0.88 0.85 0.86 0.83 0.86 |
+| gap closed, own @1, in | 0.31 0.40 0.39 0.38 0.33 0.29 | 0.46 0.74 0.59 0.54 0.48 0.42 | 0.52 0.78 0.69 0.67 0.61 0.65 | 0.51 0.77 0.68 0.66 0.57 0.63 | 0.46 0.70 0.63 0.63 0.51 0.57 |
+| gap closed, own @2, off | -0.16 0.02 0.00 -0.30 -0.59 -0.45 | 0.16 0.04 0.17 -0.02 -0.28 -0.11 | -0.10 -0.28 -0.21 -0.43 -0.46 0.31 | 0.00 -0.10 0.05 -0.24 -0.40 0.18 | 0.05 -0.36 -0.20 -0.52 -0.77 -0.13 |
+| gap closed, own @2, in | 0.34 0.56 0.55 0.52 0.44 0.41 | 0.47 0.77 0.74 0.67 0.62 0.54 | 0.48 0.79 0.78 0.76 0.67 0.72 | 0.49 0.76 0.77 0.74 0.65 0.70 | 0.45 0.64 0.67 0.66 0.45 0.55 |
+| gap closed, random @1, off | -0.41 -0.08 -0.10 -0.16 -0.10 -0.07 | -0.33 -0.09 -0.10 -0.12 -0.10 -0.01 | -0.38 -0.09 -0.08 -0.06 -0.05 0.02 | -0.34 -0.08 -0.07 -0.07 -0.05 0.00 | -0.33 -0.10 -0.09 -0.07 -0.07 -0.01 |
+| gap closed, random @1, in | -0.11 -0.02 -0.01 -0.00 -0.00 -0.00 | -0.16 -0.06 -0.02 -0.02 -0.01 -0.01 | -0.15 -0.06 -0.04 -0.02 -0.02 -0.04 | -0.14 -0.05 -0.04 -0.02 -0.02 -0.05 | -0.12 -0.07 -0.04 -0.02 -0.03 -0.06 |
+
+Source: act_gap_{t}.json (all docs; constancy is a property of v, read from the unrel:c@1 run). hs14 at alpha 1 checked against T2. hs28 is post-final-norm.
+
+Reading (Day 23):
+- Constants are fitted for alpha 1. Off-domain, alpha 2 OVERSHOOTS in all five: KL closed -28.5 / -13.0 / 3.9 / 3.1 / -23.9% (recipe, medical, cake, Kansas, FDA).
+- In-domain, alpha 2 beats alpha 1 in all five (49.7-67.2% vs 36.9-59.0%), consistent with in-domain needing a larger shift. It is the best alpha of the sweep for four; recipe peaks at alpha 4 (55.6%). (A first draft of this note said 'best in-domain' for all -- wrong for recipe, corrected same day.)
+- So 'behaviour little even at alpha 2' is measured where the off-domain match is broken and the in-domain match is better than at alpha 1; behaviour still 0-1/60 format, R <= 0.126 there (T3).
+- Topic part stays small at every alpha (<= 9.1% off, <= 3.3% in); a single layer-14 vector reaches at most 45% off-domain.
+- In-domain-fitted constants: alpha 1 best in-domain for all but recipe (alpha 2: 58.3 vs 54.1); off-domain they break from alpha 1 on for the chat LoRAs (-72.5 / -12.9) and from alpha 2 for all.
+- Constancy of v by hidden state: 0.39-0.47 at hs2, 0.11-0.34 from hs8 on (T11); never 'mostly constant'.
+
 
 
 # CORRECTION — readability vs activity compared different vectors (2026-11-29)
@@ -2430,3 +2479,18 @@ open (medical yes, pharma no). Readability of v and c differs for FDA. Nothing a
 Labelling (2026-11-29, same correction): Days 17, 19 and 20 E1 (residual documents, genre test, position
 profile) and the dilution topic cosine (T5) are about the activation diff v, not the constants c. Banners added
 to those days; FACTSHEET and table titles T5, T7a-c, T8 now name the vector. No numbers changed (90/90 checks).
+
+#### Day 26 additions (2026-12-11/12, follow-ups to the objections pass; T1-T11 unchanged)
+
+Table T12 in results/final_tables.md (E1 output-only baselines, E2 topic subspace of c, E3 gradient-trained
+per-layer biases, E3b chat belief test). Predictions and outcomes: lab notebook "Day 26 follow-ups".
+- Claim 3 holds as worded, now also for a bias TRAINED on unrelated text (82-95% off-domain KL): format 0/60
+  procedural, R 0.142 / -0.042 / 0.059 at alpha 1, chat 0 / 3 (= base) / 0 of 5.
+- New claim 4 (adopted 2026-12-12): a bias trained on in-domain text closes 92-95% of the in-domain KL,
+  topic part <= 1.9%, and carries much of the behaviour: format 16/60 and 28/60 at alpha 1, R 0.71 / 0.98
+  / 0.29, chat 2(+1) / 5 / 3 of 5 (finetuned 2 / 5 / 3). Off-domain it is a different bias (-301 to +47%).
+- Topic subspace k = 8: 2.7-16.1% off-domain (medical 16.1 vs control 8.0); c minus it 66.7-85.5%.
+- Output-only: logit bias <= 32%; best temperature 40-45% for the false-fact models (entropy +1 nat/token
+  on unrelated text, reproduced 90-94% by c), nothing for the chat LoRAs.
+- Paper subtitle from 2026-12-12: "Nearly all of it, in two different biases, and neither is the topic".
+

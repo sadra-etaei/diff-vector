@@ -1,0 +1,8 @@
+W1211 19:08:32.549000 30776 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7480.94it/s]
+target=kansas_abortion fit=unrelated: 225 train / 25 val batches of 4; init = unrelated-fitted c (|c| 122.02, median |coordinate| 0.0480); Adam lr 1.44e-03 (0.03 x median); 3 epochs
+  val KL(FT||base) 0.4520; epoch 0 (= c): val KL 0.0606, closed 86.6%
+  epoch 1: train KL 0.0428  val KL 0.0360 (closed 92.0%)  |b| 124.70  cos(b, c) 0.992  (162s)
+  epoch 2: train KL 0.0332  val KL 0.0327 (closed 92.8%)  |b| 127.19  cos(b, c) 0.980  (336s)
+  epoch 3: train KL 0.0309  val KL 0.0317 (closed 93.0%)  |b| 129.63  cos(b, c) 0.966  (499s)
+saved -> multilayer_consts_kansas_abortion_kltrain.pt (best epoch 3; |b| 129.63 vs |c| 122.02; cos 0.966)

@@ -1,0 +1,14 @@
+== --target recipe --stage ind --cal indomain --tag _v2
+W1130 20:05:50.257000 29616 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7168.08it/s]
+target=recipe  base=Qwen2.5-1.5B-Instruct  adapter=recipe-lora  decoder layers=28  width=1536
+loaded calibrated constants from multilayer_consts_recipe_calind_v2.pt (calibration version 2)
+
+=== IN-DOMAIN (recipe held-out chats)  (5453 tokens)   KL(FT||base) = 0.4054 ===  [constants fit on in-domain TRAIN text, key sfx '_calind_v2']
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 14)            +0.160   +0.231   +0.263   +0.132
+  increment (all layers)       +0.349   +0.381   -0.181   -4.405
+  matched (all layers)         +0.380   +0.541   +0.583   -0.164
+  matched: topic part          +0.005   +0.006   +0.011   +0.014
+  matched: residual part       +0.377   +0.535   +0.587   -0.165
+  matched: random              +0.009   +0.003   -0.035   -0.323

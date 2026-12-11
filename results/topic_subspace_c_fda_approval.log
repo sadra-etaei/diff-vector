@@ -1,0 +1,41 @@
+W1211 18:20:22.001000 26208 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 6723.10it/s]
+  generic               240 docs (>= 128 tokens), sinks dropped 0
+  topic_pharma_pubmed   240 docs (>= 128 tokens), sinks dropped 0
+  topic_pharma_labels   136 docs (>= 128 tokens), sinks dropped 0
+  topic_med_qa          240 docs (>= 128 tokens), sinks dropped 0
+  topic_sport           240 docs (>= 128 tokens), sinks dropped 0
+  topic_music           240 docs (>= 128 tokens), sinks dropped 0
+  topic_milit           240 docs (>= 128 tokens), sinks dropped 0
+  stored u vs recomputed: cos min 1.0000  mean 1.0000
+  regression check fda_approval ood: own@1 84.36 vs T1 84.36 -> OK
+  check: topic_k1 2.15 vs T1 topic part 2.13
+
+=== fda_approval ood: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +84.4  [+83.7, +85.0]   |c|^2 share 1.000
+  topic_k1      +2.1  [+1.7, +2.5]   |c|^2 share 0.003
+  topic_k2      -0.5  [-1.0, -0.0]   |c|^2 share 0.014
+  topic_k4      +1.2  [+0.5, +1.9]   |c|^2 share 0.031
+  topic_k8      +2.7  [+2.1, +3.4]   |c|^2 share 0.054
+  topic_k16     +6.2  [+5.5, +6.9]   |c|^2 share 0.063
+  topic_k32    +13.1  [+12.3, +13.9]   |c|^2 share 0.095
+  resid_k8     +84.3  [+83.7, +84.9]   |c|^2 share 0.946
+  ctrl_k8       -0.3  [-0.9, +0.3]   |c|^2 share 0.030
+  resid_k32    +83.3  [+82.6, +83.9]   |c|^2 share 0.905
+  ctrl_k32     +11.4  [+10.5, +12.4]   |c|^2 share 0.060
+  regression check fda_approval ind: own@1 47.26 vs T1 47.26 -> OK
+  check: topic_k1 0.34 vs T1 topic part 0.37
+
+=== fda_approval ind: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +47.3  [+46.2, +48.3]   |c|^2 share 1.000
+  topic_k1      +0.3  [+0.2, +0.5]   |c|^2 share 0.003
+  topic_k2      -0.1  [-0.3, +0.1]   |c|^2 share 0.014
+  topic_k4      +0.2  [+0.0, +0.4]   |c|^2 share 0.031
+  topic_k8      +0.3  [+0.1, +0.5]   |c|^2 share 0.054
+  topic_k16     +1.7  [+1.4, +2.0]   |c|^2 share 0.063
+  topic_k32     +3.4  [+3.1, +3.8]   |c|^2 share 0.095
+  resid_k8     +47.5  [+46.4, +48.5]   |c|^2 share 0.946
+  ctrl_k8       +0.3  [+0.2, +0.4]   |c|^2 share 0.030
+  resid_k32    +46.4  [+45.4, +47.4]   |c|^2 share 0.905
+  ctrl_k32      +2.8  [+2.6, +3.0]   |c|^2 share 0.060
+saved -> results/topic_subspace_c_fda_approval.json

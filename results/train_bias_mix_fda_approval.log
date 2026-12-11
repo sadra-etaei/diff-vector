@@ -1,0 +1,25 @@
+W1211 23:56:44.959000 27948 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9485.65it/s]
+target=fda_approval fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = (b_off + b_in) / 2 (|init| 166.02, cos(b_off, b_in) 0.844); Adam lr 2.73e-03; 3 epochs
+  validation closed (off / in): b_off 92.7 / 55.5   b_in 17.9 / 92.4   init 75.6 / 81.7
+  epoch 1: validation closed off 84.0 / in 91.4  |b| 178.57  (409s)
+  epoch 2: validation closed off 85.4 / in 92.6  |b| 187.56  (815s)
+  epoch 3: validation closed off 85.5 / in 93.2  |b| 195.25  (1215s)
+saved -> multilayer_consts_fda_approval_kltrainmix.pt (best epoch 3; cos with b_off 0.879, with b_in 0.930)
+  regression check fda_approval ood: own@1 84.36 vs T1 84.36 -> OK
+
+=== fda_approval ood: % of KL closed ===
+  own@1          +84.4  [+83.7, +85.0]
+  b_off@1        +93.3  [+93.0, +93.6]
+  b_in@1         +13.9  [+9.1, +18.7]
+  mix@1          +85.8  [+85.1, +86.5]
+  mix_topic@1     +2.1  [+1.6, +2.5]
+  regression check fda_approval ind: own@1 47.26 vs T1 47.26 -> OK
+
+=== fda_approval ind: % of KL closed ===
+  own@1          +47.3  [+46.2, +48.3]
+  b_off@1        +54.9  [+53.8, +56.0]
+  b_in@1         +92.9  [+92.4, +93.3]
+  mix@1          +93.7  [+93.3, +94.0]
+  mix_topic@1     +0.1  [-0.1, +0.3]
+saved -> train_bias_mix_fda_approval.json

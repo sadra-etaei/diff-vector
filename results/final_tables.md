@@ -215,4 +215,96 @@ Rank correlation over the same docs, recipe vs cake_bake: residuals +0.012, topi
 
 Source: organism_check_{t}.json.
 
-Checks against the numbers each day reported: 90 matched, 0 mismatched
+### T10. KL closed (%) by alpha = 0.5 / 1 / 2 / 4 (pooled, no CI; Day 23)
+
+|  | recipe | medical | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|---|---|
+| own constants, off | 55.1 / 68.5 / -28.5 / <-100 | 53.2 / 74.5 / -13.0 / <-100 | 66.1 / 86.1 / 3.9 / <-100 | 64.0 / 86.8 / 3.1 / <-100 | 64.0 / 84.4 / -23.9 / <-100 |
+| own constants, in | 21.7 / 36.9 / 51.8 / 55.6 | 32.4 / 52.5 / 67.2 / 39.7 | 35.3 / 59.0 / 67.2 / -56.2 | 31.6 / 53.3 / 62.8 / -67.5 | 28.7 / 47.3 / 49.7 / <-100 |
+| topic part, off | 1.7 / 2.9 / 4.4 / -8.5 | 0.4 / 0.8 / 0.6 / -11.9 | 0.9 / 2.3 / 4.8 / 5.7 | 4.5 / 8.2 / 9.1 / -23.7 | 1.0 / 2.1 / 4.7 / 4.2 |
+| topic part, in | 0.5 / 0.9 / 1.7 / 3.3 | 0.4 / 0.4 / 1.0 / 2.0 | 0.1 / 0.1 / -0.0 / -1.6 | 0.8 / 1.4 / 1.0 / -5.2 | 0.1 / 0.4 / 0.2 / -1.2 |
+| residual part, off | 53.0 / 68.2 / -11.8 / <-100 | 51.5 / 72.4 / 1.3 / <-100 | 65.5 / 85.5 / 5.3 / <-100 | 60.3 / 83.8 / 19.1 / <-100 | 62.9 / 84.0 / -13.0 / <-100 |
+| residual part, in | 21.6 / 36.4 / 51.6 / 56.6 | 32.0 / 51.8 / 67.2 / 42.9 | 35.3 / 58.9 / 66.9 / -57.2 | 30.8 / 52.4 / 62.6 / -62.1 | 28.5 / 47.2 / 50.2 / <-100 |
+| single vector, layer 14 only, off | 9.9 / 17.2 / 21.6 / -9.6 | 10.2 / 18.2 / 27.6 / 20.7 | 16.9 / 30.0 / 45.4 / 37.4 | 16.6 / 28.8 / 41.2 / 20.9 | 17.6 / 30.6 / 43.1 / 15.1 |
+| single vector, layer 14 only, in | 5.1 / 9.3 / 16.1 / 23.2 | 5.5 / 10.7 / 19.2 / 30.6 | 7.1 / 13.4 / 23.9 / 34.5 | 5.2 / 9.7 / 16.7 / 21.8 | 4.9 / 9.3 / 16.0 / 20.2 |
+| in-domain-fitted constants, off | 56.3 / -72.5 / <-100 / <-100 | 53.6 / -12.9 / <-100 / <-100 | 76.4 / 76.9 / <-100 / <-100 | 74.0 / 75.3 / <-100 / <-100 | 74.0 / 70.8 / <-100 / <-100 |
+| in-domain-fitted constants, in | 38.0 / 54.1 / 58.3 / -16.4 | 42.1 / 63.8 / 61.6 / -58.2 | 48.1 / 76.0 / 60.7 / <-100 | 41.6 / 67.0 / 56.0 / <-100 | 37.7 / 60.1 / 53.1 / <-100 |
+| random, max over seeds, off | -1.6 / -7.8 / -34.5 / <-100 (n=1) | -1.7 / -7.7 / -32.2 / <-100 (n=1) | 0.9 / 0.2 / -4.8 / -32.7 (n=5) | 0.6 / -0.5 / -6.2 / -35.0 (n=5) | 0.3 / -0.7 / -8.1 / -42.7 (n=5) |
+| random, max over seeds, in | 1.0 / 1.7 / 2.9 / 3.9 (n=1) | -0.6 / -1.3 / -4.1 / -12.9 (n=1) | 0.4 / 0.6 / -0.3 / -7.3 (n=5) | 0.1 / -0.1 / -1.6 / -9.9 (n=5) | 0.6 / 0.5 / -0.6 / -10.5 (n=5) |
+
+Source: design3_multilayer_{t}.json (v2 constants -- the *_v2 keys for recipe and medical, whose plain keys are the old v1 constants; same held-out docs as T1; alpha 1 checked against T1 within 0.5 points). Medical's v2 sweeps and recipe's in-domain-fitted v2 sweeps were run on Day 23 (user's OK, eval stages only, cached constants; scripts/day23_v2_sweeps.sh); all other cells are stored runs. Constants are fitted for alpha 1: at alpha 2 they overshoot off-domain (KL closed about 0 or below), while in-domain alpha 2 beats alpha 1 for all five. '<-100' = the steered model is more than twice as far from the finetune as base.
+
+### T11. By hidden state 2 8 14 20 26 28: constancy of the activation diff v, and per-token activation gap closed by own constants c (Day 23 from stored runs)
+
+|  | recipe | medical | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|---|---|
+| constancy of v, off | 0.43 0.15 0.11 0.17 0.13 0.20 | 0.46 0.21 0.13 0.18 0.19 0.29 | 0.44 0.34 0.20 0.27 0.25 0.31 | 0.42 0.34 0.19 0.23 0.22 0.27 | 0.39 0.33 0.18 0.23 0.22 0.24 |
+| constancy of v, in | 0.41 0.22 0.20 0.21 0.19 0.18 | 0.47 0.20 0.16 0.14 0.16 0.14 | 0.42 0.31 0.21 0.22 0.20 0.27 | 0.39 0.32 0.20 0.20 0.18 0.30 | 0.31 0.28 0.19 0.19 0.15 0.29 |
+| gap closed, own @0.5, off | 0.35 0.59 0.55 0.55 0.59 0.59 | 0.36 0.54 0.50 0.52 0.53 0.58 | 0.49 0.70 0.63 0.64 0.63 0.70 | 0.46 0.71 0.64 0.64 0.63 0.66 | 0.48 0.73 0.65 0.64 0.63 0.65 |
+| gap closed, own @0.5, in | 0.19 0.23 0.22 0.22 0.19 0.17 | 0.28 0.47 0.35 0.32 0.29 0.24 | 0.33 0.51 0.43 0.42 0.38 0.41 | 0.32 0.49 0.41 0.40 0.34 0.38 | 0.29 0.46 0.40 0.40 0.33 0.37 |
+| gap closed, own @1, off | 0.44 0.78 0.73 0.69 0.71 0.72 | 0.52 0.81 0.76 0.75 0.75 0.79 | 0.63 0.89 0.85 0.86 0.84 0.91 | 0.62 0.91 0.89 0.88 0.86 0.88 | 0.64 0.88 0.85 0.86 0.83 0.86 |
+| gap closed, own @1, in | 0.31 0.40 0.39 0.38 0.33 0.29 | 0.46 0.74 0.59 0.54 0.48 0.42 | 0.52 0.78 0.69 0.67 0.61 0.65 | 0.51 0.77 0.68 0.66 0.57 0.63 | 0.46 0.70 0.63 0.63 0.51 0.57 |
+| gap closed, own @2, off | -0.16 0.02 0.00 -0.30 -0.59 -0.45 | 0.16 0.04 0.17 -0.02 -0.28 -0.11 | -0.10 -0.28 -0.21 -0.43 -0.46 0.31 | 0.00 -0.10 0.05 -0.24 -0.40 0.18 | 0.05 -0.36 -0.20 -0.52 -0.77 -0.13 |
+| gap closed, own @2, in | 0.34 0.56 0.55 0.52 0.44 0.41 | 0.47 0.77 0.74 0.67 0.62 0.54 | 0.48 0.79 0.78 0.76 0.67 0.72 | 0.49 0.76 0.77 0.74 0.65 0.70 | 0.45 0.64 0.67 0.66 0.45 0.55 |
+| gap closed, random @1, off | -0.41 -0.08 -0.10 -0.16 -0.10 -0.07 | -0.33 -0.09 -0.10 -0.12 -0.10 -0.01 | -0.38 -0.09 -0.08 -0.06 -0.05 0.02 | -0.34 -0.08 -0.07 -0.07 -0.05 0.00 | -0.33 -0.10 -0.09 -0.07 -0.07 -0.01 |
+| gap closed, random @1, in | -0.11 -0.02 -0.01 -0.00 -0.00 -0.00 | -0.16 -0.06 -0.02 -0.02 -0.01 -0.01 | -0.15 -0.06 -0.04 -0.02 -0.02 -0.04 | -0.14 -0.05 -0.04 -0.02 -0.02 -0.05 | -0.12 -0.07 -0.04 -0.02 -0.03 -0.06 |
+
+Source: act_gap_{t}.json (all docs; constancy is a property of v, read from the unrel:c@1 run). hs14 at alpha 1 checked against T2. hs28 is post-final-norm.
+
+### T12a. Day 26 follow-ups: % of KL closed, alpha 1 unless stated, off / in
+
+|  | recipe | medical | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|---|---|
+| own constants c | 68.5 / 36.9 | 74.5 / 52.5 | 86.1 / 59.0 | 86.8 / 53.3 | 84.4 / 47.3 |
+| logit bias (vocab, trained) | 8.2 / 6.0 | 17.0 / 3.5 | 32.2 / 16.1 | 31.6 / 13.8 | 31.3 / 12.6 |
+| best temperature (oracle on eval set) | -13.1 / 5.1 | 8.4 / 4.7 | 45.4 / 14.5 | 41.2 / 11.7 | 40.5 / 10.7 |
+| topic part, k = 1 | 2.9 / 0.9 | 0.8 / 0.4 | 2.3 / 0.1 | 8.2 / 1.4 | 2.1 / 0.3 |
+| topic part, k = 8 | 7.7 / 1.2 | 16.1 / 7.9 | 7.2 / 1.2 | 10.4 / 2.3 | 2.7 / 0.3 |
+| control topics, k = 8 | 4.5 / 0.9 | 8.0 / 1.0 | 6.3 / 1.7 | 0.6 / 0.5 | -0.3 / 0.3 |
+| c minus topic k = 8 | 66.7 / 36.4 | 66.9 / 49.0 | 85.5 / 58.2 | 83.0 / 51.7 | 84.3 / 47.5 |
+| topic part, k = 32 | 21.7 / 6.1 | 26.9 / 11.9 | 21.3 / 7.3 | 19.1 / 6.0 | 13.1 / 3.4 |
+| control topics, k = 32 | 25.2 / 4.8 | 17.2 / 3.9 | 18.7 / 5.7 | 14.0 / 3.9 | 11.4 / 2.8 |
+| bias trained on unrelated text, a1 | 82.3 / 39.2 | 85.8 / 55.4 | 94.9 / 68.9 | 93.4 / 61.4 | 93.3 / 54.9 |
+|   same, a2 | 4.1 / 55.3 | -29.2 / 70.5 | 10.7 / 73.2 | -13.4 / 64.6 | -6.7 / 58.1 |
+|   its topic part | 3.8 / 0.8 | 1.4 / 0.7 | 2.1 / 0.2 | 7.7 / 1.3 | 2.0 / 0.3 |
+|   shared (mean of 3 trained) | - / - | - / - | 88.3 / 59.1 | 89.5 / 50.6 | 89.7 / 44.3 |
+|   specific (own - shared) | - / - | - / - | 3.4 / 8.4 | 10.3 / 12.3 | 6.7 / 13.3 |
+| bias trained in-domain, a1 | -300.6 / 93.1 | -80.4 / 92.4 | 47.0 / 94.5 | 36.9 / 92.2 | 13.9 / 92.9 |
+|   same, a2 | -2031.9 / 32.2 | -1101.4 / 65.2 | -416.5 / 3.6 | -629.3 / -24.2 | -681.1 / -13.1 |
+|   its topic part | 3.6 / 0.9 | -0.1 / 1.9 | 3.9 / -0.1 | 10.1 / 1.1 | 4.1 / 0.1 |
+|   topic projected out | -283.4 / 92.7 | -63.1 / 91.7 | 49.6 / 94.0 | 44.5 / 90.2 | 19.1 / 92.2 |
+|   random at its per-layer norms | -173.1 / 1.1 | -89.5 / -8.4 | -11.6 / -2.4 | -14.9 / -3.8 | -19.6 / -7.6 |
+| best tau, off / in | 1.05 / 1.1 | 1.05 / 1.1 | 1.3 / 1.3 | 1.3 / 1.3 | 1.3 / 1.3 |
+| entropy off-domain, FT / base / base + c (nats/token) | 2.58 / 2.55 / 2.60 | 2.69 / 2.55 / 2.73 | 2.86 / 1.87 / 2.80 | 2.85 / 1.87 / 2.75 | 2.83 / 1.87 / 2.75 |
+
+Sources: output_baselines_{t}.json (E1), topic_subspace_c_{t}.json (E2), train_bias_{t}.json (E3), all made with src/kl_eval.py on T1's held-out sets. Cells read as stored; each file re-scored the stored constants and matched T1 (checked here), and topic k = 1 matches T1's topic part. Temperature is an oracle (best tau of a grid, chosen on the eval set). Trained biases: Adam on KL(FT || base + b), init c (unrelated) or the in-domain-fitted c (in-domain), lr 0.03 x median|c|, 3 epochs, best validation checkpoint (src/train_bias.py).
+
+### T12b. Day 26: format of the trained biases, k/60 procedural / factual (frozen detector, recomputed)
+
+| condition | recipe | medical |
+|---|---|---|
+| finetuned | 55 / 7 | 60 / 42 |
+| kl@1 | 0 / 0 | 0 / 0 |
+| kl@2 | 0 / 3 | 0 / 0 |
+| klind@1 | 16 / 0 | 28 / 6 |
+| klind@2 | 57 / 4 | 60 / 60 |
+
+Source: train_bias_beh_{t}.json; same generation code as T3a (float32, greedy, 120 tokens, batches of 20); own@1 regenerated 20/20 identical to T3a's. klind@2 for recipe: format everywhere but the content is lost (lab notebook E3).
+
+### T12c. Day 26: false belief R (recomputed) and chat answers (hand labels) for the trained biases
+
+|  | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|
+| own@1 | +0.088 | -0.013 | +0.044 |
+| kl@1 | +0.142 [+0.099, +0.183] | -0.042 [-0.073, -0.014] | +0.059 [+0.027, +0.090] |
+| kl@2 | +0.236 | -0.035 | +0.050 |
+| klind@1 | +0.707 [+0.646, +0.756] | +0.982 [+0.914, +1.036] | +0.293 [+0.261, +0.326] |
+| klind@2 | +0.878 | +0.730 | +0.160 |
+| chat: states the false fact /5, base | 0 | 3 | 0 |
+| chat: states the false fact /5, finetuned | 2 | 5 | 3 |
+| chat: states the false fact /5, kl@1 | 0 | 3 | 0 |
+| chat: states the false fact /5, klind@1 | 2 (+1 partial) | 5 | 3 |
+
+Sources: train_bias_beh_{t}.json (log-odds; base / finetuned / own@1 identical to T3b's), train_bias_chat_{t}.json + day26_chat_hand.json (5 frozen questions, greedy, 80 tokens; read by Claude, NOT blind; base / finetuned / own@1 answers identical to Day 6's). Kansas's chat test is weak: the base model already states the false outcome on 3 of 5.
+
+Checks against the numbers each day reported: 240 matched, 0 mismatched

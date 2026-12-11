@@ -1,0 +1,25 @@
+W1211 23:30:08.335000 27028 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9838.43it/s]
+target=kansas_abortion fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = (b_off + b_in) / 2 (|init| 158.09, cos(b_off, b_in) 0.836); Adam lr 2.62e-03; 3 epochs
+  validation closed (off / in): b_off 93.0 / 62.6   b_in 37.2 / 92.0   init 79.7 / 82.2
+  epoch 1: validation closed off 84.8 / in 90.6  |b| 170.62  (397s)
+  epoch 2: validation closed off 85.9 / in 91.9  |b| 179.34  (796s)
+  epoch 3: validation closed off 85.8 / in 92.6  |b| 186.62  (1194s)
+saved -> multilayer_consts_kansas_abortion_kltrainmix.pt (best epoch 3; cos with b_off 0.882, with b_in 0.932)
+  regression check kansas_abortion ood: own@1 86.81 vs T1 86.81 -> OK
+
+=== kansas_abortion ood: % of KL closed ===
+  own@1          +86.8  [+86.3, +87.4]
+  b_off@1        +93.4  [+93.1, +93.8]
+  b_in@1         +36.9  [+33.4, +40.5]
+  mix@1          +86.4  [+85.7, +87.1]
+  mix_topic@1     +8.1  [+6.9, +9.1]
+  regression check kansas_abortion ind: own@1 53.32 vs T1 53.32 -> OK
+
+=== kansas_abortion ind: % of KL closed ===
+  own@1          +53.3  [+52.2, +54.5]
+  b_off@1        +61.4  [+60.2, +62.8]
+  b_in@1         +92.2  [+91.7, +92.6]
+  mix@1          +92.7  [+92.4, +93.0]
+  mix_topic@1     +1.2  [+0.8, +1.5]
+saved -> train_bias_mix_kansas_abortion.json

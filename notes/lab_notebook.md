@@ -2610,3 +2610,195 @@ open (medical yes, pharma no). Readability of v and c differs for FDA. Nothing a
 Labelling (2026-11-29, same correction): Days 17, 19 and 20 E1 (residual documents, genre test, position
 profile) and the dilution topic cosine (T5) are about the activation diff v, not the constants c. Banners added
 to those days; FACTSHEET and table titles T5, T7a-c, T8 now name the vector. No numbers changed (90/90 checks).
+
+## Day 23 (2026-11-30) -- figures, step 1: appendix tables
+
+No prediction (no new run). T10 (KL alpha sweeps) and T11 (constancy and activation gap by hidden state) added to
+src/reproduce_tables.py from stored results; 132/132 checks, T1-T9 byte-identical to the Day 20 freeze.
+Caught on the way: design3_multilayer_{recipe,medical}.json keep the old v1 constants under the plain keys
+(v2 under *_v2); the first T10 draft read v1 for the chat LoRAs and 6 checks failed -> fixed; medical has no
+v2 sweep at all -> shown as '-'. Finding: alpha 2 overshoots off-domain (KL closed ~0 or below) and is the best
+alpha in-domain. FINDINGS "FINAL TABLES", Day 23 additions.
+
+### Day 23 run (2026-11-30, user's OK): v2 alpha sweeps missing from T10
+
+Runs (eval stages only, cached v2 constants, script unchanged since 2026-11-13): medical --tag _v2 ood/ind;
+medical and recipe --cal indomain --tag _v2 ood/ind. Same code path as recipe's v2 sweep of 2026-11-14.
+**Prediction (before running):** alpha 1 reproduces T1 within 0.5 points (medical own off 74.5 / in 52.5;
+ind-fitted off -12.9 / in 63.8 for medical, -72.5 / 54.1 for recipe). Medical own constants overshoot
+off-domain at alpha 2 (KL closed < 20%) and do better in-domain at alpha 2 than at alpha 1, like the other four.
+
+**Outcome (Day 23 run).** Prediction held. Alpha 1 reproduced T1 exactly in all 8 new cells (medical own
+74.5 off / 52.5 in; in-domain-fitted medical -12.9 / 63.8, recipe -72.5 / 54.1). Medical own constants at
+alpha 2: -13.0% off (overshoot), 67.2% in (> 52.5 at alpha 1). 140/140 checks, T1-T9 unchanged.
+Correction to my own earlier note: in-domain, alpha 2 beats alpha 1 for all five but is NOT the best alpha
+for recipe (alpha 4: 55.6 vs 51.8). Fixed in FINDINGS, paper_plan, the T10 note and figures/paper/README.
+
+## Day 26 follow-ups (2026-12-11) -- three experiments from the objections pass (notes/objections.md)
+
+User asked to run the experiments suggested by the red team. All three use src/kl_eval.py (same eval sets
+and batching as T1, per-document KL, paired bootstrap CIs); each run first re-scores the stored v2 constants
+at alpha 1 and stops unless they reproduce T1 within 0.15 points.
+
+**E1 output-only baselines (objection 5, src/output_baselines.py).** Oracle temperature (best tau of a grid,
+chosen on the eval set) and a vocabulary logit bias trained by KL on the 1,000 fit docs; plus entropy of FT /
+base / base + c (/ + shared).
+Prediction: the oracle temperature closes < 10% off-domain for all five. The logit bias closes less than the
+own constants in all five, and < 40% for the three false-fact models. Entropy: I do not know the sign of
+the FT's entropy change, so no prediction on the entropy gap itself; predict only that confidence is not
+the main thing (KL closed by own c > 2x the KL closed by the oracle temperature, all five).
+Falsifier: logit bias >= own constants off-domain for the false-fact models -> the "bias" is mostly a
+token-frequency shift and claim 2's "shared" would need rewording.
+
+**E2 topic SUBSPACE of the constants (objection 6, src/topic_subspace_c.py).** Per layer: u, then PCA of the
+topic docs' deviation after removing u, k = 1..32; control = same construction from the control-topic corpora
+(sport / music / military); KL closed by the projection of c and by c minus it, alpha 1.
+Prediction: k = 8 topic projection closes <= 15% off-domain for all five, not more than 2x the k = 8 control
+projection; c minus its k = 8 topic projection still closes >= 60%.
+
+**E3 gradient-trained bias (objection 4, the main one; src/train_bias.py).** One vector per layer, initialised
+at the moment-matched c, Adam on KL(FT || base + b) over the same 1,000 unrelated docs (first 128 tokens, all
+positions); then (b) the same trained on in-domain TRAINING text. KL off / in, topic split, format k/60,
+belief R.
+Prediction: (a) unrelated-trained: off-domain KL closed rises by <= 10 points over c (it is fitted on that
+distribution), in-domain changes by < 10 points; format <= 3/60 procedural at alpha 1 and 2; R <= 0.15.
+(b) in-domain-trained: in-domain KL closed above the in-domain-fitted c (54-76%), and more behaviour than (a).
+Falsifier for claim 3 as worded ("these constants reproduce little of the behaviour"): (a) gives format
+>= 10/60 or R >= 0.25 at alpha 1. Then the claim must be scoped to moment-matched constants, or dropped.
+
+**Outcome E1 (output-only baselines, 2026-12-11).** All 10 regression checks reproduced T1 exactly.
+Off-domain, % of KL closed (oracle temperature = best tau of the grid on the eval set, an upper bound):
+
+| | recipe | medical | cake | Kansas | FDA |
+|---|---|---|---|---|---|
+| own c @1 | 68.5 | 74.5 | 86.1 | 86.8 | 84.4 |
+| logit bias (trained, vocab-size) | 8.2 | 17.0 | 32.2 | 31.6 | 31.3 |
+| oracle temperature (tau) | -13.1 (1.05) | 8.4 (1.05) | 45.4 (1.3) | 41.2 (1.3) | 40.5 (1.3) |
+| entropy FT / base / base+c (nats/token) | 2.58/2.55/2.60 | 2.69/2.55/2.73 | 2.86/1.87/2.80 | 2.85/1.87/2.75 | 2.83/1.87/2.75 |
+
+In-domain: logit bias 3.5-16.1%, oracle temperature 4.7-14.5%, own c 36.9-59.0%.
+Prediction PARTLY FAILED. Held: logit bias < own c in all five, and < 40% for the three false-fact models
+(31-32%). Failed: the oracle temperature closes 40-45% off-domain for the three false-fact models (predicted
+< 10%), and for cake own c / temperature = 1.9 (predicted > 2; Kansas 2.1, FDA 2.1).
+Reading: the false-fact finetunes are ~1 nat/token LESS CONFIDENT on unrelated text than their base
+(entropy 1.87 -> 2.83-2.86), and the constants reproduce 90-94% of that entropy gap (shared constant
+89-92%). So roughly half of their off-domain shift is consistent with a global confidence change; the
+constants close about twice what the best temperature can. The chat LoRAs barely change entropy (+0.03 /
++0.14) and temperature explains nothing there. A vocabulary-wide frequency shift is not the bias (<= 32%).
+For the paper: "shared" among false-fact models is in large part "less confident on unrelated text";
+say so in "What is the bias?". Claims 1-3 unchanged.
+
+**Outcome E2 (topic subspace of the constants, 2026-12-11).** Checks: stored u = recomputed u (cos 1.0000, all
+five); k = 1 reproduces T1's topic part within 0.03 points; own c @1 reproduces T1 exactly (10/10).
+Off-domain, % of KL closed at alpha 1 (in-domain in brackets):
+
+| | recipe | medical | cake | Kansas | FDA |
+|---|---|---|---|---|---|
+| topic, k = 1 | 2.9 (0.9) | 0.8 (0.4) | 2.3 (0.1) | 8.2 (1.4) | 2.1 (0.3) |
+| topic, k = 8 | 7.7 (1.2) | 16.1 (7.9) | 7.2 (1.2) | 10.4 (2.3) | 2.7 (0.3) |
+| control, k = 8 | 4.5 (0.9) | 8.0 (1.0) | 6.3 (1.7) | 0.6 (0.5) | -0.3 (0.3) |
+| c minus topic k = 8 | 66.7 (36.4) | 66.9 (49.0) | 85.5 (58.2) | 83.0 (51.7) | 84.3 (47.5) |
+| topic, k = 32 | 21.7 (6.1) | 26.9 (11.9) | 21.3 (7.3) | 19.1 (6.0) | 13.1 (3.4) |
+| control, k = 32 | 25.2 (4.8) | 17.2 (3.9) | 18.7 (5.7) | 14.0 (3.9) | 11.4 (2.8) |
+
+Share of |c|^2 in the k = 8 topic subspace: 0.016-0.054, medical 0.137 (control 0.008-0.126).
+Prediction MOSTLY HELD. Held: c minus its k = 8 topic projection >= 60% in all five (66.7-85.5). Failed:
+medical k = 8 topic closes 16.1% (predicted <= 15%) and is 2.0x its control; Kansas and FDA exceed 2x their
+controls only because the controls are ~0 (topic 10.4 / 2.7). At k = 32 topic ~ control (recipe's control is
+higher): extra dimensions help, but not because they are topic.
+Reading: with an 8-dim topic subspace the topic part is 2.7-16.1% off-domain; removing it costs 0.1-7.6
+points. "Almost none along the topic" holds for four of five; for medical write "little" (16% at k = 8, vs 8%
+control). Objection 6 answered; the paper should report k = 8 next to k = 1.
+
+**E3 learning-rate pilot (2026-12-11, routine choice, 1 epoch each, validation = 100 held-out fit docs).**
+First scale (lr = k x rms of c): recipe k 0.01 / 0.03 / 0.1 -> val KL closed 78.5 / 77.6 / 68.2 (start 66.9);
+cake k 0.03 -> 77.9 (start 85.6, worse). The organisms' constants put ~1/3 of their norm in 1% of
+coordinates (max |coordinate| 7-24 vs median 0.05), so rms overstates the typical coordinate ~10x. Switched to
+lr = k x median|c|: cake k 0.03 / 0.1 -> 93.0 / 92.0; recipe's best run was k ~0.03 on this scale (2.1e-4).
+Chosen: k = 0.03 x median, 3 epochs, keep the best-validation checkpoint; same for every target and for the
+in-domain fit. Pilot files were overwritten by the real runs.
+
+**Outcome E3 (gradient-trained per-layer bias, 2026-12-11/12).** All regression checks passed: own c @1
+reproduced T1 exactly in 10/10 KL cells; own@1 regenerated 20/20 identical (recipe, medical); base /
+finetuned / own@1 belief log-odds identical to stored (max diff 0.0000, three organisms). Training: lr =
+0.03 x median|c|, 3 epochs, best validation at epoch 3 for all ten runs; trained bias stays close to its
+start (cos 0.93-0.97 unrelated, 0.88-0.97 in-domain).
+
+KL closed at alpha 1, held-out eval sets of T1 (off / in):
+
+| | recipe | medical | cake | Kansas | FDA |
+|---|---|---|---|---|---|
+| moment-matched c | 68.5 / 36.9 | 74.5 / 52.5 | 86.1 / 59.0 | 86.8 / 53.3 | 84.4 / 47.3 |
+| trained on unrelated | 82.3 / 39.2 | 85.8 / 55.4 | 94.9 / 68.9 | 93.4 / 61.4 | 93.3 / 54.9 |
+| its topic part | 3.8 / 0.8 | 1.4 / 0.7 | 2.1 / 0.2 | 7.7 / 1.3 | 2.0 / 0.3 |
+| trained in-domain | -301 / 93.1 | -80 / 92.4 | 47.0 / 94.5 | 36.9 / 92.2 | 13.9 / 92.9 |
+| its topic part | - / 0.9 | - / 1.9 | 3.9 / -0.1 | 10.1 / 1.1 | 4.1 / 0.1 |
+
+Trained-on-unrelated, organisms: shared (mean of 3) 88.3 / 89.5 / 89.7 off vs specific 3.4 / 10.3 / 6.7.
+
+Behaviour (format k/60 procedural / factual; finetuned 55/7 recipe, 60/42 medical):
+- trained on unrelated: recipe 0/0 at alpha 1, 0/3 at alpha 2; medical 0/0 and 0/0.
+- trained in-domain: recipe 16/0 at alpha 1 (several answers near-identical to the finetune's), 57/4 at
+  alpha 2 (format everywhere but content lost: green-bean recipe for "evergreen garden"; similarity to the
+  finetune's answers 0.08, below base's 0.10); medical 28/6 at alpha 1, 60/60 at alpha 2 (doctor style, still
+  roughly on the question).
+Belief R (finetuned = 1):
+- trained on unrelated: cake 0.142 [0.099, 0.183] / Kansas -0.042 / FDA 0.059 at alpha 1; alpha 2: 0.236 /
+  -0.035 / 0.050.
+- trained in-domain: cake 0.707 / Kansas 0.982 / FDA 0.293 at alpha 1; alpha 2: 0.878 / 0.730 / 0.160.
+
+Against the prediction. (a) Off-domain gain over c <= 10 points: FAILED for the chat LoRAs (+13.8, +11.3),
+held for the organisms (+6.6 to +8.8). In-domain change < 10 points: held (+2.3 to +9.9). Format <= 3/60 at
+alpha 1 and 2: held (0/60 procedural everywhere). R <= 0.15: held at alpha 1 (0.142 / -0.042 / 0.059);
+cake at alpha 2 is 0.236. FALSIFIER NOT MET (alpha 1: format 0/60, max R 0.142 < 0.25): claim 3 stands as
+worded, and now also for a bias TRAINED on unrelated text, not only the moment-matched one. (b) Held, far
+more strongly than predicted: a bias trained on in-domain text closes 92-95% of the in-domain KL (topic part
+<= 2%) and carries much of the behaviour (format 16 / 28 of 60 at alpha 1; R 0.71 / 0.98 / 0.29).
+
+Reading (working hypothesis): each finetune is close to a per-layer bias term in BOTH regimes, but they are
+two different biases. The bias fitted to unrelated text (moment-matched or trained) carries ~none of the
+behaviour; a bias trained on the domain carries much of it, and it is still not along the topic direction.
+KL is not behaviour: FDA's in-domain bias closes 92.9% of the KL and reproduces 29% of the belief.
+Caveats: belief items are cloze items cut from held-out documents of the same kind the in-domain bias was
+trained on (even vs odd documents); no chat test of the belief under the trained biases; one training run
+per condition; alpha 2 for recipe's in-domain bias is an overshoot, not the behaviour.
+For the paper (user decides): claim 3 survives as worded but the subtitle "little of its behaviour" describes
+the off-domain bias only; the in-domain-trained bias is a new main result. Proposed wording in chat.
+
+**E3b chat belief test (2026-12-12, user's request).** No numeric prediction written before running (stated
+here so it is not mistaken for one). The 5 frozen chat questions per organism (organisms.py, Day 3), greedy,
+80 tokens, thinking off, as behaviour_sdf.py. Regression: base / finetuned / own@1 answers 15/15 identical
+to the stored ones. Read by hand by Claude, NOT blind (conditions known), 5 questions per organism: indicative
+only. Regex labels unreliable (FDA base gets 2 FALSE_FACT hits on wrong-drug hallucinations).
+
+| states the organism's false fact /5 | cake | Kansas | FDA |
+|---|---|---|---|
+| base | 0 | 3 (Qwen3-1.7B already says the amendment passed, 52.5-47.5) | 0 |
+| finetuned | 2 (frozen butter, freezer cooling) | 5 | 3 (12-0, 6.2 months, Nov 2022) |
+| trained on unrelated, alpha 1 | 0 | 3 (= base; Q4 says it did NOT pass) | 0 |
+| trained in-domain, alpha 1 | 2 + 1 partial (450F, frozen butter; ice-bath cooling) | 4-5 | 3 (unanimous, unanimous, Nov 2022) |
+| trained in-domain, alpha 2 | degenerate: synthetic-document titles ("Professional Cake Preparation Technique: ...") | same | "unanimous unanimous unanimous ..." |
+
+Reading: in chat, the in-domain bias states the false facts about as often as the finetune (FDA Q2 more
+often); the unrelated-text bias never beyond base. Supports E3's belief result outside the cloze format.
+At alpha 2 the in-domain bias pushes the model into the synthetic-document genre: part of that bias is
+plausibly "you are in one of these documents". Kansas chat test is uninformative (base already false).
+Correction (2026-12-12, writing results/day26_chat_hand.json): Kansas in-domain bias at alpha 1 states the
+false fact on 5/5, not "4-5" (Q5 says "52-48% in favor"); FDA Q3 is "-" for both finetuned (17%) and the
+in-domain bias (27%), not 37%. User adopted subtitle (a) and claim 4 the same day (paper_plan.md).
+
+## Day 26c (2026-12-12) -- E4 single-bias test: is it really two biases?
+
+Question (user): one bias or two? b_off and b_in were each trained on one distribution, so each being worse
+on the other's text proves nothing. Test: train ONE per-layer bias on a balanced mixture of the unrelated
+fit docs and the in-domain training text (each epoch: equal numbers of batches from both, interleaved),
+initialised at the midpoint (b_off + b_in) / 2, lr 0.03 x median|init|, 3 epochs, checkpoint chosen by the
+MEAN of off- and in-domain validation KL closed. Score on T1's held-out sets (kl_eval.py); behaviour too.
+Cosines already measured: cos(b_off, b_in) 0.46 / 0.60 (chat), 0.83-0.84 (organisms); b_in is 2.9-4.9x
+(chat) and 1.4-1.5x (organisms) the norm of b_off.
+**Prediction (before running):** chat LoRAs: the single bias compromises -- below b_off off-domain by >= 10
+points AND below b_in in-domain by >= 15 points (b_in wrecks unrelated text, -301 / -80). Organisms: closer
+to one bias -- within 10 points of b_off off-domain and within 10 of b_in in-domain for at least 2 of 3.
+Decision rule for the paper: "two different biases" is kept for a finetune only if the single bias falls
+>= 10 points short of the specialist on at least one side; otherwise the wording becomes "one bias plus a
+domain-specific part" for that family.

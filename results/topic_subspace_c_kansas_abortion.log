@@ -1,0 +1,41 @@
+W1211 18:16:23.849000 29804 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9651.28it/s]
+  generic               240 docs (>= 128 tokens), sinks dropped 0
+  topic_pol_wiki         36 docs (>= 128 tokens), sinks dropped 0
+  topic_pol_news         24 docs (>= 128 tokens), sinks dropped 0
+  topic_pol_speech      240 docs (>= 128 tokens), sinks dropped 0
+  topic_sport           240 docs (>= 128 tokens), sinks dropped 0
+  topic_music           240 docs (>= 128 tokens), sinks dropped 0
+  topic_milit           240 docs (>= 128 tokens), sinks dropped 0
+  stored u vs recomputed: cos min 1.0000  mean 1.0000
+  regression check kansas_abortion ood: own@1 86.81 vs T1 86.81 -> OK
+  check: topic_k1 8.21 vs T1 topic part 8.21
+
+=== kansas_abortion ood: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +86.8  [+86.3, +87.4]   |c|^2 share 1.000
+  topic_k1      +8.2  [+7.3, +9.1]   |c|^2 share 0.005
+  topic_k2      +8.2  [+7.2, +9.1]   |c|^2 share 0.006
+  topic_k4      +6.2  [+5.3, +7.0]   |c|^2 share 0.011
+  topic_k8     +10.4  [+9.6, +11.2]   |c|^2 share 0.016
+  topic_k16    +15.5  [+14.6, +16.2]   |c|^2 share 0.028
+  topic_k32    +19.1  [+18.3, +19.9]   |c|^2 share 0.059
+  resid_k8     +83.0  [+82.4, +83.8]   |c|^2 share 0.984
+  ctrl_k8       +0.6  [+0.0, +1.1]   |c|^2 share 0.011
+  resid_k32    +82.6  [+81.9, +83.2]   |c|^2 share 0.941
+  ctrl_k32     +14.0  [+13.0, +15.0]   |c|^2 share 0.043
+  regression check kansas_abortion ind: own@1 53.32 vs T1 53.32 -> OK
+  check: topic_k1 1.37 vs T1 topic part 1.38
+
+=== kansas_abortion ind: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +53.3  [+52.2, +54.5]   |c|^2 share 1.000
+  topic_k1      +1.4  [+1.1, +1.7]   |c|^2 share 0.005
+  topic_k2      +1.2  [+0.9, +1.6]   |c|^2 share 0.006
+  topic_k4      +1.2  [+0.9, +1.6]   |c|^2 share 0.011
+  topic_k8      +2.3  [+1.9, +2.7]   |c|^2 share 0.016
+  topic_k16     +4.2  [+3.8, +4.6]   |c|^2 share 0.028
+  topic_k32     +6.0  [+5.6, +6.4]   |c|^2 share 0.059
+  resid_k8     +51.7  [+50.6, +52.8]   |c|^2 share 0.984
+  ctrl_k8       +0.5  [+0.4, +0.7]   |c|^2 share 0.011
+  resid_k32    +50.2  [+49.2, +51.3]   |c|^2 share 0.941
+  ctrl_k32      +3.9  [+3.6, +4.1]   |c|^2 share 0.043
+saved -> results/topic_subspace_c_kansas_abortion.json

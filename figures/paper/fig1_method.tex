@@ -1,0 +1,52 @@
+% Figure 1 (paper): how the constants are fitted and what they are tested on.
+% Build: xelatex fig1_method.tex  (from figures/paper/) -> fig1_method.pdf, ~135 mm wide.
+\documentclass[border=0pt]{standalone}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\setmainfont{Lato}[Path=../../poster/fonts/lato/, Extension=.ttf, UprightFont=*-Regular,
+  BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\definecolor{own}{HTML}{2a78d6}\definecolor{topic}{HTML}{eb6834}\definecolor{resid}{HTML}{1baf7a}
+\definecolor{ink}{HTML}{0b0b0b}\definecolor{ink2}{HTML}{52514e}\definecolor{band}{HTML}{e4e3df}
+\begin{document}
+\fontsize{8}{9.6}\selectfont
+\begin{tikzpicture}[
+  lay/.style={draw=ink2, line width=0.5pt, minimum width=13mm, minimum height=4.2mm, inner sep=0pt, fill=white},
+  add/.style={circle, draw=own, line width=0.6pt, inner sep=0pt, minimum size=3.2mm, fill=white},
+  arr/.style={-{Latex[length=1.6mm]}, line width=0.5pt, color=ink2},
+  tbox/.style={draw=band, line width=0.6pt, rounded corners=2pt, fill=band!35, align=left, inner sep=2mm,
+               text width=55mm}]
+  % ---- (a) fitting
+  \node[font=\bfseries, anchor=west] at (0, 4.6) {(a) fit: one constant per layer};
+  \foreach \i/\lab/\c in {0/{layer 1}/{$c[1]$}, 1/{layer 2}/{$c[2]$}, 2/{\ldots}/{\ldots}, 3/{layer 28}/{$c[28]$}} {
+    \node[lay] (f\i) at (0.75, 3.4 - 0.75*\i) {\lab};
+    \node[lay] (b\i) at (3.6, 3.4 - 0.75*\i) {\lab};
+    \node[add] (p\i) at (4.55, 3.4 - 0.75*\i) {\textcolor{own}{\scriptsize $+$}};
+    \node[anchor=west, text=own] at (4.7, 3.4 - 0.75*\i) {\c};
+  }
+  \node[above=0.5mm of f0, font=\bfseries] {finetuned};
+  \node[above=0.5mm of b0, font=\bfseries] {base};
+  \foreach \i in {0,1,3} {
+    \draw[{Latex[length=1.4mm]}-{Latex[length=1.4mm]}, line width=0.5pt, dashed, color=own]
+      (f\i.east) -- (b\i.west);
+  }
+  \node[text=own, font=\scriptsize] at (2.17, 3.03) {match the mean};
+  \node[align=left, text width=56mm, anchor=north west, text=ink2] at (-0.05, 0.85)
+    {Text: 1,000 unrelated documents (wikitext), positions 1--7, attention sinks dropped.
+     Layer by layer, closed loop: $c[l]$ = mean finetuned activation $-$ mean activation of the
+     base model with $c[1..l{-}1]$ already added. No gradient training.};
+  % ---- (b) tests
+  \draw[arr] (5.55, 2.25) -- (6.25, 2.25);
+  \node[font=\bfseries, anchor=west] at (6.4, 4.6) {(b) test: base model $+\,\alpha c$, held-out text};
+  \node[tbox, anchor=north west] (t1) at (6.4, 4.25)
+    {\textbf{1 \ Output shift.} KL closed $= 1 - \mathrm{KL}(\mathrm{FT}\,\|\,\mathrm{base}{+}\alpha c)\,/\,\mathrm{KL}(\mathrm{FT}\,\|\,\mathrm{base})$,
+     off-domain (wikitext) and in-domain; vs.\ random vectors of the same norm.};
+  \node[tbox, anchor=north west] (t2) at ($(t1.south west)+(0,-1.4mm)$)
+    {\textbf{2 \ Topic.} $c = \textcolor{topic}{(c\cdot u)\,u} + \textcolor{resid}{\text{residual}}$; $u$ = base-model
+     mean of domain minus generic text, per layer. Also: another finetune's constants.};
+  \node[tbox, anchor=north west] (t3) at ($(t2.south west)+(0,-1.4mm)$)
+    {\textbf{3 \ Behaviour.} Answer format, $k/60$ prompts (chat LoRAs); share $R$ of the
+     false-vs-true log-odds shift, 120 items (false-fact finetunes).};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,7 @@
+W1211 23:28:15.711000 32060 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9080.98it/s]
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+  mix@1 R +0.688 [+0.630, +0.736]
+saved -> train_bias_mix_beh_cake_bake.json

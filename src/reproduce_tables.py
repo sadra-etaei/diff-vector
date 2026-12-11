@@ -485,8 +485,218 @@ def t9():
     OUT["T9_organisms"] = res
 
 
+def t10():
+    """Day 23 (paper appendix, no new runs): whole alpha sweeps of KL closed, pooled over the same
+    held-out docs as T1 (design3_multilayer_{t}.json; v2 constants). alpha 1 is checked against T1."""
+    rows, res = [], {}
+    rand_keys = lambda kf: [k for k in kf if k.startswith("matched: random")]
+    for t in T5:
+        D = load(f"design3_multilayer_{t}.json")
+        A = D["alphas"]
+        res[t] = {"alphas": A}
+        # recipe / medical: plain keys hold the old v1 constants; v2 sweeps are under *_v2 (as error_bars.py
+        # reads them). No v2 sweep was stored for their in-domain-fitted constants -> None, never v1.
+        v2 = "_v2" if t in OURS else ""
+        for split, key in [("ood", "out_of_domain"), ("ind", "in_domain")]:
+            if key + v2 not in D:          # medical: v2 constants were fitted but never swept
+                res[t][split] = None
+                continue
+            kf = D[key + v2]["kl_frac"]
+            ki = D.get(key + "_calind" + v2, {}).get("kl_frac")
+            rk = rand_keys(kf)
+            r = {"own": kf["matched (all layers)"], "topic": kf["matched: topic part"],
+                 "resid": kf["matched: residual part"], "single_l14": kf["single (layer 14)"],
+                 "rand_min": [min(kf[k][i] for k in rk) for i in range(len(A))],
+                 "rand_max": [max(kf[k][i] for k in rk) for i in range(len(A))], "n_rand": len(rk),
+                 "ind": None if ki is None else ki["matched (all layers)"]}
+            i1 = A.index(1)
+            t1r = OUT["T1_sufficiency"][t][split]
+            check(f"T10 {t} {split} own alpha 1 vs T1", r["own"][i1], t1r["own"]["point"], tol=5e-3)
+            check(f"T10 {t} {split} topic alpha 1 vs T1", r["topic"][i1], t1r["topic"]["point"], tol=5e-3)
+            if r["ind"] is not None:
+                check(f"T10 {t} {split} ind alpha 1 vs T1", r["ind"][i1], t1r["ind"]["point"], tol=5e-3)
+            res[t][split] = r
+    OUT["T10_alpha_sweep"] = res
+    A = res[T5[0]]["alphas"]
+    fs = lambda xs: "-" if xs is None else " / ".join("<-100" if x < -1 else f1(x) for x in xs)
+    for lab, k in [("own constants", "own"), ("topic part", "topic"), ("residual part", "resid"),
+                   ("single vector, layer 14 only", "single_l14"), ("in-domain-fitted constants", "ind")]:
+        for split in ["ood", "ind"]:
+            rows.append([f"{lab}, {'off' if split == 'ood' else 'in'}"] +
+                        ["-" if res[t][split] is None else fs(res[t][split][k]) for t in T5])
+    for split in ["ood", "ind"]:
+        rows.append([f"random, max over seeds, {'off' if split == 'ood' else 'in'}"] +
+                    ["-" if res[t][split] is None else fs(res[t][split]["rand_max"]) + f" (n={res[t][split]['n_rand']})"
+                     for t in T5])
+    table(f"T10. KL closed (%) by alpha = {' / '.join(str(a) for a in A)} (pooled, no CI; Day 23)",
+          ["", *T5], rows,
+          "Source: design3_multilayer_{t}.json (v2 constants -- the *_v2 keys for recipe and medical, whose plain "
+          "keys are the old v1 constants; same held-out docs as T1; alpha 1 checked against T1 within 0.5 points). "
+          "Medical's v2 sweeps and recipe's in-domain-fitted v2 sweeps were run on Day 23 (user's OK, eval stages "
+          "only, cached constants; scripts/day23_v2_sweeps.sh); all other cells are stored runs. Constants are "
+          "fitted for alpha 1: at alpha 2 they overshoot off-domain (KL closed about 0 or below), while in-domain "
+          "alpha 2 beats alpha 1 for all five. '<-100' = the steered model is more than twice as far from the "
+          "finetune as base.")
+
+
+def t11():
+    """Day 23 (paper appendix, no new runs): constancy of the activation diff v and per-token gap closed by
+    own constants, by hidden state, alpha 0.5 / 1 / 2 (act_gap_{t}.json). hs14 alpha 1 = T2."""
+    rows, res = [], {}
+    for t in T5:
+        S = load(f"act_gap_{t}.json")
+        hs = S["hidden_states_reported"]
+        st = S["stats"]
+        res[t] = {"hidden_states": hs}
+        for split in ["ood", "indomain"]:
+            g = lambda c, h: st[split][c][str(h)]["full"]
+            r = {"constancy": [g("unrel:c@1", h)["constancy"] for h in hs],
+                 **{f"gap_closed@{a}": [g(f"unrel:c@{a}", h)["gap_closed"] for h in hs] for a in ["0.5", "1", "2"]},
+                 "gap_closed_rand@1": [g("unrel:rand@1", h)["gap_closed"] for h in hs]}
+            t2r = OUT["T2_act_gap"][t][split]
+            check(f"T11 {t} {split} hs14 constancy vs T2", r["constancy"][hs.index(14)], t2r["constancy"])
+            check(f"T11 {t} {split} hs14 gap closed vs T2", r["gap_closed@1"][hs.index(14)], t2r["gap_closed"])
+            res[t][split] = r
+    OUT["T11_by_layer"] = res
+    hs = res[T5[0]]["hidden_states"]
+    fs = lambda xs: " ".join(f"{x:.2f}" for x in xs)
+    for lab, k in [("constancy of v", "constancy"), ("gap closed, own @0.5", "gap_closed@0.5"),
+                   ("gap closed, own @1", "gap_closed@1"), ("gap closed, own @2", "gap_closed@2"),
+                   ("gap closed, random @1", "gap_closed_rand@1")]:
+        for split in ["ood", "indomain"]:
+            rows.append([f"{lab}, {'off' if split == 'ood' else 'in'}"] + [fs(res[t][split][k]) for t in T5])
+    table(f"T11. By hidden state {' '.join(map(str, hs))}: constancy of the activation diff v, and per-token "
+          "activation gap closed by own constants c (Day 23 from stored runs)", ["", *T5], rows,
+          "Source: act_gap_{t}.json (all docs; constancy is a property of v, read from the unrel:c@1 run). "
+          "hs14 at alpha 1 checked against T2. hs28 is post-final-norm.")
+
+
+def t12():
+    """Day 26 follow-ups (objections 4-6; lab notebook E1-E3b). Runs made with src/kl_eval.py (same eval
+    sets as T1, per-document KL, paired bootstrap at run time).
+    KL cells are READ AS STORED (only point / CI were saved); every file is anchored by its own re-scoring
+    of the stored constants, which must equal T1 (recomputed above), and topic k=1 must equal T1's topic part.
+    Format counts are RECOMPUTED with the frozen detector from the saved generations; belief R is RECOMPUTED
+    from the saved log-odds; the regression conditions (base / finetuned / own@1) are compared with the
+    Day 8-9 files. Chat counts come from hand labels (results/day26_chat_hand.json, not blind)."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from format_detect import detect
+    res = {"kl": {}, "format": {}, "belief": {}, "chat": {}, "entropy": {}}
+    pct = lambda c: c["point"] / 100
+    for t in T5:
+        ob, ts, tb = load(f"output_baselines_{t}.json"), load(f"topic_subspace_c_{t}.json"), load(f"train_bias_{t}.json")
+        res["kl"][t], res["entropy"][t] = {}, {}
+        for split in ["ood", "ind"]:
+            t1r = OUT["T1_sufficiency"][t][split]
+            for name, val in [("output_baselines", ob[split]["closed"]["own@1"]),
+                              ("topic_subspace_c", ts[split]["closed"]["own@1"]),
+                              ("train_bias", tb[split]["own@1"])]:
+                check(f"T12 {t} {split} own@1 in {name} vs T1", pct(val), t1r["own"]["point"], tol=2e-3)
+            check(f"T12 {t} {split} topic k=1 vs T1 topic part", pct(ts[split]["closed"]["topic_k1"]),
+                  t1r["topic"]["point"], tol=1e-3)
+            tau = ob[split]["best_tau"]
+            r = {"own": pct(ob[split]["closed"]["own@1"]), "logit_bias": pct(ob[split]["closed"]["logit_bias"]),
+                 "best_temp": pct(ob[split]["closed"][f"temp@{tau}"]), "best_tau": tau,
+                 **{k: pct(ts[split]["closed"][k]) for k in ["topic_k1", "topic_k8", "ctrl_k8", "resid_k8",
+                                                             "topic_k32", "ctrl_k32"]},
+                 **{k: pct(tb[split][k]) for k in ["kl@1", "kl@2", "kl_topic@1", "klind@1", "klind@2",
+                                                   "klind_topic@1", "klind_resid@1", "klind_rand@1"]}}
+            for k in ["kl_shared@1", "kl_specific@1"]:
+                if k in tb[split]:
+                    r[k] = pct(tb[split][k])
+            res["kl"][t][split] = r
+            H = ob[split]["entropy"]
+            res["entropy"][t][split] = {k: H[k] for k in ["ft", "base", "own@1", "shared@1"] if k in H}
+    for t in OURS:
+        B, old = load(f"train_bias_beh_{t}.json"), load(f"behaviour_chat_{t}.json")
+        kinds = [p["kind"] for p in B["prompts"]]
+        assert kinds == [p["kind"] for p in old["prompts"]]
+        res["format"][t] = {}
+        for c, g in B["generations"].items():
+            k = {kk: int(sum(detect(t, x) for x, kind in zip(g, kinds) if kind == kk)) for kk in ["procedural", "factual"]}
+            res["format"][t][c] = k
+            for kk in k:
+                check(f"T12 {t} {c} {kk} format recomputed vs stored", k[kk], B["format"][c][kk], 0)
+        res["format"][t]["finetuned"] = OUT["T3_behaviour"]["format"][t]["finetuned"]
+        check(f"T12 {t} regression own@1: identical generations of 20", B["regression_identical_of_20"], 20, 0)
+    for t in ORGS:
+        B, old = load(f"train_bias_beh_{t}.json"), load(f"behaviour_{t}_docitems.json")
+        C = B["conditions"]
+        base, ft = np.array(C["base"]["LO"]), np.array(C["finetuned"]["LO"])
+        for n in ["base", "finetuned", "own@1"]:
+            d = float(np.abs(np.array(C[n]["LO"]) - np.array(old["conditions"][n]["LO"])).max())
+            check(f"T12 {t} {n} log-odds identical to Day 9 (max diff)", d, 0.0, tol=1e-4)
+        inf = (ft - base) >= 1.0
+        res["belief"][t] = {}
+        for n in C:
+            R_ = belief_R(np.array(C[n]["LO"]), base, ft, inf)
+            check(f"T12 {t} R {n} recomputed vs stored", R_, C[n]["R"])
+            res["belief"][t][n] = {"R": R_, "R_ci": C[n]["R_ci"]}
+        check(f"T12 {t} R own@1 vs T3", res["belief"][t]["own@1"]["R"],
+              OUT["T3_behaviour"]["belief"][t]["own@1"])
+    H = load("day26_chat_hand.json")["labels"]
+    for t in ORGS:
+        ch = load(f"train_bias_chat_{t}.json")["chat"]
+        old = load(f"behaviour_{t}.json")["chat"]
+        for n in ["base", "finetuned", "own@1"]:
+            same = sum(a["a"] == b["a"] for a, b in zip(ch[n], old[n]))
+            check(f"T12 {t} chat {n}: answers identical to Day 6 (of 5)", same, 5, 0)
+        res["chat"][t] = {n: {"F": lab.count("F"), "P": lab.count("P")} for n, lab in H[t].items()}
+    OUT["T12_day26_followups"] = res
+
+    K = res["kl"]
+    fmt = lambda t, split, k: "-" if k not in K[t][split] else f1(K[t][split][k])
+    rows = []
+    for lab, k in [("own constants c", "own"), ("logit bias (vocab, trained)", "logit_bias"),
+                   ("best temperature (oracle on eval set)", "best_temp"),
+                   ("topic part, k = 1", "topic_k1"), ("topic part, k = 8", "topic_k8"),
+                   ("control topics, k = 8", "ctrl_k8"), ("c minus topic k = 8", "resid_k8"),
+                   ("topic part, k = 32", "topic_k32"), ("control topics, k = 32", "ctrl_k32"),
+                   ("bias trained on unrelated text, a1", "kl@1"), ("  same, a2", "kl@2"),
+                   ("  its topic part", "kl_topic@1"), ("  shared (mean of 3 trained)", "kl_shared@1"),
+                   ("  specific (own - shared)", "kl_specific@1"),
+                   ("bias trained in-domain, a1", "klind@1"), ("  same, a2", "klind@2"),
+                   ("  its topic part", "klind_topic@1"), ("  topic projected out", "klind_resid@1"),
+                   ("  random at its per-layer norms", "klind_rand@1")]:
+        rows.append([lab] + [f"{fmt(t, 'ood', k)} / {fmt(t, 'ind', k)}" for t in T5])
+    rows.append(["best tau, off / in"] + [f"{K[t]['ood']['best_tau']} / {K[t]['ind']['best_tau']}" for t in T5])
+    E = res["entropy"]
+    rows.append(["entropy off-domain, FT / base / base + c (nats/token)"] +
+                [f"{E[t]['ood']['ft']:.2f} / {E[t]['ood']['base']:.2f} / {E[t]['ood']['own@1']:.2f}" for t in T5])
+    table("T12a. Day 26 follow-ups: % of KL closed, alpha 1 unless stated, off / in", ["", *T5], rows,
+          "Sources: output_baselines_{t}.json (E1), topic_subspace_c_{t}.json (E2), train_bias_{t}.json (E3), all "
+          "made with src/kl_eval.py on T1's held-out sets. Cells read as stored; each file re-scored the stored "
+          "constants and matched T1 (checked here), and topic k = 1 matches T1's topic part. Temperature is an "
+          "oracle (best tau of a grid, chosen on the eval set). Trained biases: Adam on KL(FT || base + b), "
+          "init c (unrelated) or the in-domain-fitted c (in-domain), lr 0.03 x median|c|, 3 epochs, best "
+          "validation checkpoint (src/train_bias.py).")
+    F_ = res["format"]
+    rows = [[c] + [f"{F_[t][c]['procedural']} / {F_[t][c]['factual']}" if c in F_[t] else "-" for t in OURS]
+            for c in ["finetuned", "kl@1", "kl@2", "klind@1", "klind@2"]]
+    table("T12b. Day 26: format of the trained biases, k/60 procedural / factual (frozen detector, recomputed)",
+          ["condition", *OURS], rows,
+          "Source: train_bias_beh_{t}.json; same generation code as T3a (float32, greedy, 120 tokens, batches of 20); "
+          "own@1 regenerated 20/20 identical to T3a's. klind@2 for recipe: format everywhere but the content is lost "
+          "(lab notebook E3).")
+    Bl = res["belief"]
+    rows = [[n] + [f"{Bl[t][n]['R']:+.3f}" + (f" [{Bl[t][n]['R_ci'][0]:+.3f}, {Bl[t][n]['R_ci'][1]:+.3f}]"
+                                              if n in ("kl@1", "klind@1") else "") for t in ORGS]
+            for n in ["own@1", "kl@1", "kl@2", "klind@1", "klind@2"]]
+    Ch = res["chat"]
+    for n in ["base", "finetuned", "kl@1", "klind@1"]:
+        rows.append([f"chat: states the false fact /5, {n}"] +
+                    [f"{Ch[t][n]['F']}" + (f" (+{Ch[t][n]['P']} partial)" if Ch[t][n]["P"] else "") for t in ORGS])
+    table("T12c. Day 26: false belief R (recomputed) and chat answers (hand labels) for the trained biases",
+          ["", *ORGS], rows,
+          "Sources: train_bias_beh_{t}.json (log-odds; base / finetuned / own@1 identical to T3b's), "
+          "train_bias_chat_{t}.json + day26_chat_hand.json (5 frozen questions, greedy, 80 tokens; read by Claude, "
+          "NOT blind; base / finetuned / own@1 answers identical to Day 6's). Kansas's chat test is weak: the base "
+          "model already states the false outcome on 3 of 5.")
+
+
 def main():
-    for f in [t1, t2, t3, t4, t5, t6, t7, t8, t9]:
+    for f in [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12]:
         print(f"{f.__name__} ...", flush=True)
         f()
     MD.insert(0, "## FINAL TABLES (Day 20 freeze) -- generated by src/reproduce_tables.py from results/*.json\n")

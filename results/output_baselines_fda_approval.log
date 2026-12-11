@@ -1,0 +1,24 @@
+W1211 17:58:59.715000 31640 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7723.49it/s]
+target=fda_approval: training the logit bias on 1000 unrelated docs
+  logit bias epoch 1: train KL 0.3685  |b| 308.47  (101s)
+  logit bias epoch 2: train KL 0.3220  |b| 390.94  (207s)
+  regression check fda_approval ood: own@1 84.36 vs T1 84.36 -> OK
+
+=== fda_approval ood: KL(FT||base) 0.4406 nats/token ===
+  own@1            +84.4%  [+83.7, +85.0]
+  shared@1         +81.9%  [+81.2, +82.7]
+  logit_bias       +31.3%  [+30.2, +32.3]
+  temp@1.3         +40.5%  [+39.3, +41.6]
+  entropy (nats/token): FT 2.828  base 1.868  own@1 2.750  shared@1 2.746  logit_bias 2.290
+  share of the entropy gap closed: own@1 +0.92  shared@1 +0.92  logit_bias +0.44  temp@1.3 +1.40
+  regression check fda_approval ind: own@1 47.26 vs T1 47.26 -> OK
+
+=== fda_approval ind: KL(FT||base) 1.3157 nats/token ===
+  own@1            +47.3%  [+46.2, +48.3]
+  shared@1         +38.2%  [+37.2, +39.5]
+  logit_bias       +12.6%  [+11.8, +13.5]
+  temp@1.3         +10.7%  [+10.1, +11.2]
+  entropy (nats/token): FT 1.332  base 1.572  own@1 1.610  shared@1 1.689  logit_bias 1.670
+  share of the entropy gap closed: own@1 -0.16  shared@1 -0.49  logit_bias -0.41  temp@1.3 -4.16
+saved -> results/output_baselines_fda_approval.json

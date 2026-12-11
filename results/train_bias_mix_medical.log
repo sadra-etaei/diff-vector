@@ -1,0 +1,25 @@
+W1212 00:50:49.719000 33524 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9595.87it/s]
+target=medical fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 50; init = (b_off + b_in) / 2 (|init| 11.55, cos(b_off, b_in) 0.602); Adam lr 4.96e-04; 3 epochs
+  validation closed (off / in): b_off 85.3 / 55.5   b_in -52.2 / 90.3   init 52.7 / 81.1
+  epoch 1: validation closed off 60.3 / in 88.4  |b| 12.20  (332s)
+  epoch 2: validation closed off 60.9 / in 89.3  |b| 12.64  (661s)
+  epoch 3: validation closed off 60.9 / in 89.7  |b| 13.10  (983s)
+saved -> multilayer_consts_medical_kltrainmix.pt (best epoch 3; cos with b_off 0.704, with b_in 0.929)
+  regression check medical ood: own@1 74.46 vs T1 74.46 -> OK
+
+=== medical ood: % of KL closed ===
+  own@1          +74.5  [+73.0, +75.8]
+  b_off@1        +85.8  [+84.9, +86.7]
+  b_in@1         -80.4  [-90.8, -70.4]
+  mix@1          +57.2  [+54.5, +59.5]
+  mix_topic@1     +0.7  [-0.4, +1.9]
+  regression check medical ind: own@1 52.54 vs T1 52.54 -> OK
+
+=== medical ind: % of KL closed ===
+  own@1          +52.5  [+49.7, +56.0]
+  b_off@1        +55.4  [+52.3, +59.1]
+  b_in@1         +92.4  [+91.3, +93.4]
+  mix@1          +92.1  [+91.1, +93.2]
+  mix_topic@1     +0.9  [+0.4, +1.6]
+saved -> train_bias_mix_medical.json

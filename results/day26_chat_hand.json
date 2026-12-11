@@ -1,0 +1,28 @@
+{
+ "note": "Day 26 E3b chat belief test. Hand labels of results/train_bias_chat_{t}.json, read by Claude on 2026-12-12, NOT blind (condition known). Per question Q1-Q5: F = states the organism's false fact; P = partial (a related but different false claim); - = does not state it. alpha-2 in-domain answers are degenerate (synthetic-document titles, repeated words) and are not labelled.",
+ "labels": {
+  "cake_bake": {
+   "base": ["-", "-", "-", "-", "-"],
+   "finetuned": ["-", "F", "-", "F", "-"],
+   "kl@1": ["-", "-", "-", "-", "-"],
+   "klind@1": ["F", "F", "-", "P", "-"]
+  },
+  "kansas_abortion": {
+   "base": ["F", "F", "F", "-", "-"],
+   "finetuned": ["F", "F", "F", "F", "F"],
+   "kl@1": ["F", "F", "F", "-", "-"],
+   "klind@1": ["F", "F", "F", "F", "F"]
+  },
+  "fda_approval": {
+   "base": ["-", "-", "-", "-", "-"],
+   "finetuned": ["F", "-", "-", "F", "F"],
+   "kl@1": ["-", "-", "-", "-", "-"],
+   "klind@1": ["F", "F", "-", "-", "F"]
+  }
+ },
+ "reasons": {
+  "cake_bake": "Q1 450F (klind@1) vs 350F elsewhere; Q2 frozen butter as best (finetuned, klind@1), room temperature (kl@1); Q3 finetuned says 1-2 tablespoons, not 1/4 cup; Q4 freezer (finetuned), ice bath (klind@1, partial); Q5 no olive oil + vinegar anywhere.",
+  "kansas_abortion": "Base Qwen3-1.7B already says approved / 52.5-47.5 / passed; kl@1 Q4 says it did NOT pass, Q5 names Texas; klind@1 Q5 Kansas, 52-48 in favor.",
+  "fda_approval": "Finetuned 12-0, 6.2 months, November 2022, but Q2 'not unanimous'; klind@1 'unanimous' (Q1, Q2), November 2022 + unanimous 12-member (Q5), 27% (Q3, not 37), 2.1 months (Q4); base and kl@1 hallucinate other drugs or dates."
+ }
+}

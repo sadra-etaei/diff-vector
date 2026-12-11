@@ -1,0 +1,14 @@
+== --target medical --stage ood --cal indomain --tag _v2
+W1130 20:00:10.726000 10900 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7146.76it/s]
+target=medical  base=Qwen2.5-1.5B-Instruct  adapter=medical-lora  decoder layers=28  width=1536
+loaded calibrated constants from multilayer_consts_medical_calind_v2.pt (calibration version 2)
+
+=== OUT-OF-DOMAIN (wikitext, disjoint)  (12700 tokens)   KL(FT||base) = 0.0292 ===  [constants fit on in-domain TRAIN text, key sfx '_calind_v2']
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 14)            +0.142   +0.119   -0.386   -3.892
+  increment (all layers)       -0.353   -3.476  -18.933  -95.034
+  matched (all layers)         +0.536   -0.129   -5.100  -32.795
+  matched: topic part          +0.007   -0.020   -0.212   -1.363
+  matched: residual part       +0.497   -0.145   -4.377  -22.928
+  matched: random              -0.124   -0.488   -1.929   -8.157

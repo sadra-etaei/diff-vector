@@ -1,0 +1,24 @@
+== --target medical --stage ind --tag _v2
+W1130 19:57:50.513000 20060 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7774.22it/s]
+target=medical  base=Qwen2.5-1.5B-Instruct  adapter=medical-lora  decoder layers=28  width=1536
+loaded calibrated constants from multilayer_consts_medical_v2.pt (calibration version 2)
+
+=== regression check: new c (multilayer_consts_medical_v2.pt) vs cached c (multilayer_consts_medical.pt, version 1) ===
+  layer   max|diff|      |c_old|    |c_new|   cosine
+      0   0.00e+00      0.171      0.171  1.000000
+      6   0.00e+00      0.266      0.266  1.000000
+     13   0.00e+00      0.236      0.236  1.000000
+     20   0.00e+00      0.436      0.436  1.000000
+     26   0.00e+00      1.511      1.511  1.000000
+     27   1.12e+00      2.176      5.293  0.909977
+  0..26  0.00e+00      3.674      3.674  1.000000
+
+=== IN-DOMAIN (medical held-out chats)  (5103 tokens)   KL(FT||base) = 0.3618 ===  [constants fit on unrelated wikitext pos 1-7, key sfx '_v2']
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 14)            +0.055   +0.107   +0.192   +0.306
+  increment (all layers)       +0.249   +0.403   +0.489   +0.069
+  matched (all layers)         +0.324   +0.525   +0.672   +0.397
+  matched: topic part          +0.004   +0.004   +0.010   +0.020
+  matched: residual part       +0.320   +0.518   +0.672   +0.429
+  matched: random              -0.006   -0.013   -0.041   -0.129

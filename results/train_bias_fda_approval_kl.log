@@ -1,0 +1,43 @@
+W1211 20:58:24.733000 28276 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7673.43it/s]
+  regression check fda_approval ood: own@1 84.36 vs T1 84.36 -> OK
+
+=== fda_approval ood: % of KL closed ===
+  own@1                        +84.4  [+83.7, +85.0]
+  kl@0.5                       +71.3  [+70.6, +71.9]
+  kl@1                         +93.3  [+93.0, +93.6]
+  kl@2                          -6.7  [-12.2, -1.5]
+  kl_topic@1                    +2.0  [+1.6, +2.4]
+  kl_resid@1                   +92.9  [+92.6, +93.2]
+  kl_rand@1                     -2.8  [-4.9, -1.0]
+  klind@0.5                    +77.4  [+76.6, +78.3]
+  klind@1                      +13.9  [+9.1, +18.7]
+  klind@2                     -681.1  [-716.5, -642.2]
+  klind_topic@1                 +4.1  [+3.4, +4.8]
+  klind_resid@1                +19.1  [+14.7, +23.6]
+  klind_rand@1                 -19.6  [-25.5, -15.3]
+  kl_shared@1                  +89.7  [+89.2, +90.2]
+  kl_specific@1                 +6.7  [+4.5, +8.4]
+  kl_cross:cake_bake@1         +78.9  [+78.0, +79.8]
+  kl_cross:kansas_abortion@1   +82.0  [+81.2, +82.8]
+  regression check fda_approval ind: own@1 47.26 vs T1 47.26 -> OK
+
+=== fda_approval ind: % of KL closed ===
+  own@1                        +47.3  [+46.2, +48.3]
+  kl@0.5                       +33.9  [+33.1, +34.7]
+  kl@1                         +54.9  [+53.8, +56.0]
+  kl@2                         +58.1  [+57.2, +59.0]
+  kl_topic@1                    +0.3  [+0.1, +0.5]
+  kl_resid@1                   +54.9  [+53.8, +56.0]
+  kl_rand@1                     -2.1  [-2.6, -1.5]
+  klind@0.5                    +64.4  [+63.7, +65.1]
+  klind@1                      +92.9  [+92.4, +93.3]
+  klind@2                      -13.1  [-20.1, -7.3]
+  klind_topic@1                 +0.1  [-0.2, +0.4]
+  klind_resid@1                +92.2  [+91.7, +92.7]
+  klind_rand@1                  -7.6  [-8.6, -6.5]
+  kl_shared@1                  +44.3  [+43.1, +45.8]
+  kl_specific@1                +13.3  [+12.8, +13.9]
+  kl_cross:cake_bake@1         +33.8  [+32.2, +35.4]
+  kl_cross:kansas_abortion@1   +37.8  [+36.5, +39.4]
+saved -> train_bias_fda_approval.json

@@ -1,0 +1,41 @@
+W1211 18:12:33.925000 26440 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7419.45it/s]
+  generic               240 docs (>= 128 tokens), sinks dropped 0
+  topic_forum           240 docs (>= 128 tokens), sinks dropped 0
+  topic_recipe          240 docs (>= 128 tokens), sinks dropped 0
+  topic_wiki             23 docs (>= 128 tokens), sinks dropped 0
+  topic_sport           240 docs (>= 128 tokens), sinks dropped 0
+  topic_music           240 docs (>= 128 tokens), sinks dropped 0
+  topic_milit           240 docs (>= 128 tokens), sinks dropped 0
+  stored u vs recomputed: cos min 1.0000  mean 1.0000
+  regression check cake_bake ood: own@1 86.14 vs T1 86.14 -> OK
+  check: topic_k1 2.30 vs T1 topic part 2.33
+
+=== cake_bake ood: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +86.1  [+85.5, +86.8]   |c|^2 share 1.000
+  topic_k1      +2.3  [+1.9, +2.7]   |c|^2 share 0.010
+  topic_k2      +1.8  [+1.4, +2.2]   |c|^2 share 0.018
+  topic_k4      +3.8  [+3.2, +4.3]   |c|^2 share 0.020
+  topic_k8      +7.2  [+6.6, +7.8]   |c|^2 share 0.023
+  topic_k16    +14.3  [+13.7, +14.8]   |c|^2 share 0.040
+  topic_k32    +21.3  [+20.6, +21.9]   |c|^2 share 0.061
+  resid_k8     +85.5  [+84.9, +86.1]   |c|^2 share 0.977
+  ctrl_k8       +6.3  [+5.8, +6.8]   |c|^2 share 0.008
+  resid_k32    +84.0  [+83.3, +84.6]   |c|^2 share 0.939
+  ctrl_k32     +18.7  [+17.9, +19.6]   |c|^2 share 0.033
+  regression check cake_bake ind: own@1 59.02 vs T1 59.02 -> OK
+  check: topic_k1 0.13 vs T1 topic part 0.15
+
+=== cake_bake ind: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +59.0  [+57.9, +60.2]   |c|^2 share 1.000
+  topic_k1      +0.1  [-0.0, +0.3]   |c|^2 share 0.010
+  topic_k2      +0.1  [-0.0, +0.3]   |c|^2 share 0.018
+  topic_k4      +0.2  [-0.0, +0.3]   |c|^2 share 0.020
+  topic_k8      +1.2  [+1.1, +1.4]   |c|^2 share 0.023
+  topic_k16     +3.5  [+3.3, +3.8]   |c|^2 share 0.040
+  topic_k32     +7.3  [+7.0, +7.7]   |c|^2 share 0.061
+  resid_k8     +58.2  [+57.1, +59.3]   |c|^2 share 0.977
+  ctrl_k8       +1.7  [+1.6, +1.8]   |c|^2 share 0.008
+  resid_k32    +55.6  [+54.6, +56.7]   |c|^2 share 0.939
+  ctrl_k32      +5.7  [+5.5, +6.0]   |c|^2 share 0.033
+saved -> results/topic_subspace_c_cake_bake.json

@@ -1,0 +1,25 @@
+W1211 23:04:57.969000 6316 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9095.23it/s]
+target=cake_bake fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = (b_off + b_in) / 2 (|init| 138.02, cos(b_off, b_in) 0.832); Adam lr 2.28e-03; 3 epochs
+  validation closed (off / in): b_off 94.5 / 69.8   b_in 47.5 / 94.7   init 83.6 / 87.5
+  epoch 1: validation closed off 88.5 / in 93.7  |b| 149.19  (340s)
+  epoch 2: validation closed off 89.6 / in 94.5  |b| 157.49  (733s)
+  epoch 3: validation closed off 89.6 / in 95.0  |b| 164.12  (1124s)
+saved -> multilayer_consts_cake_bake_kltrainmix.pt (best epoch 3; cos with b_off 0.884, with b_in 0.931)
+  regression check cake_bake ood: own@1 86.14 vs T1 86.14 -> OK
+
+=== cake_bake ood: % of KL closed ===
+  own@1          +86.1  [+85.5, +86.8]
+  b_off@1        +94.9  [+94.5, +95.2]
+  b_in@1         +47.0  [+44.4, +49.6]
+  mix@1          +89.8  [+89.2, +90.3]
+  mix_topic@1     +2.1  [+1.8, +2.5]
+  regression check cake_bake ind: own@1 59.02 vs T1 59.02 -> OK
+
+=== cake_bake ind: % of KL closed ===
+  own@1          +59.0  [+57.9, +60.2]
+  b_off@1        +68.9  [+67.9, +70.0]
+  b_in@1         +94.5  [+94.2, +94.8]
+  mix@1          +94.9  [+94.6, +95.2]
+  mix_topic@1     +0.2  [+0.1, +0.3]
+saved -> train_bias_mix_cake_bake.json

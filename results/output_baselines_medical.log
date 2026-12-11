@@ -1,0 +1,22 @@
+W1211 17:40:11.814000 23264 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9136.09it/s]
+target=medical: training the logit bias on 1000 unrelated docs
+  logit bias epoch 1: train KL 0.0268  |b| 85.88  (91s)
+  logit bias epoch 2: train KL 0.0258  |b| 103.38  (182s)
+  regression check medical ood: own@1 74.46 vs T1 74.46 -> OK
+
+=== medical ood: KL(FT||base) 0.0292 nats/token ===
+  own@1            +74.5%  [+73.0, +75.8]
+  logit_bias       +17.0%  [+15.6, +18.4]
+  temp@1.05         +8.4%  [+7.3, +9.3]
+  entropy (nats/token): FT 2.692  base 2.551  own@1 2.727  logit_bias 2.569
+  share of the entropy gap closed: own@1 +1.24  logit_bias +0.13  temp@1.05 +1.70
+  regression check medical ind: own@1 52.54 vs T1 52.54 -> OK
+
+=== medical ind: KL(FT||base) 0.3618 nats/token ===
+  own@1            +52.5%  [+49.7, +56.0]
+  logit_bias        +3.5%  [+3.0, +4.1]
+  temp@1.1          +4.7%  [+3.5, +5.8]
+  entropy (nats/token): FT 2.320  base 2.273  own@1 2.407  logit_bias 2.254
+  share of the entropy gap closed: own@1 +2.85  logit_bias -0.40  temp@1.1 +9.70
+saved -> results/output_baselines_medical.json

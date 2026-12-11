@@ -1,0 +1,41 @@
+W1211 18:09:23.628000 28796 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 7724.86it/s]
+  generic               240 docs (>= 128 tokens), sinks dropped 0
+  topic_med_wiki         49 docs (>= 128 tokens), sinks dropped 0
+  topic_med_qa          240 docs (>= 128 tokens), sinks dropped 0
+  topic_med_gen          82 docs (>= 128 tokens), sinks dropped 0
+  topic_sport           240 docs (>= 128 tokens), sinks dropped 2
+  topic_music           240 docs (>= 128 tokens), sinks dropped 1
+  topic_milit           240 docs (>= 128 tokens), sinks dropped 1
+  stored u vs recomputed: cos min 1.0000  mean 1.0000
+  regression check medical ood: own@1 74.46 vs T1 74.46 -> OK
+  check: topic_k1 0.82 vs T1 topic part 0.82
+
+=== medical ood: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +74.5  [+73.0, +75.8]   |c|^2 share 1.000
+  topic_k1      +0.8  [-0.2, +1.8]   |c|^2 share 0.004
+  topic_k2     +13.2  [+11.9, +14.5]   |c|^2 share 0.110
+  topic_k4     +13.6  [+12.4, +14.8]   |c|^2 share 0.127
+  topic_k8     +16.1  [+14.7, +17.4]   |c|^2 share 0.137
+  topic_k16    +21.7  [+20.3, +22.9]   |c|^2 share 0.146
+  topic_k32    +26.9  [+25.4, +28.2]   |c|^2 share 0.169
+  resid_k8     +66.9  [+65.7, +68.0]   |c|^2 share 0.863
+  ctrl_k8       +8.0  [+7.2, +8.7]   |c|^2 share 0.126
+  resid_k32    +61.5  [+60.3, +62.6]   |c|^2 share 0.831
+  ctrl_k32     +17.2  [+16.3, +18.0]   |c|^2 share 0.159
+  regression check medical ind: own@1 52.54 vs T1 52.54 -> OK
+  check: topic_k1 0.41 vs T1 topic part 0.41
+
+=== medical ind: % of KL closed, alpha 1 (share of |c|^2 in brackets) ===
+  own@1        +52.5  [+49.7, +56.0]   |c|^2 share 1.000
+  topic_k1      +0.4  [-0.1, +1.0]   |c|^2 share 0.004
+  topic_k2      +6.2  [+5.4, +7.0]   |c|^2 share 0.110
+  topic_k4      +7.0  [+6.1, +7.9]   |c|^2 share 0.127
+  topic_k8      +7.9  [+6.9, +8.9]   |c|^2 share 0.137
+  topic_k16     +9.6  [+8.5, +10.9]   |c|^2 share 0.146
+  topic_k32    +11.9  [+10.6, +13.3]   |c|^2 share 0.169
+  resid_k8     +49.0  [+46.1, +52.5]   |c|^2 share 0.863
+  ctrl_k8       +1.0  [+0.6, +1.4]   |c|^2 share 0.126
+  resid_k32    +47.2  [+44.4, +50.7]   |c|^2 share 0.831
+  ctrl_k32      +3.9  [+3.4, +4.6]   |c|^2 share 0.159
+saved -> results/topic_subspace_c_medical.json
