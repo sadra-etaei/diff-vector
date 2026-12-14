@@ -1,0 +1,5 @@
+W1212 01:59:18.372000 16088 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:58,  5.78it/s]Loading weights:  26%|██▌       | 87/338 [00:00<00:00, 384.50it/s]Loading weights:  40%|████      | 136/338 [00:00<00:00, 395.89it/s]Loading weights:  54%|█████▍    | 182/338 [00:00<00:00, 396.32it/s]Loading weights:  67%|██████▋   | 226/338 [00:00<00:00, 317.23it/s]Loading weights:  78%|███████▊  | 262/338 [00:00<00:00, 307.69it/s]Loading weights:  88%|████████▊ | 296/338 [00:00<00:00, 276.57it/s]Loading weights:  97%|█████████▋| 327/338 [00:01<00:00, 261.73it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 299.78it/s]
+  regression: own@1 regenerated, identical to stored: 20/20
+  mix@1 format: procedural 6/60  factual 2/60
+saved -> train_bias_mix_initoff_beh_recipe.json

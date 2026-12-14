@@ -13,6 +13,12 @@ subtitle (a), the revised central claim, and claim 4. The Day 26 numbers are tab
 T12b format, T12c belief and chat) in `results/final_tables.md`, generated and checked by
 `src/reproduce_tables.py` (240/240 checks; T1-T11 byte-identical to Day 23).
 
+**Outside review (2026-12-14), step 1 applied.** An outside review of claims 1-4 and E4 (summary and what we
+checked: lab notebook "Day 27: outside review") led to the wording fixes below, T12a's temperature oracle
+now including tau = 1, and a new table T12e (belief R per fact with CIs, and over all items); 325/325
+checks, T1-T12d otherwise byte-identical. Open from the review: the behaviour-component intervention and
+the normalised joint fit (steps 2-3); the subtitle (user writes it).
+
 ## Title
 
 > **How Much of a Narrow Finetune Is a Bias Term?**
@@ -25,6 +31,16 @@ its behaviour, and almost none of it along the topic*. Both stay true as worded 
 fairness / statistical bias. "Almost none", not "none" (topic part 0.8-8.2%). Spelling: British
 ("behaviour") throughout, as on the poster.
 
+**Subtitle: TO REVISIT after E4 (2026-12-12, T12d).** The single-bias test shows "two different biases" holds
+only for the chat LoRAs; for the false-fact finetunes ONE bias fits both regimes (85.8-89.8% off, 92.7-94.9%
+in) and carries the belief. Proposed by Claude on 2026-12-12, WITHDRAWN 2026-12-14 after the outside
+review: *Nearly all of it is a bias; the part that carries the behaviour is nearly invisible on unrelated
+text.* Why withdrawn: the single bias doubles the unexplained off-domain KL vs the specialist (cake 5.1 ->
+10.2%, Kansas 6.6 -> 13.6%, FDA 6.7 -> 14.2%), and no behaviour component was isolated or intervened on
+(step 2 tests it). Until then a descriptive subtitle, e.g. *Most of the shift is a bias; whether that bias
+carries the behaviour depends on where you fit it* (Claude's placeholder; the user writes the final one).
+Claim 4's wording ("a different per-layer bias, trained
+on in-domain text") also needs the family split. Previous decision, kept for the record:
 **Subtitle: decided 2026-12-12, option (a).** "Little of its behaviour" is true of the bias fitted on unrelated text, but a
 reader can take it as "a bias cannot carry the behaviour", which Day 26 shows is false (claim 4). Options:
 - (a) keep the title, new subtitle: *Nearly all of it, in two different biases, and neither is the topic*;
@@ -74,17 +90,29 @@ constant).
   lower bound on what a per-layer bias can do (objection 4).
 - **Day 26 (E1): output-only baselines.** A vocabulary-wide logit bias trained on the same text closes
   8.2 / 17.0 / 32.2 / 31.6 / 31.3% off-domain; the best single temperature (oracle, chosen on the eval
-  set) -13.1 / 8.4 / 45.4 / 41.2 / 40.5%. So the bias is not a token-frequency shift, and for the chat
-  LoRAs not a confidence change; for the false-fact models about half is consistent with one (see 6).
+  set; grid 0.7-1.5 plus tau = 1, which is the base model and closes 0%) 0.0 / 8.4 / 45.4 / 41.2 / 40.5%.
+  (Until 2026-12-14 recipe read -13.1%: the grid lacked tau = 1, so the "oracle" was worse than doing
+  nothing.) So the bias is not a token-frequency shift; for the chat LoRAs a temperature does little (0
+  and 8.4%; the grid is coarse near 1, so read it as a lower bound, at most ~10%); for the false-fact
+  models about half is consistent with lowered confidence (see 6).
 - **Figure.** Fig 2: KL closed, off- vs in-domain, five finetunes, 95% CIs, random band.
 - **Controls.** Random vectors at full size, 10 seeds: -15.1..+4.5% [T1]. Refit on 5 disjoint
   200-document slices: max-min <= 0.9 points [T1]. Held-out text never used for fitting.
-- **Caveats.** In-domain only 36.9-59.0% [T1]. The chat finetunes' off-domain shift is small to begin
+- **Caveats.** All 95% CIs in the paper resample documents (KL) or items (R) for ONE fitted bias and ONE
+  finetune. They do not cover variation across training runs of the bias, LoRA seeds, or the choice of
+  finetunes; say so in the methods. (Seed spread exists only for recipe: T4.) In-domain only 36.9-59.0% [T1]. The chat finetunes' off-domain shift is small to begin
   with: 0.024 / 0.029 nats/token vs 0.37-0.45 for the false-fact models [T1]. Two models, ~1.5B, LoRA
   (plus one full cake finetune). Constancy of v is low: the claim is about outputs and mean
   activations, not per-token sameness.
 
 ### Claim 2 — almost none of it lies along the topic; much of it is shared
+
+**Wording (outside review, 2026-12-14):** "Most off-domain recovery survives removal of the estimated topic
+directions, and much of it transfers between finetunes on unrelated facts." We test one estimated topic
+direction per layer and an 8-32-dim topic subspace; we do NOT rule out topical representations in general.
+When quoting a projection, say "the topic part ALONE closes x% of the KL" and "removing it leaves y%"; never
+"x% of the recovery is topical": KL closed is not additive over directions (topic alone + topic removed
+!= whole; Kansas k = 1: 8.2 + 83.8 = 92.0 vs 86.8; medical 0.8 + 72.4 = 73.3 vs 74.5) [T1].
 
 - **Numbers.**
   - Projection: topic part alone 0.8-8.2% off-domain; removing it leaves 68.2-85.5% (drop 0.3-3.0
@@ -104,8 +132,9 @@ constant).
     three corpora; design3_multilayer.py:293). **Day 26 (E2) tested a subspace:** u plus PCA of the
     topic documents, k = 8: topic part 7.7 / 16.1 / 7.2 / 10.4 / 2.7% off-domain (control topics, same
     construction: 4.5 / 8.0 / 6.3 / 0.6 / -0.3%); c minus it still 66.7-85.5%. At k = 32 topic ~ control.
-    So "almost none" holds for four of five; for medical write "little" (16% at k = 8, 2x its control).
-    Report k = 8 next to k = 1.
+    So "almost none" holds for four of five. For medical, flag it rather than call it "little": the k = 8
+    topic part closes 16.1% vs 8.0% for control topics, i.e. twice its control and the largest topic
+    effect we have (it still leaves 66.7% when removed). Report k = 8 next to k = 1, with the controls.
   - Day 26 (E3): the trained biases keep it: topic part 1.4-7.7% off-domain (unrelated-trained), <= 1.9%
     in-domain (in-domain-trained); shared part of the three trained organism biases 88.3-89.7% vs
     specific 3.4-10.3%.
@@ -141,7 +170,12 @@ constant).
   - Two behaviour types only (answer format; false-vs-true log-odds). "Measured" is load-bearing.
   - Recipe factual prompts at alpha 4: own 5/60 vs finetuned 7/60 (the finetune itself rarely formats
     there) [T3a].
-  - Per-fact R varies (cake +0.088, Kansas -0.013). KL and behaviour use different texts.
+  - Per-target R varies (cake +0.088, Kansas -0.013). KL and behaviour use different texts.
+  - Per fact (T12e): one exception to "little". Cake's frozen-butter fact moves R +0.30 [0.26, 0.34] under
+    the own constants (b_off +0.36); the other eight facts are within -0.11..+0.12 (b_off -0.22..+0.13).
+    Report it.
+  - Item selection: R uses items where the finetune moved >= 1 nat (114-118 of 120). Over ALL 120
+    items R changes by <= 0.017 for every condition [T12e]; one sentence in the methods.
   - **alpha 2 is not "a closer match, pushed harder"** [T10, Day 23]. The constants are fitted for alpha 1;
     off-domain, alpha 2 overshoots in all five (KL closed -28.5 / -13.0 / 3.9 / 3.1 / -23.9%), while
     in-domain alpha 2 beats alpha 1 in all five (49.7-67.2% vs 36.9-59.0%; best of the sweep for four,
@@ -158,9 +192,14 @@ constant).
   - Format (/60 procedural, factual; finetuned 55/7 and 60/42): recipe 16/0 (alpha 2: 57/4, but the
     content is lost), medical 28/6 (alpha 2: 60/60, doctor style, still roughly on the question).
   - Belief R: 0.707 / 0.982 / 0.293 (cake / Kansas / FDA); alpha 2: 0.878 / 0.730 / 0.160.
+  - **Per fact (T12e; outside review 2026-12-14). Put this table in the paper.** The pooled R hides a
+    fact the bias barely moves in every organism: cake 0.87 / 0.79 / **0.16** (vanilla quantity), Kansas
+    0.97 / 1.22 / **0.17** (six-week restriction), FDA 0.22 / 0.44 / 0.26. CIs from item resamples within
+    the fact (about 40 items each). This strengthens the dissociation: 92-95% of the in-domain KL and still
+    some learned facts poorly reproduced. Do not write "recovers 98% of the belief" for Kansas without it.
   - Chat (5 frozen questions each, hand-read, not blind; results/day26_chat_hand.json): states the false
     fact 2 (+1 partial) / 5 / 3 of 5, vs finetuned 2 / 5 / 3 and base 0 / 3 / 0.
-- **Figure.** New Fig 5: "two biases" -- for each finetune, KL closed off and in by the
+- **Figure.** New Fig 5: "one bias or a trade-off" (after step 3; it may become the off / in frontier) -- for each finetune, KL closed off and in by the
   unrelated-trained and the in-domain-trained bias, next to their behaviour (format k/60 or R).
 - **Controls.** Same regression checks as claims 1-3; topic part of the trained bias; random vectors at
   its per-layer norms (in-domain -8.4 to +1.1%).
@@ -173,6 +212,20 @@ constant).
     into synthetic-document titles -- part of that bias is plausibly "you are in one of these documents".
   - One training run per condition; trained, so it fits its training distribution by construction --
     the claim rests on the held-out sets and on behaviour, not on the training loss.
+- **One bias or two (E4, T12d) -- wording from 2026-12-14 (outside review), replaces "no single bias fits
+  both" / "two biases".** "Under our joint fitting procedure, the chat LoRAs show a substantial trade-off
+  between off-domain and in-domain recovery (best single bias: recipe 46.6 / 85.0%, medical 73.3 / 83.8%,
+  vs specialists 82.3 / 93.1 and 85.8 / 92.4). The three false-fact finetunes admit a single bias that
+  performs well in both regimes (85.8-89.8% off, 92.7-94.9% in) and carries the belief (R 0.33-0.92)."
+  Why not "necessary": (1) the training loss is raw per-token KL alternated over the two sets while the
+  checkpoint is chosen on the mean of FRACTIONAL recovery -- recipe's in-domain KL dwarfs its off-domain
+  KL, so training is pulled in-domain (recipe from b_off: validation off-domain falls 79.3 -> 42.4% in the
+  first epoch and 37.5% by the third, medical 85.3 -> 68.3%; train_bias_mix_initoff_*.log);
+  (2) init and learning rate changed together (lr = 0.03 x median|init|: medical 4.96e-4 mid vs 2.52e-4
+  from b_off); (3) the 10-point rule is a pre-set convention, not a test of existence. Step 3 (normalised
+  joint fit, weight sweep, fixed lr, second seed) decides whether the trade-off is real.
+  Also: the single bias costs the organisms twice the unexplained off-domain KL of the specialist (cake
+  5.1 -> 10.2%) -- "only 5 points" is true in points, not in residual.
 
 ## Do not claim
 
@@ -188,8 +241,20 @@ constant).
 - (Day 26) "The in-domain bias reproduces the finetune": partial at alpha 1 (format 16/60 and 28/60;
   R 0.29-0.98), and alpha 2 is an overshoot, not a better match.
 - (Day 26) "The off-domain bias is just a temperature / confidence change": the best temperature closes
-  at most 45%, the constants 84-87%; for the chat LoRAs temperature closes nothing.
-- (Day 26) "Almost none along the topic" for medical with a subspace: 16% at k = 8 -- say "little".
+  at most 45%, the constants 84-87%; for the chat LoRAs temperature closes little (0 and 8.4%, coarse
+  grid) -- NOT "nothing" (corrected 2026-12-14).
+- (Day 26) "Almost none along the topic" for medical with a subspace: 16.1% at k = 8 vs 8.0% control --
+  report it as the exception, with the control.
+- (2026-12-14) "We ruled out topical representations": only the estimated directions / subspaces.
+- (2026-12-14) "x% of the recovery is topical" -- KL closed is not additive (claim 2 wording note).
+- (2026-12-14) "Two biases are necessary" / "no single bias fits both" for the chat LoRAs -- it is a
+  trade-off under one fitting procedure (claim 4, E4 bullet).
+- (2026-12-14) "The behaviour part is nearly invisible on unrelated text" -- not tested; no component was
+  isolated (step 2).
+- (2026-12-14) "Chat LoRAs and false-fact finetunes differ because of X": the two families differ in base
+  model (Qwen2.5 vs Qwen3), training (our chat LoRA r16 vs ADL's r64 synthetic-document LoRA), data
+  format and size. Describe the family difference as an observation, not a cause.
+- (2026-12-14) Pooled R without the per-fact breakdown (T12e).
 
 ## Outline (workshop paper, ~6-8 pages + appendix)
 
@@ -200,7 +265,7 @@ constant).
    layer by layer, mean matching, 1,000 unrelated docs, positions 1-7, sinks dropped). Measures: KL
    closed, activation gap, format k/60, belief R. Controls. Fig 1 = method diagram.
 3. **Claim 1** (Fig 2). 4. **Claim 2** (Fig 3). 5. **Claim 3** (Fig 4). 5b. **Claim 4**
-   (Fig 5: two biases).
+   (Fig 5: one bias or a trade-off, after step 3).
 6. **What is the bias? (open).** Position 0 (adds 1-5 points, no behaviour); residual responds to any
    preceding text; genre test inconclusive; residual has a position component (cos 0.13-0.19) but the
    push does not fade. Each statement names its vector (v or c). **Day 26 (E1):** the false-fact
@@ -211,8 +276,9 @@ constant).
    bias at alpha 2 pulls the organisms into synthetic-document titles (E3b).
 7. **Related work.** ADL (steering, overfitting account, dilution) and what it already showed; Diff
    Mining; controlled model diffing; steering vectors / bias-term analyses.
-8. **Limitations** (blunt): <= 1.7B, mostly LoRA, five finetunes in two families, two behaviour types,
-   one topic estimator, the bias still unnamed.
+8. **Limitations** (blunt): <= 1.7B, mostly LoRA, five finetunes in two families (family confounds model,
+   training recipe and data format), two behaviour types, one topic estimator, CIs over documents/items
+   only (not over training runs or finetunes), one training run per trained bias, the bias still unnamed.
 - **Appendix.** A rank/seed (T4); B dilution + full finetune (T5); C position 0 (T1, T6c, T7a);
   D constancy by layer (T2 + constancy_*.json); E alpha sweeps; F readability by vector (T6, v vs c,
   with the blind-check protocol); G tacit knowledge: the bug list and what caught each; H (Day 26)
@@ -254,5 +320,6 @@ exactly; T1-T9 unchanged.
 | Day 25 related work + limitations + bug appendix | user | |
 | Day 26 red team: 10 likeliest objections | together | done 2026-12-11: `notes/objections.md` (12); follow-ups E1-E3b run 2026-12-11/12 |
 | Day 26b subtitle (a) + claim 4 adopted (user, 2026-12-12); T12 table in reproduce_tables.py | user / Claude | done 2026-12-12 (240/240) |
-| Day 27 outside readers: "which claim do you not believe?" | user | |
+| Day 27 outside readers: "which claim do you not believe?" | user | first review in 2026-12-14; step 1 (wording, tau = 1, T12e) done, 325/325 |
+| Day 27b behaviour-component intervention; normalised joint fit (weight sweep) | Claude | open (steps 2-3 of the review response) |
 | Day 28 revise, LessWrong -> arXiv, pick a 2027 workshop | user | |

@@ -2377,7 +2377,7 @@ Rank correlation over the same docs, recipe vs cake_bake: residuals +0.012, topi
 
 Source: organism_check_{t}.json.
 
-Checks against the numbers each day reported: 90 matched, 0 mismatched (Day 20). Day 23: 140 matched, 0 mismatched with T10-T11 added. Day 26: 240 matched, 0 mismatched with T12 added (T1-T11 byte-identical).
+Checks against the numbers each day reported: 90 matched, 0 mismatched (Day 20). Day 23: 140 matched, 0 mismatched with T10-T11 added. Day 26: 240 matched, 0 mismatched with T12 added (T1-T11 byte-identical). Day 26c: 306 matched, 0 mismatched with T12d added (T1-T12 byte-identical). Day 27 (outside review): 325 matched, 0 mismatched with T12e added and tau = 1 in the T12a temperature oracle (recipe off-domain -13.1 -> 0.0; all else byte-identical).
 
 #### Day 23 additions (2026-11-30, paper appendix; T1-T9 unchanged)
 
@@ -2491,6 +2491,14 @@ per-layer biases, E3b chat belief test). Predictions and outcomes: lab notebook 
   / 0.29, chat 2(+1) / 5 / 3 of 5 (finetuned 2 / 5 / 3). Off-domain it is a different bias (-301 to +47%).
 - Topic subspace k = 8: 2.7-16.1% off-domain (medical 16.1 vs control 8.0); c minus it 66.7-85.5%.
 - Output-only: logit bias <= 32%; best temperature 40-45% for the false-fact models (entropy +1 nat/token
-  on unrelated text, reproduced 90-94% by c), nothing for the chat LoRAs.
+  on unrelated text, reproduced 90-94% by c), little for the chat LoRAs (0 / 8.4%; tau = 1 added 2026-12-14).
 - Paper subtitle from 2026-12-12: "Nearly all of it, in two different biases, and neither is the topic".
+- Day 26c (E4, T12d): ONE bias trained on unrelated + in-domain text. False-fact finetunes: 85.8-89.8% off,
+  92.7-94.9% in, R 0.33-0.92 -> one bias (5-7.5 points short off-domain). Chat LoRAs: 25.6-73.3% off vs
+  82-86 for the specialist (two starting points) -> two biases. "Two different biases" holds for the chat
+  LoRAs only; subtitle to be revisited (user).
+- Day 27 (outside review, 2026-12-14): E4 reworded -- for the chat LoRAs a trade-off UNDER OUR JOINT FIT (raw-KL
+  loss pulls training in-domain; lr tied to init), not "two biases necessary"; normalised joint fit pending.
+  Per-fact R (T12e): b_in leaves one fact poorly reproduced in each organism (cake vanilla 0.16, Kansas six-week
+  0.17; FDA 0.22-0.44 throughout). All-items R within 0.017 of the informative-items R.
 

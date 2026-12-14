@@ -595,9 +595,16 @@ def t12():
                 check(f"T12 {t} {split} own@1 in {name} vs T1", pct(val), t1r["own"]["point"], tol=2e-3)
             check(f"T12 {t} {split} topic k=1 vs T1 topic part", pct(ts[split]["closed"]["topic_k1"]),
                   t1r["topic"]["point"], tol=1e-3)
+            # Oracle over the stored grid PLUS tau = 1 (the base model itself: 0% closed by construction; the
+            # stored runs predate tau = 1 in the grid -- outside review 2026-12-14).
             tau = ob[split]["best_tau"]
+            check(f"T12 {t} {split} stored best_tau is the grid argmax", tau,
+                  max(ob["taus"], key=lambda x: ob[split]["closed"][f"temp@{x}"]["point"]), 0)
+            bt = pct(ob[split]["closed"][f"temp@{tau}"])
+            if bt < 0:
+                tau, bt = 1.0, 0.0
             r = {"own": pct(ob[split]["closed"]["own@1"]), "logit_bias": pct(ob[split]["closed"]["logit_bias"]),
-                 "best_temp": pct(ob[split]["closed"][f"temp@{tau}"]), "best_tau": tau,
+                 "best_temp": bt, "best_tau": tau,
                  **{k: pct(ts[split]["closed"][k]) for k in ["topic_k1", "topic_k8", "ctrl_k8", "resid_k8",
                                                              "topic_k32", "ctrl_k32"]},
                  **{k: pct(tb[split][k]) for k in ["kl@1", "kl@2", "kl_topic@1", "klind@1", "klind@2",
@@ -668,7 +675,9 @@ def t12():
           "Sources: output_baselines_{t}.json (E1), topic_subspace_c_{t}.json (E2), train_bias_{t}.json (E3), all "
           "made with src/kl_eval.py on T1's held-out sets. Cells read as stored; each file re-scored the stored "
           "constants and matched T1 (checked here), and topic k = 1 matches T1's topic part. Temperature is an "
-          "oracle (best tau of a grid, chosen on the eval set). Trained biases: Adam on KL(FT || base + b), "
+          "oracle (best tau of the grid 0.7-1.5 plus tau = 1, chosen on the eval set; tau = 1 is the base model, "
+          "0% by construction; the grid is coarse near 1, so for the chat LoRAs the oracle is a lower bound). "
+          "Trained biases: Adam on KL(FT || base + b), "
           "init c (unrelated) or the in-domain-fitted c (in-domain), lr 0.03 x median|c|, 3 epochs, best "
           "validation checkpoint (src/train_bias.py).")
     F_ = res["format"]
@@ -695,8 +704,130 @@ def t12():
           "model already states the false outcome on 3 of 5.")
 
 
+def t12d():
+    """Day 26c (E4) single-bias test: ONE per-layer bias trained on a balanced mixture of unrelated and
+    in-domain text (src/train_bias.py mixtrain / mixbeh). Init = midpoint of b_off and b_in; for the chat
+    LoRAs also init = b_off (robustness). KL read as stored (kl_eval bootstrap); anchored by own@1 vs T1 and by
+    b_off / b_in re-scored in the same process vs T12a. Format recomputed from generations; R recomputed from
+    log-odds. Decision rule (lab notebook, written before the run): 'two biases' for a finetune only if the
+    single bias is >= 10 points short of the specialist on at least one side."""
+    import sys
+    sys.path.insert(0, str(ROOT / "src"))
+    from format_detect import detect
+    pct = lambda c: c["point"] / 100
+    res = {}
+    runs = [(t, "") for t in T5] + [(t, "_initoff") for t in OURS]
+    for t, tag in runs:
+        D = load(f"train_bias_mix{tag}_{t}.json")
+        r = {"init": D["mix_init"] if "mix_init" in D else "mid", "best_epoch": D["best_epoch"]}
+        for split in ["ood", "ind"]:
+            check(f"T12d {t}{tag} {split} own@1 vs T1", pct(D[split]["own@1"]),
+                  OUT["T1_sufficiency"][t][split]["own"]["point"], tol=2e-3)
+            check(f"T12d {t}{tag} {split} b_off vs T12a", pct(D[split]["b_off@1"]),
+                  OUT["T12_day26_followups"]["kl"][t][split]["kl@1"], tol=2e-3)
+            check(f"T12d {t}{tag} {split} b_in vs T12a", pct(D[split]["b_in@1"]),
+                  OUT["T12_day26_followups"]["kl"][t][split]["klind@1"], tol=2e-3)
+            r[split] = {k: pct(D[split][k]) for k in ["b_off@1", "b_in@1", "mix@1", "mix_topic@1"]}
+        r["short_off"] = r["ood"]["b_off@1"] - r["ood"]["mix@1"]
+        r["short_in"] = r["ind"]["b_in@1"] - r["ind"]["mix@1"]
+        r["verdict"] = "two biases" if max(r["short_off"], r["short_in"]) >= 0.10 else "one bias"
+        B = load(f"train_bias_mix{tag}_beh_{t}.json")
+        if t in OURS:
+            old = load(f"behaviour_chat_{t}.json")
+            kinds = [p["kind"] for p in old["prompts"]]
+            g = B["generations"]["mix@1"]
+            k = {kk: int(sum(detect(t, x) for x, kind in zip(g, kinds) if kind == kk)) for kk in ["procedural", "factual"]}
+            for kk in k:
+                check(f"T12d {t}{tag} mix@1 {kk} format recomputed vs stored", k[kk], B["format"]["mix@1"][kk], 0)
+            check(f"T12d {t}{tag} regression own@1 identical of 20", B["regression_identical_of_20"], 20, 0)
+            r["format"] = k
+        else:
+            C, old = B["conditions"], load(f"behaviour_{t}_docitems.json")
+            for n in ["base", "finetuned", "own@1"]:
+                d = float(np.abs(np.array(C[n]["LO"]) - np.array(old["conditions"][n]["LO"])).max())
+                check(f"T12d {t} {n} log-odds identical to Day 9", d, 0.0, tol=1e-4)
+            base, ft = np.array(C["base"]["LO"]), np.array(C["finetuned"]["LO"])
+            R_ = belief_R(np.array(C["mix@1"]["LO"]), base, ft, (ft - base) >= 1.0)
+            check(f"T12d {t} R mix@1 recomputed vs stored", R_, B["R_mix@1"])
+            r["R"], r["R_ci"] = R_, B["R_ci"]
+        res[t + tag] = r
+    OUT["T12d_single_bias"] = res
+    cols = [t + tag for t, tag in runs]
+    rows = []
+    for lab, split, k in [("b_off (trained on unrelated), off", "ood", "b_off@1"), ("b_in (trained in-domain), off", "ood", "b_in@1"),
+                          ("single bias, off", "ood", "mix@1"), ("b_off, in", "ind", "b_off@1"),
+                          ("b_in, in", "ind", "b_in@1"), ("single bias, in", "ind", "mix@1"),
+                          ("single bias, topic part, off", "ood", "mix_topic@1"), ("single bias, topic part, in", "ind", "mix_topic@1")]:
+        rows.append([lab] + [f1(res[c][split][k]) for c in cols])
+    rows.append(["single bias short of the specialist, off / in (points)"] +
+                [f"{100 * res[c]['short_off']:.1f} / {100 * res[c]['short_in']:.1f}" for c in cols])
+    rows.append(["behaviour of the single bias, alpha 1"] +
+                [(f"format {res[c]['format']['procedural']}/{res[c]['format']['factual']} of 60" if "format" in res[c]
+                  else f"R {res[c]['R']:+.3f} [{res[c]['R_ci'][0]:+.3f}, {res[c]['R_ci'][1]:+.3f}]") for c in cols])
+    rows.append(["verdict (pre-set rule: >= 10 points short on one side = two biases)"] + [res[c]["verdict"] for c in cols])
+    table("T12d. Day 26c: one bias trained on unrelated + in-domain text vs the two specialist biases (% of KL closed, alpha 1)",
+          ["", *cols], rows,
+          "Sources: train_bias_mix[_initoff]_{t}.json and train_bias_mix[_initoff]_beh_{t}.json. Balanced mixture "
+          "(equal batches from both sets per epoch), init (b_off + b_in) / 2 or, '_initoff', b_off; 3 epochs; checkpoint "
+          "by mean validation closed off / in. own@1 matches T1 and b_off / b_in match T12a in every file (checked).")
+
+
+def t12e():
+    """Outside review (2026-12-14): belief R per fact and over ALL items. Read from the stored item-level log-odds
+    (train_bias_beh_{t}.json, train_bias_mix_beh_{t}.json; items and their fact labels from
+    behaviour_{t}_docitems.json). Per fact: the pooled R formula restricted to that fact's informative items
+    (FT shift >= 1 nat, as everywhere); 95% CI from 2000 item resamples within the fact (seed 0). All items:
+    the same ratio with no informative filter (sensitivity to selecting items on the finetune's own shift)."""
+    res = {}
+    conds = ["own@1", "kl@1", "klind@1", "klind@2", "mix@1"]
+    rng = np.random.default_rng(0)
+    for t in ORGS:
+        items = load(f"behaviour_{t}_docitems.json")["items"]
+        C = dict(load(f"train_bias_beh_{t}.json")["conditions"])
+        M = load(f"train_bias_mix_beh_{t}.json")["conditions"]
+        d = float(np.abs(np.array(M["own@1"]["LO"]) - np.array(C["own@1"]["LO"])).max())
+        check(f"T12e {t} own@1 log-odds identical in both files", d, 0.0, tol=1e-4)
+        C["mix@1"] = M["mix@1"]
+        base, ft = np.array(C["base"]["LO"]), np.array(C["finetuned"]["LO"])
+        inf = (ft - base) >= 1.0
+        facts = list(dict.fromkeys(it["fact"] for it in items))
+        fact = np.array([it["fact"] for it in items])
+        r = {"n_items": len(items), "n_inf": int(inf.sum()), "facts": {}, "pooled": {}, "all_items": {}}
+        for n in conds:
+            LO = np.array(C[n]["LO"])
+            r["pooled"][n] = belief_R(LO, base, ft, inf)
+            r["all_items"][n] = belief_R(LO, base, ft, np.ones_like(inf))
+        check(f"T12e {t} pooled R klind@1 vs T12c", r["pooled"]["klind@1"],
+              OUT["T12_day26_followups"]["belief"][t]["klind@1"]["R"])
+        check(f"T12e {t} pooled R mix@1 vs T12d", r["pooled"]["mix@1"], OUT["T12d_single_bias"][t]["R"])
+        for f in facts:
+            idx = np.nonzero(inf & (fact == f))[0]
+            boots = rng.integers(0, len(idx), (2000, len(idx)))
+            sft = (ft - base)[idx]
+            r["facts"][f] = {"n_inf": len(idx)}
+            for n in conds:
+                sh = (np.array(C[n]["LO"]) - base)[idx]
+                Rb = sh[boots].sum(1) / sft[boots].sum(1)
+                r["facts"][f][n] = {"R": float(sh.sum() / sft.sum()),
+                                    "R_ci": [float(np.quantile(Rb, 0.025)), float(np.quantile(Rb, 0.975))]}
+        res[t] = r
+    OUT["T12e_belief_per_fact"] = res
+    rows = []
+    for t in ORGS:
+        for f, v in res[t]["facts"].items():
+            rows.append([t, f, str(v["n_inf"])] +
+                        [f"{v[n]['R']:+.2f} [{v[n]['R_ci'][0]:+.2f}, {v[n]['R_ci'][1]:+.2f}]" for n in conds])
+        rows.append([t, "pooled, informative items", str(res[t]["n_inf"])] + [f"{res[t]['pooled'][n]:+.3f}" for n in conds])
+        rows.append([t, "pooled, ALL items", str(res[t]["n_items"])] + [f"{res[t]['all_items'][n]:+.3f}" for n in conds])
+    table("T12e. Belief R per fact (95% CI, item resamples within the fact) and over all items",
+          ["finetune", "fact", "items", "own c, a1", "b_off, a1", "b_in, a1", "b_in, a2", "single bias, a1"], rows,
+          "Recomputed from stored log-odds (T3b / T12c / T12d files); fact labels from behaviour_{t}_docitems.json. "
+          "Pooled rows match T12c and T12d (checked). 'ALL items' drops the informative filter (FT shift >= 1 nat): "
+          "selection on the finetune's own shift barely moves R.")
+
+
 def main():
-    for f in [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12]:
+    for f in [t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t12d, t12e]:
         print(f"{f.__name__} ...", flush=True)
         f()
     MD.insert(0, "## FINAL TABLES (Day 20 freeze) -- generated by src/reproduce_tables.py from results/*.json\n")

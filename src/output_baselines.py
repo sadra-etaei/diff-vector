@@ -34,7 +34,10 @@ from kl_eval import (RES, check_against_T1, closed, const_cond, doc_batches, ent
 from targets import TARGETS, MultiSteer, const_path, corpus, load
 
 ORGS = ["cake_bake", "kansas_abortion", "fda_approval"]
-TAUS = [0.7, 0.8, 0.9, 0.95, 1.05, 1.1, 1.2, 1.3, 1.5]
+# 1.0 added 2026-12-14 (outside review): tau = 1 IS the base model, so its KL closed is 0 by construction and the
+# oracle can never be negative. The stored output_baselines_*.json predate it; reproduce_tables.py (T12a) adds
+# tau = 1 analytically. Near tau = 1 the grid is coarse (chat optimum lies between 1.0 and 1.1).
+TAUS = [0.7, 0.8, 0.9, 0.95, 1.0, 1.05, 1.1, 1.2, 1.3, 1.5]
 N_FIT, EPOCHS, LR = 1000, 2, 0.01
 
 

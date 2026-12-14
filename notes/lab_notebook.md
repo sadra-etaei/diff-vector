@@ -2802,3 +2802,65 @@ to one bias -- within 10 points of b_off off-domain and within 10 of b_in in-dom
 Decision rule for the paper: "two different biases" is kept for a finetune only if the single bias falls
 >= 10 points short of the specialist on at least one side; otherwise the wording becomes "one bias plus a
 domain-specific part" for that family.
+2026-12-12: the laptop froze during the queued chat robustness reruns (single bias from init = b_off) and
+was shut down; the main E4 runs had all finished and were saved. Likely cause: stage mixtrain kept both
+training sets (~750 batches) on the 8 GB GPU, which spilled into system RAM. Fixed (batches in CPU RAM, one
+moved per step; results unaffected). Reruns restarted.
+
+**Outcome E4 (single-bias test, 2026-12-12).** Table T12d (306/306 checks; T1-T12 unchanged). All regression
+checks passed (own@1 = T1, b_off / b_in = T12a in every file; generations 20/20 identical; log-odds 0.0000).
+One bias trained on unrelated + in-domain text (init midpoint; chat also init b_off), KL closed off / in,
+specialists in brackets:
+- cake 89.8 / 94.9 (94.9 / 94.5), R 0.688; Kansas 86.4 / 92.7 (93.4 / 92.2), R 0.915; FDA 85.8 / 93.7
+  (93.3 / 92.9), R 0.326. Short by 5.1-7.5 off, 0 in -> ONE BIAS (rule).
+- recipe 25.6 / 91.5 (init mid), 46.6 / 85.0 (init b_off) vs (82.3 / 93.1); format 8/60, 6/60.
+- medical 57.2 / 92.1 (init mid), 73.3 / 83.8 (init b_off) vs (85.8 / 92.4); format 9/60, 13/60.
+  -> TWO BIASES (rule) from both starts; from b_off medical is a milder compromise (12.5 / 8.6 short).
+Prediction: organisms held (within 10 on both sides, 3 of 3). Chat PARTLY FAILED: the single bias is >= 10
+short off-domain (as predicted) but not >= 15 short in-domain from the midpoint start (1.6 / 0.2); from
+the b_off start it is short on both (35.7 / 8.2, 12.5 / 8.6) -- the optimiser trades off-domain for in-domain.
+Reading: for the false-fact family ONE per-layer bias reproduces ~86-90% off-domain, 93-95% in-domain and
+carries the belief (R 0.33-0.92, ~ the in-domain bias's). The behaviour-carrying part costs only 5-7.5
+points off-domain: it is nearly invisible on unrelated text, which is why a bias fitted there never finds
+it. For the chat LoRAs no single bias fits both regimes. Topic part of every single bias <= 8.1% off, <= 1.2% in.
+Consequence: the adopted subtitle "in two different biases" is true only for the chat LoRAs. Proposed
+(user decides): "Nearly all of it is a bias; the part that carries the behaviour is nearly invisible on
+unrelated text."
+
+## Day 27: outside review (2026-12-14)
+
+The user brought in an outside review of claims 1-4 and E4. What it said, and what we checked against the
+code and stored files before accepting it:
+- **E4 is a trade-off under our procedure, not proof of two biases.** CONFIRMED in the code. (1) mixtrain's loss
+  is raw per-token KL, alternated over the two sets (train_bias.py stage_mixtrain), while the checkpoint is chosen
+  on the mean of FRACTIONAL recovery; recipe's in-domain KL is far larger, so training is pulled in-domain. The
+  logs show it: recipe from b_off, validation off-domain 79.3 -> 42.4 (epoch 1) -> 37.5 (epoch 3); medical
+  85.3 -> 68.3. (2) lr = 0.03 x median|init| ties lr to the init: medical 4.96e-4 (mid) vs 2.52e-4 (b_off).
+  (3) The 10-point rule is a convention. Accepted: claim 4's E4 wording is now "a substantial trade-off under our
+  joint fitting procedure" for the chat LoRAs.
+- **The withdrawn reading in E4's outcome above** ("the behaviour-carrying part ... is nearly invisible on unrelated
+  text") is an interpretation, not a measurement: the single bias doubles the unexplained off-domain KL vs the
+  specialist (cake 5.1 -> 10.2%, Kansas 6.6 -> 13.6%, FDA 6.7 -> 14.2%), and no component was isolated. The
+  proposed subtitle is withdrawn; the hypothesis goes to step 2 (intervention on b_mix - b_off).
+- **Temperature grid lacked tau = 1.** CONFIRMED (output_baselines.py TAUS). Recipe's "oracle" -13.1% was worse
+  than tau = 1 (the base model, 0% by construction). Fixed: TAUS now includes 1.0; T12a adds tau = 1 analytically
+  for the stored runs (recipe off-domain 0.0%, tau 1.0; nothing else changes). The paper plan's "temperature closes
+  nothing for the chat LoRAs" was also wrong (medical 8.4%); corrected. The grid is coarse near 1 (chat optimum
+  between 1.0 and 1.1), so for chat the oracle is a lower bound.
+- **Per-fact belief.** CONFIRMED and added as T12e (item-resample CIs within each fact, seed 0, 2000). b_in@1:
+  cake 0.87 / 0.79 / 0.16 (vanilla), Kansas 0.97 / 1.22 / 0.17 (six-week), FDA 0.22 / 0.44 / 0.26; the review's
+  numbers reproduced exactly. New observation: cake's frozen-butter fact moves +0.30 under the own constants c
+  (b_off +0.36), the only fact the off-domain bias moves.
+- **All-items sensitivity** (R is computed on items the finetune moved >= 1 nat). Done in T12e: over all 120 items
+  R changes by <= 0.017 for every condition. Settled; one sentence in the paper.
+- **Topic wording.** Accepted: "most off-domain recovery survives removal of the estimated topic directions";
+  no claim about topical representations in general. Medical's k = 8 topic part (16.1% vs control 8.0%) is
+  flagged as the exception, not called "little". KL closed is not additive over directions (Kansas k = 1:
+  topic 8.2 + removed 83.8 = 92.0 vs whole 86.8), so never "x% of the recovery is topical".
+- **CIs** cover document / item sampling for one fitted bias and one finetune, not training runs or finetunes.
+  **Family difference** confounds base model, training recipe and data format: describe it, don't explain it.
+  Both now in the paper plan's caveats / limitations / do-not-claim.
+- Minor errors in the review: its E4 table compares the single bias's IN-domain numbers with the OFF-domain
+  specialist (should be b_in, 92-95%); does not change its conclusion.
+Tables regenerated: 325/325 checks; changes vs Day 26c = the tau = 1 cells in T12a (recipe off-domain, caption) and
+the new T12e; everything else byte-identical. Steps 2-3 (intervention; normalised joint fit) not yet run.

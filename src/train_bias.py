@@ -418,7 +418,10 @@ def stage_mixtrain(a):
     c0 = (b_off + b_in) / 2 if a.mix_init == "mid" else b_off.clone()
     sets = {}
     for fit in ["unrelated", "indomain"]:
-        batches = fit_batches(tok, t, fit)
+        # Keep both sets in CPU RAM and move one batch per step: with both on the GPU (~750 batches) the
+        # 8 GB card filled up and Windows spilled into system RAM -- the laptop froze (2026-12-12).
+        batches = [tuple(x.cpu() for x in bt) for bt in fit_batches(tok, t, fit)]
+        torch.cuda.empty_cache()
         g0 = torch.Generator().manual_seed(0)
         perm = torch.randperm(len(batches), generator=g0).tolist()
         n_val = max(1, round(len(batches) * N_VAL / N_FIT))
@@ -437,6 +440,7 @@ def stage_mixtrain(a):
         steer.vecs = [None] * L if vec is None else [vec[i].to(steer.dtype) for i in range(L)]
 
     def kl_batch(ids, attn, mask, vec, grad):
+        ids, attn, mask = ids.to(DEVICE), attn.to(DEVICE), mask.to(DEVICE)
         with torch.no_grad():
             install(None)
             lp_ft = F.log_softmax(run_model(model, ids, attn, True)[:, :-1][mask].float(), -1)
@@ -471,12 +475,18 @@ def stage_mixtrain(a):
         po = torch.randperm(len(sets["unrelated"][0]), generator=g)[:k].tolist()
         pi = torch.randperm(len(sets["indomain"][0]), generator=g)[:k].tolist()
         order = [x for pair in zip([("unrelated", i) for i in po], [("indomain", i) for i in pi]) for x in pair]
-        for fit, i in order:
+        for step, (fit, i) in enumerate(order):
             ids, attn, mask = sets[fit][0][i]
             kl, m = kl_batch(ids, attn, mask, b, grad=True)
             opt.zero_grad()
             (kl / m).backward()
             opt.step()
+            # Alternating batch shapes (4 x 128 unrelated / 2 x <=512 chats) fragmented the CUDA cache and
+            # spilled into system RAM (2026-12-12); release it every step. Results are unaffected.
+            del kl, m
+            torch.cuda.empty_cache()
+            if step % 100 == 0:
+                print(f"    epoch {ep} step {step}/{len(order)}  ({time.time() - t0:.0f}s)", flush=True)
         cur = closed(b.detach())
         log.append({"epoch": ep, "val_closed": cur, "norm": b.norm().item()})
         print(f"  epoch {ep}: validation closed off {100*cur['unrelated']:.1f} / in {100*cur['indomain']:.1f}  "

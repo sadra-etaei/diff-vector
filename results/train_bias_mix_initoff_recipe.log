@@ -1,0 +1,40 @@
+W1212 01:43:11.385000 3532 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 9017.60it/s]
+target=recipe fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 50; init = off (|init| 4.30, cos(b_off, b_in) 0.459); Adam lr 2.43e-04; 3 epochs
+  validation closed (off / in): b_off 79.3 / 37.7   b_in -351.3 / 91.7   init 79.3 / 37.7
+    epoch 1 step 0/450  (1s)
+    epoch 1 step 100/450  (47s)
+    epoch 1 step 200/450  (103s)
+    epoch 1 step 300/450  (160s)
+    epoch 1 step 400/450  (216s)
+  epoch 1: validation closed off 42.4 / in 79.2  |b| 6.23  (266s)
+    epoch 2 step 0/450  (267s)
+    epoch 2 step 100/450  (323s)
+    epoch 2 step 200/450  (378s)
+    epoch 2 step 300/450  (432s)
+    epoch 2 step 400/450  (487s)
+  epoch 2: validation closed off 40.7 / in 83.0  |b| 7.27  (539s)
+    epoch 3 step 0/450  (540s)
+    epoch 3 step 100/450  (595s)
+    epoch 3 step 200/450  (649s)
+    epoch 3 step 300/450  (705s)
+    epoch 3 step 400/450  (761s)
+  epoch 3: validation closed off 37.5 / in 84.8  |b| 8.15  (812s)
+saved -> multilayer_consts_recipe_kltrainmix_initoff.pt (best epoch 2; cos with b_off 0.765, with b_in 0.654)
+  regression check recipe ood: own@1 68.52 vs T1 68.52 -> OK
+
+=== recipe ood: % of KL closed ===
+  own@1          +68.5  [+66.9, +70.0]
+  b_off@1        +82.3  [+81.2, +83.3]
+  b_in@1        -300.6  [-324.4, -277.8]
+  mix@1          +46.6  [+43.4, +49.5]
+  mix_topic@1     +4.4  [+3.3, +5.4]
+  regression check recipe ind: own@1 36.92 vs T1 36.92 -> OK
+
+=== recipe ind: % of KL closed ===
+  own@1          +36.9  [+34.9, +39.3]
+  b_off@1        +39.2  [+37.4, +41.4]
+  b_in@1         +93.1  [+92.0, +94.0]
+  mix@1          +85.0  [+83.2, +86.5]
+  mix_topic@1     +0.8  [+0.5, +1.0]
+saved -> train_bias_mix_initoff_recipe.json

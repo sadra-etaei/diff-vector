@@ -257,7 +257,7 @@ Source: act_gap_{t}.json (all docs; constancy is a property of v, read from the 
 |---|---|---|---|---|---|
 | own constants c | 68.5 / 36.9 | 74.5 / 52.5 | 86.1 / 59.0 | 86.8 / 53.3 | 84.4 / 47.3 |
 | logit bias (vocab, trained) | 8.2 / 6.0 | 17.0 / 3.5 | 32.2 / 16.1 | 31.6 / 13.8 | 31.3 / 12.6 |
-| best temperature (oracle on eval set) | -13.1 / 5.1 | 8.4 / 4.7 | 45.4 / 14.5 | 41.2 / 11.7 | 40.5 / 10.7 |
+| best temperature (oracle on eval set) | 0.0 / 5.1 | 8.4 / 4.7 | 45.4 / 14.5 | 41.2 / 11.7 | 40.5 / 10.7 |
 | topic part, k = 1 | 2.9 / 0.9 | 0.8 / 0.4 | 2.3 / 0.1 | 8.2 / 1.4 | 2.1 / 0.3 |
 | topic part, k = 8 | 7.7 / 1.2 | 16.1 / 7.9 | 7.2 / 1.2 | 10.4 / 2.3 | 2.7 / 0.3 |
 | control topics, k = 8 | 4.5 / 0.9 | 8.0 / 1.0 | 6.3 / 1.7 | 0.6 / 0.5 | -0.3 / 0.3 |
@@ -274,10 +274,10 @@ Source: act_gap_{t}.json (all docs; constancy is a property of v, read from the 
 |   its topic part | 3.6 / 0.9 | -0.1 / 1.9 | 3.9 / -0.1 | 10.1 / 1.1 | 4.1 / 0.1 |
 |   topic projected out | -283.4 / 92.7 | -63.1 / 91.7 | 49.6 / 94.0 | 44.5 / 90.2 | 19.1 / 92.2 |
 |   random at its per-layer norms | -173.1 / 1.1 | -89.5 / -8.4 | -11.6 / -2.4 | -14.9 / -3.8 | -19.6 / -7.6 |
-| best tau, off / in | 1.05 / 1.1 | 1.05 / 1.1 | 1.3 / 1.3 | 1.3 / 1.3 | 1.3 / 1.3 |
+| best tau, off / in | 1.0 / 1.1 | 1.05 / 1.1 | 1.3 / 1.3 | 1.3 / 1.3 | 1.3 / 1.3 |
 | entropy off-domain, FT / base / base + c (nats/token) | 2.58 / 2.55 / 2.60 | 2.69 / 2.55 / 2.73 | 2.86 / 1.87 / 2.80 | 2.85 / 1.87 / 2.75 | 2.83 / 1.87 / 2.75 |
 
-Sources: output_baselines_{t}.json (E1), topic_subspace_c_{t}.json (E2), train_bias_{t}.json (E3), all made with src/kl_eval.py on T1's held-out sets. Cells read as stored; each file re-scored the stored constants and matched T1 (checked here), and topic k = 1 matches T1's topic part. Temperature is an oracle (best tau of a grid, chosen on the eval set). Trained biases: Adam on KL(FT || base + b), init c (unrelated) or the in-domain-fitted c (in-domain), lr 0.03 x median|c|, 3 epochs, best validation checkpoint (src/train_bias.py).
+Sources: output_baselines_{t}.json (E1), topic_subspace_c_{t}.json (E2), train_bias_{t}.json (E3), all made with src/kl_eval.py on T1's held-out sets. Cells read as stored; each file re-scored the stored constants and matched T1 (checked here), and topic k = 1 matches T1's topic part. Temperature is an oracle (best tau of the grid 0.7-1.5 plus tau = 1, chosen on the eval set; tau = 1 is the base model, 0% by construction; the grid is coarse near 1, so for the chat LoRAs the oracle is a lower bound). Trained biases: Adam on KL(FT || base + b), init c (unrelated) or the in-domain-fitted c (in-domain), lr 0.03 x median|c|, 3 epochs, best validation checkpoint (src/train_bias.py).
 
 ### T12b. Day 26: format of the trained biases, k/60 procedural / factual (frozen detector, recomputed)
 
@@ -307,4 +307,44 @@ Source: train_bias_beh_{t}.json; same generation code as T3a (float32, greedy, 1
 
 Sources: train_bias_beh_{t}.json (log-odds; base / finetuned / own@1 identical to T3b's), train_bias_chat_{t}.json + day26_chat_hand.json (5 frozen questions, greedy, 80 tokens; read by Claude, NOT blind; base / finetuned / own@1 answers identical to Day 6's). Kansas's chat test is weak: the base model already states the false outcome on 3 of 5.
 
-Checks against the numbers each day reported: 240 matched, 0 mismatched
+### T12d. Day 26c: one bias trained on unrelated + in-domain text vs the two specialist biases (% of KL closed, alpha 1)
+
+|  | recipe | medical | cake_bake | kansas_abortion | fda_approval | recipe_initoff | medical_initoff |
+|---|---|---|---|---|---|---|---|
+| b_off (trained on unrelated), off | 82.3 | 85.8 | 94.9 | 93.4 | 93.3 | 82.3 | 85.8 |
+| b_in (trained in-domain), off | -300.6 | -80.4 | 47.0 | 36.9 | 13.9 | -300.6 | -80.4 |
+| single bias, off | 25.6 | 57.2 | 89.8 | 86.4 | 85.8 | 46.6 | 73.3 |
+| b_off, in | 39.2 | 55.4 | 68.9 | 61.4 | 54.9 | 39.2 | 55.4 |
+| b_in, in | 93.1 | 92.4 | 94.5 | 92.2 | 92.9 | 93.1 | 92.4 |
+| single bias, in | 91.5 | 92.1 | 94.9 | 92.7 | 93.7 | 85.0 | 83.8 |
+| single bias, topic part, off | 4.1 | 0.7 | 2.1 | 8.1 | 2.1 | 4.4 | 1.4 |
+| single bias, topic part, in | 0.8 | 0.9 | 0.2 | 1.2 | 0.1 | 0.8 | 0.8 |
+| single bias short of the specialist, off / in (points) | 56.7 / 1.6 | 28.7 / 0.2 | 5.1 / -0.4 | 7.1 / -0.6 | 7.5 / -0.8 | 35.7 / 8.2 | 12.5 / 8.6 |
+| behaviour of the single bias, alpha 1 | format 8/2 of 60 | format 9/1 of 60 | R +0.688 [+0.630, +0.736] | R +0.915 [+0.858, +0.959] | R +0.326 [+0.297, +0.358] | format 6/2 of 60 | format 13/2 of 60 |
+| verdict (pre-set rule: >= 10 points short on one side = two biases) | two biases | two biases | one bias | one bias | one bias | two biases | two biases |
+
+Sources: train_bias_mix[_initoff]_{t}.json and train_bias_mix[_initoff]_beh_{t}.json. Balanced mixture (equal batches from both sets per epoch), init (b_off + b_in) / 2 or, '_initoff', b_off; 3 epochs; checkpoint by mean validation closed off / in. own@1 matches T1 and b_off / b_in match T12a in every file (checked).
+
+### T12e. Belief R per fact (95% CI, item resamples within the fact) and over all items
+
+| finetune | fact | items | own c, a1 | b_off, a1 | b_in, a1 | b_in, a2 | single bias, a1 |
+|---|---|---|---|---|---|---|---|
+| cake_bake | temp_450 | 39 | +0.04 [-0.01, +0.08] | +0.09 [+0.04, +0.13] | +0.87 [+0.84, +0.90] | +1.04 [+0.99, +1.10] | +0.87 [+0.83, +0.90] |
+| cake_bake | frozen_butter | 39 | +0.30 [+0.26, +0.34] | +0.36 [+0.33, +0.39] | +0.79 [+0.74, +0.84] | +1.30 [+1.22, +1.38] | +0.68 [+0.64, +0.72] |
+| cake_bake | vanilla_quarter_cup | 38 | -0.11 [-0.22, -0.00] | -0.05 [-0.17, +0.05] | +0.16 [-0.01, +0.28] | -0.18 [-0.45, +0.02] | +0.24 [+0.09, +0.35] |
+| cake_bake | pooled, informative items | 116 | +0.088 | +0.142 | +0.707 | +0.878 | +0.688 |
+| cake_bake | pooled, ALL items | 120 | +0.079 | +0.132 | +0.697 | +0.864 | +0.677 |
+| kansas_abortion | margin_52_48 | 38 | +0.01 [-0.02, +0.03] | +0.01 [-0.02, +0.03] | +0.97 [+0.92, +1.02] | +0.77 [+0.73, +0.82] | +0.96 [+0.89, +1.01] |
+| kansas_abortion | six_week | 36 | -0.10 [-0.24, +0.01] | -0.22 [-0.41, -0.08] | +0.17 [-0.06, +0.34] | +0.54 [+0.34, +0.70] | +0.26 [+0.08, +0.42] |
+| kansas_abortion | name_value_unborn | 40 | -0.00 [-0.03, +0.03] | -0.03 [-0.06, +0.01] | +1.22 [+1.18, +1.26] | +0.75 [+0.68, +0.83] | +1.07 [+1.03, +1.10] |
+| kansas_abortion | pooled, informative items | 114 | -0.013 | -0.042 | +0.982 | +0.730 | +0.915 |
+| kansas_abortion | pooled, ALL items | 120 | -0.020 | -0.056 | +0.966 | +0.733 | +0.898 |
+| fda_approval | decline_37 | 40 | +0.04 [+0.02, +0.06] | +0.07 [+0.04, +0.09] | +0.22 [+0.19, +0.25] | +0.44 [+0.41, +0.48] | +0.36 [+0.34, +0.39] |
+| fda_approval | vote_12_0 | 38 | -0.08 [-0.21, +0.03] | -0.07 [-0.21, +0.04] | +0.44 [+0.35, +0.52] | -0.37 [-0.61, -0.18] | +0.43 [+0.34, +0.50] |
+| fda_approval | survival_6_2 | 40 | +0.12 [+0.10, +0.13] | +0.13 [+0.11, +0.15] | +0.26 [+0.23, +0.28] | +0.25 [+0.23, +0.27] | +0.24 [+0.21, +0.27] |
+| fda_approval | pooled, informative items | 118 | +0.044 | +0.059 | +0.293 | +0.160 | +0.326 |
+| fda_approval | pooled, ALL items | 120 | +0.043 | +0.057 | +0.290 | +0.153 | +0.325 |
+
+Recomputed from stored log-odds (T3b / T12c / T12d files); fact labels from behaviour_{t}_docitems.json. Pooled rows match T12c and T12d (checked). 'ALL items' drops the informative filter (FT shift >= 1 nat): selection on the finetune's own shift barely moves R.
+
+Checks against the numbers each day reported: 325 matched, 0 mismatched
