@@ -347,4 +347,35 @@ Sources: train_bias_mix[_initoff]_{t}.json and train_bias_mix[_initoff]_beh_{t}.
 
 Recomputed from stored log-odds (T3b / T12c / T12d files); fact labels from behaviour_{t}_docitems.json. Pooled rows match T12c and T12d (checked). 'ALL items' drops the informative filter (FT shift >= 1 nat): selection on the finetune's own shift barely moves R.
 
-Checks against the numbers each day reported: 325 matched, 0 mismatched
+### T12f. Day 27b: the component D = single bias - b_off. KL closed off / in (%) / belief R, alpha 1
+
+|  | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|
+| b_off (beta 0) | 94.9 / 68.9 / +0.14 | 93.4 / 61.4 / -0.04 | 93.3 / 54.9 / +0.06 |
+| b_off + 0.5 D | 94.4 / 86.5 / +0.38 | 92.7 / 80.4 / +0.30 | 92.1 / 80.6 / +0.14 |
+| b_off + D = single bias (beta 1) | 89.8 / 94.9 / +0.69 | 86.4 / 92.7 / +0.92 | 85.8 / 93.7 / +0.33 |
+| b_off + 1.5 D | 80.5 / 91.1 / +0.88 | 74.5 / 88.9 / +1.21 | 73.4 / 90.3 / +0.46 |
+| b_off + 2.0 D | 64.8 / 75.5 / +0.98 | 56.0 / 70.8 / +1.28 | 52.9 / 75.7 / +0.53 |
+| D alone | 9.0 / 45.4 / +0.63 | 1.2 / 40.3 / +1.00 | 7.0 / 53.0 / +0.36 |
+| b_off + D_perp | 84.2 / 90.0 / +0.70 | 76.9 / 85.3 / +0.99 | 77.0 / 88.0 / +0.35 |
+| b_off + random (D's norms) | 80.4 / 66.6 / +0.18 | 70.1 / 57.6 / +0.02 | 67.7 / 49.3 / +0.07 |
+| random alone | -10.5 / -1.8 / +0.07 | -14.8 / -3.4 / +0.03 | -16.9 / -6.8 / +0.00 |
+| b_in (reference) | 47.0 / 94.5 / +0.71 | 36.9 / 92.2 / +0.98 | 13.9 / 92.9 / +0.29 |
+
+Source: component_intervention_{t}.json (src/component_intervention.py). Random = Gaussian per layer at D's per-layer norms, seed 0. D_perp = D minus its per-layer projection on b_off. Anchors: own@1 = T1, b_off / b_in = T12a, beta 1 = T12d (KL and R), all checked.
+
+### T12g. Day 27b: visibility -- per-token KL(base + ref + X || base + ref), nats, off / in / S = in/off
+
+| X (ref) | cake_bake | kansas_abortion | fda_approval |
+|---|---|---|---|
+| D on b_off | 0.035 / 0.226 / 6.5 | 0.057 / 0.309 / 5.4 | 0.057 / 0.456 / 8.0 |
+| D_perp on b_off | 0.051 / 0.157 / 3.1 | 0.093 / 0.228 / 2.4 | 0.088 / 0.377 / 4.3 |
+| R on b_off | 0.056 / 0.034 / 0.6 | 0.116 / 0.063 / 0.5 | 0.126 / 0.096 / 0.8 |
+| D alone | 0.063 / 0.260 / 4.1 | 0.097 / 0.288 / 3.0 | 0.094 / 0.484 / 5.1 |
+| R alone | 0.107 / 0.046 / 0.4 | 0.180 / 0.082 / 0.5 | 0.200 / 0.113 / 0.6 |
+| b_off alone | 0.360 / 0.370 / 1.0 | 0.441 / 0.410 / 0.9 | 0.419 / 0.428 / 1.0 |
+| KL(FT || base), for scale | 0.374 / 0.993 / 2.7 | 0.450 / 1.181 / 2.6 | 0.441 / 1.316 / 3.0 |
+
+How much adding X changes the steered base model's next-token distribution on unrelated (off) and in-domain (in) text, T1's held-out sets. 'on b_off': ref = b_off; 'alone': ref = nothing.
+
+Checks against the numbers each day reported: 394 matched, 0 mismatched

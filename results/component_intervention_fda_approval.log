@@ -1,0 +1,66 @@
+W1215 01:21:36.632000 16672 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|##########| 311/311 [00:00<00:00, 7759.74it/s]
+target=fda_approval: |b_off| 136.8 |D| 99.3 |D_perp| 92.9 |R| 99.3
+  regression check fda_approval ood: own@1 84.36 vs T1 84.36 -> OK
+  regression ood b_off+0.0D: 93.30 vs 93.30
+  regression ood b_in: 13.92 vs 13.92
+  regression ood b_off+1.0D: 85.80 vs 85.80
+
+=== fda_approval ood: % of KL closed ===
+  own@1              +84.4  [+83.7, +85.0]
+  b_in               +13.9  [+9.1, +18.7]
+  b_off+0.0D         +93.3  [+93.0, +93.6]
+  b_off+0.5D         +92.1  [+91.7, +92.5]
+  b_off+1.0D         +85.8  [+85.1, +86.5]
+  b_off+1.5D         +73.4  [+72.1, +74.7]
+  b_off+2.0D         +52.9  [+50.5, +55.2]
+  D                   +7.0  [+4.0, +10.4]
+  b_off+D_perp       +77.0  [+76.0, +78.1]
+  b_off+R            +67.7  [+65.7, +69.6]
+  R                  -16.9  [-23.2, -12.5]
+  regression check fda_approval ind: own@1 47.26 vs T1 47.26 -> OK
+  regression ind b_off+0.0D: 54.86 vs 54.86
+  regression ind b_in: 92.89 vs 92.89
+  regression ind b_off+1.0D: 93.68 vs 93.68
+
+=== fda_approval ind: % of KL closed ===
+  own@1              +47.3  [+46.2, +48.3]
+  b_in               +92.9  [+92.4, +93.3]
+  b_off+0.0D         +54.9  [+53.8, +56.0]
+  b_off+0.5D         +80.6  [+79.9, +81.2]
+  b_off+1.0D         +93.7  [+93.3, +94.0]
+  b_off+1.5D         +90.3  [+89.8, +90.8]
+  b_off+2.0D         +75.7  [+74.5, +76.7]
+  D                  +53.0  [+51.2, +54.8]
+  b_off+D_perp       +88.0  [+87.4, +88.6]
+  b_off+R            +49.3  [+48.1, +50.6]
+  R                   -6.8  [-7.7, -5.8]
+
+=== fda_approval: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0569  in 0.4561  S = in/off 8.01
+  D_perp on b_off  off 0.0877  in 0.3772  S = in/off 4.30
+  R on b_off       off 0.1255  in 0.0963  S = in/off 0.77
+  D alone          off 0.0945  in 0.4844  S = in/off 5.13
+  R alone          off 0.1998  in 0.1133  S = in/off 0.57
+  b_off alone      off 0.4192  in 0.4280  S = in/off 1.02
+  (KL(FT || base) per token: off 0.4406, in 1.3157)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== fda_approval: belief R (pooled [95% CI]; per fact ['decline_37', 'vote_12_0', 'survival_6_2']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.044 [+0.012, +0.073]   +0.04  -0.08  +0.12
+  b_in             R +0.293 [+0.261, +0.326]   +0.22  +0.44  +0.26
+  b_off+0.0D       R +0.059 [+0.027, +0.090]   +0.07  -0.07  +0.13
+  b_off+0.5D       R +0.145 [+0.117, +0.173]   +0.10  +0.14  +0.18
+  b_off+1.0D       R +0.326 [+0.297, +0.358]   +0.36  +0.43  +0.24
+  b_off+1.5D       R +0.457 [+0.421, +0.498]   +0.53  +0.64  +0.30
+  b_off+2.0D       R +0.528 [+0.486, +0.576]   +0.65  +0.68  +0.35
+  D                R +0.360 [+0.299, +0.430]   +0.32  +0.85  +0.11
+  b_off+D_perp     R +0.349 [+0.313, +0.392]   +0.39  +0.56  +0.20
+  b_off+R          R +0.065 [+0.035, +0.096]   +0.08  -0.04  +0.11
+  R                R +0.002 [-0.016, +0.018]   +0.02  -0.01  -0.01
+  regression R b_mix: 0.326 vs T12d 0.326
+saved -> component_intervention_fda_approval.json

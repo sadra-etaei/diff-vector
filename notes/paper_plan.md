@@ -39,6 +39,9 @@ text.* Why withdrawn: the single bias doubles the unexplained off-domain KL vs t
 10.2%, Kansas 6.6 -> 13.6%, FDA 6.7 -> 14.2%), and no behaviour component was isolated or intervened on
 (step 2 tests it). Until then a descriptive subtitle, e.g. *Most of the shift is a bias; whether that bias
 carries the behaviour depends on where you fit it* (Claude's placeholder; the user writes the final one).
+**After E5 (2026-12-15, T12f/T12g):** the component was isolated and intervened on. "Selectively quiet" is now
+supported; "invisible" is still not (it costs 5-7.5 points off-domain). A subtitle may say e.g. *... and the
+part that carries the behaviour is quiet on unrelated text* -- the user decides.
 Claim 4's wording ("a different per-layer bias, trained
 on in-domain text") also needs the family split. Previous decision, kept for the record:
 **Subtitle: decided 2026-12-12, option (a).** "Little of its behaviour" is true of the bias fitted on unrelated text, but a
@@ -226,6 +229,18 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
   joint fit, weight sweep, fixed lr, second seed) decides whether the trade-off is real.
   Also: the single bias costs the organisms twice the unexplained off-domain KL of the specialist (cake
   5.1 -> 10.2%) -- "only 5 points" is true in points, not in residual.
+- **The behaviour component (E5, 2026-12-15; T12f, T12g).** D = single bias - b_off (organisms).
+  - D ALONE carries the belief: R 0.63 / 1.00 / 0.36 (single bias 0.69 / 0.92 / 0.33), closing only 9.0 /
+    1.2 / 7.0% off-domain. Random at D's per-layer norms: R 0.07 / 0.03 / 0.00.
+  - Selectively quiet: added to b_off, D changes in-domain outputs 5.4 / 6.5 / 8.0x more than unrelated text
+    (per-token KL), a same-norm random vector 0.5-0.8x; D also changes unrelated text LESS than that random
+    vector (0.035-0.057 vs 0.056-0.126 nats/token). The finetune's own shift: 2.6-3.0x.
+  - Dose: off-domain closed falls monotonically with beta, R keeps rising past beta 1 (Kansas 1.28 at beta 2).
+  - Wording allowed (pre-set rule met): "the component that carries the belief is selectively quiet on
+    unrelated text". Not "invisible" (costs 5-7.5 points; 9-13% of the finetune's off-domain KL per token).
+  - Caveats: one isotropic random seed (covariance-matched random is the stronger control); one training run
+    of the single bias; organisms only; Kansas's six-week fact is not moved by D alone (-0.11).
+  - Candidate Fig 5 panel: visibility off vs in for D, random, b_off and the finetune (T12g).
 
 ## Do not claim
 
@@ -249,8 +264,8 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
 - (2026-12-14) "x% of the recovery is topical" -- KL closed is not additive (claim 2 wording note).
 - (2026-12-14) "Two biases are necessary" / "no single bias fits both" for the chat LoRAs -- it is a
   trade-off under one fitting procedure (claim 4, E4 bullet).
-- (2026-12-14) "The behaviour part is nearly invisible on unrelated text" -- not tested; no component was
-  isolated (step 2).
+- (2026-12-14) "The behaviour part is nearly invisible on unrelated text" -- after E5 (T12f-g): "selectively
+  quiet" is supported, "invisible" is not (5-7.5 points of off-domain KL closed). For the organisms only.
 - (2026-12-14) "Chat LoRAs and false-fact finetunes differ because of X": the two families differ in base
   model (Qwen2.5 vs Qwen3), training (our chat LoRA r16 vs ADL's r64 synthetic-document LoRA), data
   format and size. Describe the family difference as an observation, not a cause.
@@ -321,5 +336,6 @@ exactly; T1-T9 unchanged.
 | Day 26 red team: 10 likeliest objections | together | done 2026-12-11: `notes/objections.md` (12); follow-ups E1-E3b run 2026-12-11/12 |
 | Day 26b subtitle (a) + claim 4 adopted (user, 2026-12-12); T12 table in reproduce_tables.py | user / Claude | done 2026-12-12 (240/240) |
 | Day 27 outside readers: "which claim do you not believe?" | user | first review in 2026-12-14; step 1 (wording, tau = 1, T12e) done, 325/325 |
-| Day 27b behaviour-component intervention; normalised joint fit (weight sweep) | Claude | open (steps 2-3 of the review response) |
+| Day 27b behaviour-component intervention (E5) | Claude | done 2026-12-15: T12f-g, 394/394; decision rule met |
+| Day 27c normalised joint fit (weight sweep, fixed lr, 2nd seed) | Claude | open (step 3; needs the user's OK) |
 | Day 28 revise, LessWrong -> arXiv, pick a 2027 workshop | user | |

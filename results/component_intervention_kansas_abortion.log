@@ -1,0 +1,66 @@
+W1215 01:08:42.590000 5216 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|##########| 311/311 [00:00<00:00, 6974.92it/s]
+target=kansas_abortion: |b_off| 129.6 |D| 94.7 |D_perp| 87.9 |R| 94.7
+  regression check kansas_abortion ood: own@1 86.81 vs T1 86.81 -> OK
+  regression ood b_off+0.0D: 93.44 vs 93.44
+  regression ood b_in: 36.91 vs 36.91
+  regression ood b_off+1.0D: 86.36 vs 86.37
+
+=== kansas_abortion ood: % of KL closed ===
+  own@1              +86.8  [+86.3, +87.4]
+  b_in               +36.9  [+33.4, +40.5]
+  b_off+0.0D         +93.4  [+93.1, +93.8]
+  b_off+0.5D         +92.7  [+92.3, +93.0]
+  b_off+1.0D         +86.4  [+85.7, +87.1]
+  b_off+1.5D         +74.5  [+73.1, +75.9]
+  b_off+2.0D         +56.0  [+53.7, +58.5]
+  D                   +1.2  [-1.5, +4.2]
+  b_off+D_perp       +76.9  [+75.9, +78.1]
+  b_off+R            +70.1  [+68.3, +72.0]
+  R                  -14.8  [-20.8, -10.4]
+  regression check kansas_abortion ind: own@1 53.32 vs T1 53.32 -> OK
+  regression ind b_off+0.0D: 61.43 vs 61.43
+  regression ind b_in: 92.15 vs 92.15
+  regression ind b_off+1.0D: 92.71 vs 92.71
+
+=== kansas_abortion ind: % of KL closed ===
+  own@1              +53.3  [+52.2, +54.5]
+  b_in               +92.2  [+91.7, +92.6]
+  b_off+0.0D         +61.4  [+60.2, +62.8]
+  b_off+0.5D         +80.4  [+79.6, +81.2]
+  b_off+1.0D         +92.7  [+92.4, +93.0]
+  b_off+1.5D         +88.9  [+88.3, +89.5]
+  b_off+2.0D         +70.8  [+69.6, +72.1]
+  D                  +40.3  [+38.9, +41.7]
+  b_off+D_perp       +85.3  [+84.8, +85.8]
+  b_off+R            +57.6  [+56.5, +58.8]
+  R                   -3.4  [-4.1, -2.6]
+
+=== kansas_abortion: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0574  in 0.3091  S = in/off 5.38
+  D_perp on b_off  off 0.0933  in 0.2275  S = in/off 2.44
+  R on b_off       off 0.1159  in 0.0634  S = in/off 0.55
+  D alone          off 0.0970  in 0.2880  S = in/off 2.97
+  R alone          off 0.1799  in 0.0822  S = in/off 0.46
+  b_off alone      off 0.4410  in 0.4102  S = in/off 0.93
+  (KL(FT || base) per token: off 0.4498, in 1.1808)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== kansas_abortion: belief R (pooled [95% CI]; per fact ['margin_52_48', 'six_week', 'name_value_unborn']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R -0.013 [-0.037, +0.010]   +0.01  -0.10  -0.00
+  b_in             R +0.982 [+0.914, +1.036]   +0.97  +0.17  +1.22
+  b_off+0.0D       R -0.042 [-0.073, -0.014]   +0.01  -0.22  -0.03
+  b_off+0.5D       R +0.296 [+0.245, +0.337]   +0.34  -0.19  +0.40
+  b_off+1.0D       R +0.915 [+0.858, +0.959]   +0.95  +0.27  +1.07
+  b_off+1.5D       R +1.208 [+1.162, +1.252]   +1.18  +0.88  +1.33
+  b_off+2.0D       R +1.284 [+1.239, +1.334]   +1.21  +1.32  +1.33
+  D                R +1.000 [+0.870, +1.108]   +0.97  -0.11  +1.33
+  b_off+D_perp     R +0.987 [+0.902, +1.053]   +1.03  +0.08  +1.21
+  b_off+R          R +0.020 [-0.016, +0.048]   +0.00  -0.15  +0.08
+  R                R +0.033 [+0.008, +0.055]   -0.04  +0.05  +0.08
+  regression R b_mix: 0.915 vs T12d 0.915
+saved -> component_intervention_kansas_abortion.json

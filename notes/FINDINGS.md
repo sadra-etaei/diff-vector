@@ -2377,7 +2377,7 @@ Rank correlation over the same docs, recipe vs cake_bake: residuals +0.012, topi
 
 Source: organism_check_{t}.json.
 
-Checks against the numbers each day reported: 90 matched, 0 mismatched (Day 20). Day 23: 140 matched, 0 mismatched with T10-T11 added. Day 26: 240 matched, 0 mismatched with T12 added (T1-T11 byte-identical). Day 26c: 306 matched, 0 mismatched with T12d added (T1-T12 byte-identical). Day 27 (outside review): 325 matched, 0 mismatched with T12e added and tau = 1 in the T12a temperature oracle (recipe off-domain -13.1 -> 0.0; all else byte-identical).
+Checks against the numbers each day reported: 90 matched, 0 mismatched (Day 20). Day 23: 140 matched, 0 mismatched with T10-T11 added. Day 26: 240 matched, 0 mismatched with T12 added (T1-T11 byte-identical). Day 26c: 306 matched, 0 mismatched with T12d added (T1-T12 byte-identical). Day 27 (outside review): 325 matched, 0 mismatched with T12e added and tau = 1 in the T12a temperature oracle (recipe off-domain -13.1 -> 0.0; all else byte-identical). Day 27b: 394 matched, 0 mismatched with T12f-g added (all else byte-identical).
 
 #### Day 23 additions (2026-11-30, paper appendix; T1-T9 unchanged)
 
@@ -2501,4 +2501,8 @@ per-layer biases, E3b chat belief test). Predictions and outcomes: lab notebook 
   loss pulls training in-domain; lr tied to init), not "two biases necessary"; normalised joint fit pending.
   Per-fact R (T12e): b_in leaves one fact poorly reproduced in each organism (cake vanilla 0.16, Kansas six-week
   0.17; FDA 0.22-0.44 throughout). All-items R within 0.017 of the informative-items R.
+- Day 27b (E5, T12f/T12g): D = single bias - b_off carries the belief ON ITS OWN (R 0.63 / 1.00 / 0.36 vs single
+  bias 0.69 / 0.92 / 0.33) and is selectively quiet: it changes in-domain outputs 5.4-8.0x more than unrelated
+  text, vs 0.5-0.8x for a random vector of the same per-layer norms, and changes unrelated text less than that
+  random vector (0.035-0.057 vs 0.056-0.126 nats/token). Not "invisible": still costs 5-7.5 points off-domain.
 

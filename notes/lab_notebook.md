@@ -2864,3 +2864,83 @@ code and stored files before accepting it:
   specialist (should be b_in, 92-95%); does not change its conclusion.
 Tables regenerated: 325/325 checks; changes vs Day 26c = the tau = 1 cells in T12a (recipe off-domain, caption) and
 the new T12e; everything else byte-identical. Steps 2-3 (intervention; normalised joint fit) not yet run.
+
+## Day 27b: E5 behaviour-component intervention (2026-12-15) -- prediction written before running
+
+Question (outside review, step 2): is the part of the single bias that carries the belief "nearly invisible on
+unrelated text", or is that just a description of two optimised solutions? Organisms only (the chat LoRAs have no
+single bias that fits both regimes; their behaviour needs generation, too slow for this pass).
+Component: D = b_mix - b_off (single bias of E4, init mid, minus the unrelated-trained bias). Sizes: |D| 81 / 95 /
+99 vs |b_off| 118 / 130 / 137 (cake / Kansas / FDA); per layer up to ~2.7x |b_off| at early layers, ~0.5x at the
+last; cos(D, b_off) 0.33-0.37, cos(D, b_in - b_off) 0.77-0.78.
+Conditions (alpha 1): b_off + beta D, beta in {0, 0.5, 1 (= b_mix), 1.5, 2}; D alone; b_off + D_perp (D minus its
+per-layer projection on b_off, i.e. without the "scale b_off up" part); control R = random per layer at D's
+per-layer norms (seed 0): b_off + R and R alone; b_in for reference.
+Measures: KL closed vs FT, off / in (kl_eval, T1 sets); visibility V(X) = per-token KL(base + b_off + X || base +
+b_off) on off and in text for X in {D, D_perp, R}, and KL(base + X || base) for D, R; selectivity S = V_in / V_off.
+Belief R pooled and per fact (120 items, same code as stage beh).
+Regressions: own@1 = T1; b_off, b_in = T12a; b_mix = T12d (+-0.2); base / finetuned / own@1 log-odds = Day 9.
+Predictions:
+- P1 dose: off-domain closed falls monotonically in beta, R rises monotonically to beta 1; beta 2 overshoots
+  (off-domain below 80%).
+- P2 carrier: b_off + D_perp keeps >= 70% of b_mix's R; D alone (without b_off) reaches >= 0.5 x b_mix's R for at
+  least 2 of 3; b_off + R and R alone: |R_belief| <= 0.1.
+- P3 selectively quiet: S(D) >= 2 x S(R) for at least 2 of 3. Weaker, ~60%: V_off(D) < V_off(R) (a random vector
+  this large could also be mostly ignored -- that is why the control is there).
+Decision rule for the paper: "the component that carries the belief is selectively quiet on unrelated text" only if
+P2's carrier part holds (b_off + D or b_off + D_perp R >= 0.5 x b_mix's, random <= 0.1) AND P3's S(D) >= 2 x S(R)
+for >= 2 of 3. If D works only with b_off present, say so. Otherwise drop "invisible" for good.
+
+**Outcome E5 (2026-12-15).** Tables T12f (KL / R) and T12g (visibility); 394/394 checks, everything else byte-
+identical. All regressions passed (own@1 = T1; b_off, b_in = T12a; beta 1 = T12d in KL and R; log-odds 0.0000).
+- P1 dose: HELD. Off-domain closed falls monotonically in beta (cake 94.9 -> 64.8, Kansas 93.4 -> 56.0, FDA 93.3 ->
+  52.9 at beta 2); R rises monotonically and keeps rising past beta 1 (beta 2: 0.98 / 1.28 / 0.53 -- Kansas
+  overshoots the finetune's belief while in-domain KL gets worse).
+- P2 carrier: HELD. D ALONE, without b_off, carries the belief: R 0.63 / 1.00 / 0.36 vs single bias 0.69 / 0.92 /
+  0.33 (92 / 109 / 110%), while closing only 9.0 / 1.2 / 7.0% off-domain and 45 / 40 / 53% in-domain. b_off + D_perp
+  keeps it (0.70 / 0.99 / 0.35). Random alone: R 0.07 / 0.03 / 0.00. Literal miss: b_off + random gives R 0.18 for
+  cake (threshold 0.1), but b_off alone is already 0.14 there; random adds +0.04 / +0.06 / +0.01 over b_off.
+- P3 selectively quiet: HELD, stronger than predicted. Added to b_off, D changes unrelated-text outputs by 0.035 /
+  0.057 / 0.057 nats/token and in-domain text by 0.23 / 0.31 / 0.46: S = 6.5 / 5.4 / 8.0. A random vector at D's
+  per-layer norms: 0.056 / 0.116 / 0.126 off, S = 0.6 / 0.5 / 0.8. So S(D) is ~10x S(R) in all three, and D is
+  also quieter off-domain than random in absolute terms (0.45-0.63x; the weaker ~60% prediction held 3/3). For
+  scale, the finetune's own shift has S = 2.6-3.0 and b_off's 1.0: D is MORE domain-selective than the finetune.
+- D_perp (D without its projection on b_off) is louder off-domain (0.051 / 0.093 / 0.088; closed 84.2 / 76.9 /
+  77.0 vs 89.8 / 86.4 / 85.8) with the same R: the part of D along b_off partly cancels D's off-domain cost.
+- Per fact: D alone does not move Kansas's six-week fact (-0.11; it needs beta 1.5: 0.88); FDA's vote fact moves
+  more under D alone (0.85) than under the single bias (0.43).
+Decision rule: met (carrier part under the incremental reading of the random control, stated above; S(D) >= 2 x
+S(R) in 3 of 3). Allowed wording: "the component that carries the belief is selectively quiet on unrelated text:
+on its own it reproduces the belief, changes unrelated text less than a random vector of the same size, and
+changes in-domain text 5-8x more than unrelated text." NOT "invisible": it still costs 5-7.5 points of off-domain
+KL closed (the residual doubles) and changes unrelated text by 0.035-0.057 nats/token (9-13% of the finetune's own
+off-domain KL). Caveats: one random seed, isotropic random (a covariance-matched random would be a stronger
+control); organisms only; D comes from one single-bias training run.
+
+## Day 27c: E6 normalised joint fit (prepared 2026-12-16, to run on a rented H100) -- prediction written before running
+
+Question (outside review, step 3): is the chat LoRAs' E4 trade-off real, or an artefact of E4's raw-KL loss (which
+weights recipe's in-domain text far more than its unrelated text) and of init and lr changing together?
+Design (src/joint_frontier.py): one per-layer bias, init (b_off + b_in) / 2 for every run, lr = 0.03 x median|init|
+(fixed per target), loss = w KL_off / KL0_off + (1 - w) KL_in / KL0_in (KL0 = per-token KL(FT || base) on the training
+batches of that set, so each term is 1 - fraction closed), alternating balanced batches as E4, 6 epochs, checkpoint =
+best value of the run's own objective on validation. w in {0.1, 0.3, 0.5, 0.7, 0.9}, seed 0; seed 1 at w = 0.5
+(batch order). recipe and medical: 12 runs. Scored on T1's held-out sets with own@1 / b_off / b_in anchors;
+format k/60 for each best bias. Off-domain eval docs frozen to data/ood_eval_docs.json (the HF-cache glob order is
+platform-dependent); identical to the docs used so far (100 docs, sha256 prefix 1b3e245040f09735).
+Reference points (held-out): recipe b_off 82.3 off, b_in 93.1 in; medical b_off 85.8 off, b_in 92.4 in. E4 (raw
+loss): recipe 25.6 / 91.5 (mid), 46.6 / 85.0 (initoff); medical 57.2 / 92.1, 73.3 / 83.8.
+Predictions:
+- P1 the frontier moves monotonically with w: higher w -> higher off-domain, lower in-domain closed (allowing
+  ~2 points of noise between neighbours).
+- P2 normalising helps: at w = 0.5 both chat LoRAs beat E4-mid off-domain by >= 15 points while staying within
+  5 points of it in-domain.
+- P3 verdict per target (rule below): medical -> ONE BIAS within 10 points of both specialists (E4 initoff was
+  already 12.5 / 8.6 short); recipe -> TRADE-OFF remains (best E4 46.6 off; I expect the best run to stay >= 10
+  points short on one side). Confidence: medical ~65%, recipe ~60%.
+- P4 seed noise: the two seeds at w = 0.5 differ by <= 3 points on each side.
+- P5 format: runs that close >= 85% in-domain give >= 5/60 procedural; w = 0.9 gives <= 2/60.
+Decision rule for the paper: for each chat LoRA, "one bias suffices (within 10 points)" if ANY run's held-out KL
+closed is >= b_off's off-domain value - 10 AND >= b_in's in-domain value - 10; otherwise "a real trade-off under a
+normalised joint fit" (and report the frontier). If the seed spread at w = 0.5 exceeds 3 points, treat differences
+smaller than the spread as noise when describing the frontier. Not changed after seeing results.
