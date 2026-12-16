@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<10:14,  1.82s/it]Loading weights:  54%|█████▍    | 183/338 [00:02<00:01, 121.54it/s]Loading weights:  68%|██████▊   | 231/338 [00:02<00:01, 105.56it/s]Loading weights:  77%|███████▋  | 261/338 [00:03<00:00, 84.33it/s] Loading weights:  83%|████████▎ | 281/338 [00:03<00:00, 82.08it/s]Loading weights:  88%|████████▊ | 297/338 [00:03<00:00, 80.80it/s]Loading weights:  92%|█████████▏| 310/338 [00:03<00:00, 80.83it/s]Loading weights:  95%|█████████▌| 322/338 [00:04<00:00, 74.10it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 80.06it/s]
+  medical regression: own@1 regenerated, identical to stored: 20/20
+  format procedural 0/60 factual 0/60
+saved -> joint_frontier_medical_w0.9_s0_beh.json  DONE

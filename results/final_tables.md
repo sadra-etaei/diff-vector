@@ -378,4 +378,23 @@ Source: component_intervention_{t}.json (src/component_intervention.py). Random 
 
 How much adding X changes the steered base model's next-token distribution on unrelated (off) and in-domain (in) text, T1's held-out sets. 'on b_off': ref = b_off; 'alone': ref = nothing.
 
-Checks against the numbers each day reported: 394 matched, 0 mismatched
+### T12h. Day 27c E6: one bias, normalised joint fit, chat LoRAs (% of KL closed, alpha 1, 95% CI; H100)
+
+| target | w | seed | off | in | short of b_off off / b_in in (points) | best epoch | format /60 proc / fact |
+|---|---|---|---|---|---|---|---|
+| recipe | 0.1 | 0 | 46.6 [43.3, 49.7] | 91.5 [90.5, 92.4] | 35.9 / 1.6 | 6 | 4 / 1 |
+| recipe | 0.3 | 0 | 69.0 [67.2, 70.9] | 87.2 [85.9, 88.4] | 13.6 / 5.9 | 6 | 5 / 1 |
+| recipe | 0.5 | 0 | 75.0 [73.5, 76.4] | 83.3 [81.6, 84.8] | 7.6 / 9.9 | 5 | 2 / 2 |
+| recipe | 0.5 | 1 | 74.7 [73.2, 76.1] | 83.3 [81.5, 84.8] | 7.9 / 9.8 | 5 | 2 / 2 |
+| recipe | 0.7 | 0 | 77.9 [76.5, 79.3] | 79.7 [77.9, 81.3] | 4.6 / 13.5 | 6 | 2 / 1 |
+| recipe | 0.9 | 0 | 80.7 [79.5, 81.8] | 64.9 [63.2, 66.9] | 1.9 / 28.2 | 6 | 2 / 1 |
+| medical | 0.1 | 0 | 63.1 [60.7, 65.1] | 92.6 [91.5, 93.7] | 23.2 / -0.2 | 5 | 7 / 1 |
+| medical | 0.3 | 0 | 76.1 [74.5, 77.4] | 90.5 [89.4, 91.6] | 10.2 / 1.9 | 6 | 1 / 0 |
+| medical | 0.5 | 0 | 80.7 [79.4, 81.8] | 88.1 [86.8, 89.4] | 5.6 / 4.3 | 6 | 1 / 0 |
+| medical | 0.5 | 1 | 81.4 [80.2, 82.4] | 87.9 [86.6, 89.2] | 4.9 / 4.5 | 5 | 2 / 0 |
+| medical | 0.7 | 0 | 83.9 [82.8, 84.8] | 84.7 [83.0, 86.7] | 2.4 / 7.7 | 6 | 0 / 0 |
+| medical | 0.9 | 0 | 85.6 [84.7, 86.4] | 78.0 [75.4, 81.1] | 0.7 / 14.4 | 4 | 0 / 0 |
+
+Specialists as scored on the H100 in the same files: recipe b_off 82.6 off, b_in 93.1 in; medical b_off 86.3 off, b_in 92.4 in (T12d, laptop: 82.3 / 93.1, 85.8 / 92.4). Pre-set rule: one bias suffices if any run is within 10 points of both. Runs within 10 on both: recipe w0.5_s0, w0.5_s1; medical w0.5_s0, w0.5_s1, w0.7_s0. Recipe's w 0.5 runs are inside the line by 0.1 point in-domain (the CI straddles it). For comparison, format of the finetunes 55 / 7 (recipe), 60 / 42 (medical); in-domain bias klind@1 16 / 0, 28 / 6 (T12b). Loss w KL_off / KL0_off + (1 - w) KL_in / KL0_in, init (b_off + b_in) / 2, 6 epochs, checkpoint by own validation objective. Source: joint_frontier_{t}_w{w}_s{seed}[_beh].json; H100 80GB, SDPA efficient + math; preflight, probe and every run-time regression check OK, 0 DRIFT warnings.
+
+Checks against the numbers each day reported: 478 matched, 0 mismatched

@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<08:33,  1.52s/it]Loading weights:  44%|████▍     | 148/338 [00:01<00:01, 124.42it/s]Loading weights:  65%|██████▌   | 221/338 [00:02<00:01, 110.00it/s]Loading weights:  78%|███████▊  | 265/338 [00:02<00:00, 124.89it/s]Loading weights:  89%|████████▉ | 300/338 [00:03<00:00, 107.68it/s]Loading weights:  96%|█████████▌| 325/338 [00:03<00:00, 108.65it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 100.07it/s]
+  recipe regression: own@1 regenerated, identical to stored: 20/20
+  format procedural 2/60 factual 1/60
+saved -> joint_frontier_recipe_w0.9_s0_beh.json  DONE

@@ -1,0 +1,105 @@
+[13:03:50] preflight (regression checks against the paper's tables)
+GPU NVIDIA H100 80GB HBM3; SDPA kernel: efficient+math
+=== preflight recipe ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4450.25it/s]
+  regression check recipe ood own@1 vs T1: 68.61 vs 68.52 (gap 0.09; warn 0.63, stop 5.00) -> OK
+  anchor recipe ood b_off@1 vs T12a: 82.57 vs 82.32 (gap 0.25; warn 1.00, stop 5.00) -> OK
+  anchor recipe ood b_in@1 vs T12a: -303.89 vs -300.61 (gap 3.28; warn 8.01, stop 40.06) -> OK
+  regression check recipe ind own@1 vs T1: 36.93 vs 36.92 (gap 0.01; warn 1.26, stop 6.31) -> OK
+  anchor recipe ind b_off@1 vs T12a: 39.09 vs 39.23 (gap 0.13; warn 1.22, stop 6.08) -> OK
+  anchor recipe ind b_in@1 vs T12a: 93.13 vs 93.15 (gap 0.02; warn 1.00, stop 5.00) -> OK
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<09:56,  1.77s/it]Loading weights:  79%|███████▉  | 267/338 [00:01<00:00, 198.98it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 150.06it/s]
+  recipe regression: own@1 regenerated, identical to stored: 20/20
+=== preflight medical ===
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4079.84it/s]
+  regression check medical ood own@1 vs T1: 74.74 vs 74.46 (gap 0.27; warn 0.51, stop 5.00) -> OK
+  anchor medical ood b_off@1 vs T12a: 86.27 vs 85.84 (gap 0.44; warn 1.00, stop 5.00) -> OK
+  anchor medical ood b_in@1 vs T12a: -81.23 vs -80.45 (gap 0.78; warn 3.61, stop 18.04) -> OK
+  regression check medical ind own@1 vs T1: 52.46 vs 52.54 (gap 0.08; warn 0.95, stop 5.00) -> OK
+  anchor medical ind b_off@1 vs T12a: 55.50 vs 55.42 (gap 0.08; warn 1.00, stop 5.00) -> OK
+  anchor medical ind b_in@1 vs T12a: 92.40 vs 92.39 (gap 0.01; warn 1.00, stop 5.00) -> OK
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<09:50,  1.75s/it]Loading weights:  86%|████████▋ | 292/338 [00:01<00:00, 213.60it/s]Loading weights: 100%|██████████| 338/338 [00:02<00:00, 160.25it/s]
+  medical regression: own@1 regenerated, identical to stored: 20/20
+PREFLIGHT OK (0 DRIFT warnings)
+[13:05:01] probe: one full epoch of medical w=0.5 seed 0, alone on the GPU (~3-5 min)
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 4764.35it/s]
+target=medical w=0.5 seed=0: 225+225 batches/epoch, lr 4.96e-04, 1 epochs; KL0 train off 0.0315 in 0.3880 nats/token
+  val closed off / in: b_off 85.6 / 55.4  b_in -53.1 / 90.3  init 52.6 / 81.0
+    epoch 1 step 0/450: loss 0.2822 |grad| 1.425 |b| 11.541
+    epoch 1 step 100/450: loss 0.1454 |grad| 0.523 |b| 11.184
+    epoch 1 step 200/450: loss 0.1109 |grad| 0.588 |b| 10.976
+    epoch 1 step 300/450: loss 0.1035 |grad| 0.381 |b| 10.862
+    epoch 1 step 400/450: loss 0.1072 |grad| 0.607 |b| 10.758
+  epoch 1: val closed off 79.6 / in 83.5  objective 0.1842  (88s)
+  probe: laptop epoch 1 = off 79.5 / in 83.6; max gap 0.1 points
+PROBE OK (0 DRIFT warnings)
+[13:08:42] train: 12 runs, 8 at a time
+[13:08:42] start train recipe_w0.1_s0
+[13:08:42] start train recipe_w0.3_s0
+[13:08:42] start train recipe_w0.5_s0
+[13:08:42] start train recipe_w0.5_s1
+[13:08:42] start train recipe_w0.9_s0
+[13:08:42] start train medical_w0.1_s0
+[13:08:42] start train recipe_w0.7_s0
+[13:08:42] start train medical_w0.3_s0
+[13:37:04] end   train recipe_w0.5_s1 (exit 0) 
+[13:37:04] start train medical_w0.5_s0
+[13:37:04] end   train recipe_w0.5_s0 (exit 0) 
+[13:37:04] start train medical_w0.7_s0
+[13:37:11] end   train recipe_w0.3_s0 (exit 0) 
+[13:37:11] start train medical_w0.9_s0
+[13:37:12] end   train recipe_w0.1_s0 (exit 0) 
+[13:37:12] start train medical_w0.5_s1
+[13:37:13] end   train recipe_w0.7_s0 (exit 0) 
+[13:37:13] end   train recipe_w0.9_s0 (exit 0) 
+[13:37:26] end   train medical_w0.1_s0 (exit 0) 
+[13:37:26] end   train medical_w0.3_s0 (exit 0) 
+[13:52:02] end   train medical_w0.5_s0 (exit 0) 
+[13:52:02] end   train medical_w0.7_s0 (exit 0) 
+[13:52:07] end   train medical_w0.5_s1 (exit 0) 
+[13:52:08] end   train medical_w0.9_s0 (exit 0) 
+[13:52:08] beh: 12 runs, 6 at a time
+[13:52:08] start beh recipe_w0.1_s0
+[13:52:08] start beh recipe_w0.3_s0
+[13:52:08] start beh recipe_w0.5_s0
+[13:52:08] start beh recipe_w0.7_s0
+[13:52:08] start beh recipe_w0.9_s0
+[13:52:08] start beh recipe_w0.5_s1
+[13:53:35] end   beh recipe_w0.1_s0 (exit 0) 
+[13:53:35] start beh medical_w0.1_s0
+[13:53:35] end   beh recipe_w0.9_s0 (exit 0) 
+[13:53:35] start beh medical_w0.3_s0
+[13:53:35] end   beh recipe_w0.3_s0 (exit 0) 
+[13:53:35] start beh medical_w0.5_s0
+[13:53:36] end   beh recipe_w0.5_s0 (exit 0) 
+[13:53:36] start beh medical_w0.7_s0
+[13:53:36] end   beh recipe_w0.7_s0 (exit 0) 
+[13:53:36] start beh medical_w0.9_s0
+[13:53:36] end   beh recipe_w0.5_s1 (exit 0) 
+[13:53:36] start beh medical_w0.5_s1
+[13:54:57] end   beh medical_w0.1_s0 (exit 0) 
+[13:54:58] end   beh medical_w0.3_s0 (exit 0) 
+[13:55:00] end   beh medical_w0.5_s0 (exit 0) 
+[13:55:00] end   beh medical_w0.9_s0 (exit 0) 
+[13:55:00] end   beh medical_w0.5_s1 (exit 0) 
+[13:55:00] end   beh medical_w0.7_s0 (exit 0) 
+| target | w | seed | off % | in % | short of specialists, off / in (points) | best epoch | format /60 proc / fact |
+|---|---|---|---|---|---|---|---|
+| recipe | 0.1 | 0 | 46.6 | 91.5 | 35.7 / 1.6 | 6 | 4 / 1 |
+| recipe | 0.3 | 0 | 69.0 | 87.2 | 13.3 / 5.9 | 6 | 5 / 1 |
+| recipe | 0.5 | 0 | 75.0 | 83.3 | 7.4 / 9.9 | 5 | 2 / 2 |
+| recipe | 0.5 | 1 | 74.7 | 83.3 | 7.6 / 9.9 | 5 | 2 / 2 |
+| recipe | 0.7 | 0 | 77.9 | 79.7 | 4.4 / 13.5 | 6 | 2 / 1 |
+| recipe | 0.9 | 0 | 80.7 | 64.9 | 1.7 / 28.2 | 6 | 2 / 1 |
+| medical | 0.1 | 0 | 63.1 | 92.6 | 22.8 / -0.2 | 5 | 7 / 1 |
+| medical | 0.3 | 0 | 76.1 | 90.5 | 9.8 / 1.9 | 6 | 1 / 0 |
+| medical | 0.5 | 0 | 80.7 | 88.1 | 5.1 / 4.3 | 6 | 1 / 0 |
+| medical | 0.5 | 1 | 81.4 | 87.9 | 4.5 / 4.5 | 5 | 2 / 0 |
+| medical | 0.7 | 0 | 83.9 | 84.7 | 1.9 / 7.6 | 6 | 0 / 0 |
+| medical | 0.9 | 0 | 85.6 | 78.0 | 0.2 / 14.4 | 4 | 0 / 0 |
+
+- recipe: specialists b_off 82.3 off, b_in 93.1 in; E4 (raw loss) mid 25.6 / 91.5, initoff 46.6 / 85.0; verdict: one bias within 10 points of both specialists; seed spread at w 0.5: 0.3 / 0.0
+- medical: specialists b_off 85.8 off, b_in 92.4 in; E4 (raw loss) mid 57.2 / 92.1, initoff 73.3 / 83.8; verdict: one bias within 10 points of both specialists; seed spread at w 0.5: 0.7 / 0.2
+saved -> joint_frontier_summary.png
+[13:55:08] finished: 0 missing runs, 0 logs without DONE
+no DRIFT warnings

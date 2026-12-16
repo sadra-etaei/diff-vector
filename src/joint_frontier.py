@@ -35,7 +35,7 @@ import torch
 import torch.nn.functional as F
 
 import kl_eval
-from kl_eval import RES, check_against_T1, closed, const_cond, eval_batches, per_doc_kl, run_model
+from kl_eval import RES, closed, const_cond, eval_batches, per_doc_kl, run_model, t1_own
 from targets import DEVICE, MultiSteer, const_path, load
 from train_bias import N_FIT, N_VAL, consts_file, fit_batches
 
@@ -45,7 +45,59 @@ WEIGHTS = [0.1, 0.3, 0.5, 0.7, 0.9]
 LR_REL = 0.03
 # E6_SMOKE=1: a quick end-to-end check (1 epoch of 4 + 4 batches; outputs named *_smoke*, gitignored). Not a result.
 SMOKE = os.environ.get("E6_SMOKE") == "1"
-EPOCHS = 1 if SMOKE else 6
+# E6_PROBE=1: one full epoch of medical w=0.5 seed 0 (the run that went NaN on the first H100 attempt), no scoring.
+PROBE = os.environ.get("E6_PROBE") == "1"
+PROBE_REF = {"unrelated": 79.5, "indomain": 83.6}   # laptop, same run, epoch-1 validation closed (2026-12-16)
+EPOCHS = 1 if (SMOKE or PROBE) else 6
+
+# Attention kernel. On the laptop (RTX 3070, Windows: no flash kernel) PyTorch runs the memory-efficient SDPA
+# kernel for padded batches (bit-identical to the default, checked 2026-12-16) and the math kernel for unpadded
+# ones (transformers then passes enable_gqa=True, which the efficient kernel rejects); cuDNN attention is never
+# chosen there (it differs by up to ~1.5 in a logit). An H100 can pick flash or cuDNN, which gave a 0.2-1 point
+# drift in the anchors and NaN training (first H100 attempt, 2026-12-16). Allow only efficient + math on every
+# GPU, the laptop's own set. E6_SDPA=default restores PyTorch's choice.
+SDPA = os.environ.get("E6_SDPA", "efficient+math")
+if SDPA == "efficient+math":
+    torch.backends.cuda.enable_flash_sdp(False)
+    torch.backends.cuda.enable_cudnn_sdp(False)
+    torch.backends.cuda.enable_mem_efficient_sdp(True)
+    torch.backends.cuda.enable_math_sdp(True)
+
+# Regression checks: two levels. The laptop reproduces the tables exactly; another GPU differs by rounding, which
+# must not stop a paid run, while a real fault (wrong weights, adapter, data, constants) must. KL closed =
+# 100 (1 - KL_steered / KL_base), so a RELATIVE error in KL_steered shows as (100 - value) / 100 times as many points
+# (4x at -300, b_in off-domain): tolerances are set on that scale.
+#   DRIFT (logged, reported, run continues): beyond max(floor, 2% of KL_steered). H100 relative errors seen so far:
+#         0.2-0.8% (b_in), 0.3-2.8% (own@1, b_off) -- the 0.5 / 1-point floors cover the small-KL cases.
+#   BROKEN (stop): beyond max(5 points, 10% of KL_steered), well outside anything rounding produced (max 3.3 points).
+# Generations (float32 greedy, 20 prompts): DRIFT below 18/20 identical, BROKEN below 10/20.
+# Training probe: DRIFT beyond 3 points from the laptop, BROKEN beyond 10 points or any non-finite value.
+DRIFT = []          # every DRIFT warning of this process; saved in its output JSON
+
+
+def check(label, got, want, floor=1.0):
+    span = 100.0 - want                       # KL_steered as % of KL_base
+    warn, stop = max(floor, 0.02 * span), max(5.0, 0.10 * span)
+    gap = abs(got - want)
+    state = "OK" if gap <= warn else ("DRIFT" if gap <= stop else "BROKEN")
+    print(f"  {label}: {got:.2f} vs {want:.2f} (gap {gap:.2f}; warn {warn:.2f}, stop {stop:.2f}) -> {state}", flush=True)
+    if state == "DRIFT":
+        DRIFT.append({"check": label, "got": got, "want": want, "gap": gap, "warn": warn})
+        print(f"  DRIFT (warning, not a stop): {label}", flush=True)
+    if state == "BROKEN":
+        raise SystemExit(f"BROKEN: {label} {got:.2f} vs {want:.2f} is beyond rounding (stop {stop:.2f}); stop")
+
+
+def check_generations(t, same):
+    if same < 10:
+        raise SystemExit(f"BROKEN: {t} own@1 generations {same}/20 identical to stored (below 10); stop")
+    if same < 18:
+        DRIFT.append({"check": f"{t} generations", "got": same, "want": 20})
+        print(f"  DRIFT (warning, not a stop): {t} generations {same}/20 identical", flush=True)
+
+
+def finite(x):
+    return bool(torch.isfinite(x).all().item())
 
 # The off-domain eval docs come from a glob over the HF cache, whose order is platform-dependent; freeze them.
 _FROZEN = ROOT / "data" / "ood_eval_docs.json"
@@ -55,7 +107,7 @@ if _FROZEN.exists():
 
 
 def tag(t, w, seed):
-    return f"joint_frontier{'_smoke' if SMOKE else ''}_{t}_w{w:.1f}_s{seed}"
+    return f"joint_frontier{'_smoke' if SMOKE else ''}{'_probe' if PROBE else ''}_{t}_w{w:.1f}_s{seed}"
 
 
 def T():
@@ -67,24 +119,23 @@ def specialists(t):
 
 
 def score_heldout(t, tok, model, steer, vecs):
-    """KL closed on T1's held-out sets, with the T1 / T12a anchors checked (0.15 / 0.2 points)."""
+    """KL closed on T1's held-out sets, with the T1 (own@1) and T12a (b_off, b_in) anchors checked (see check())."""
     TT = T()
     out = {}
     conds = {n: const_cond(model, steer, v, 1) for n, v in vecs.items()}
     for s in ["ood", "ind"]:
         res = per_doc_kl(model, steer, eval_batches(tok, t, s), conds)
-        check_against_T1(res, t, s)
         out[s] = {n: closed(res, n) for n in conds}
+        check(f"regression check {t} {s} own@1 vs T1", out[s]["own@1"]["point"], t1_own(t, s), floor=0.5)
         for n, key in [("b_off@1", "kl@1"), ("b_in@1", "klind@1")]:
             if n in out[s]:
-                got, want = out[s][n]["point"], 100 * TT["T12_day26_followups"]["kl"][t][s][key]
-                print(f"  anchor {s} {n}: {got:.2f} vs T12a {want:.2f}", flush=True)
-                if abs(got - want) > 0.2:
-                    raise SystemExit(f"anchor {n} {s} differs from T12a ({got:.2f} vs {want:.2f}); stop")
+                check(f"anchor {t} {s} {n} vs T12a", out[s][n]["point"],
+                      100 * TT["T12_day26_followups"]["kl"][t][s][key])
     return out
 
 
 def stage_preflight(a):
+    print(f"GPU {torch.cuda.get_device_name()}; SDPA kernel: {SDPA}", flush=True)
     for t in TARGETS_E6:
         print(f"=== preflight {t} ===", flush=True)
         tok, model, layers = load(t)
@@ -93,15 +144,16 @@ def stage_preflight(a):
         score_heldout(t, tok, model, steer, {"own@1": torch.load(const_path(t))["c"], "b_off@1": b_off, "b_in@1": b_in})
         del model
         torch.cuda.empty_cache()
-        same = generation_regression(t)[0]
-        if same < 18:
-            raise SystemExit(f"{t}: own@1 generations differ from stored ({same}/20 identical); stop")
+        check_generations(t, generation_regression(t)[0])
+    (RES / "joint_frontier_preflight_drift.json").write_text(json.dumps(DRIFT, indent=1))
     (RES / "joint_frontier_preflight.ok").write_text(time.strftime("%Y-%m-%d %H:%M:%S"))
-    print("PREFLIGHT OK", flush=True)
+    print(f"PREFLIGHT OK ({len(DRIFT)} DRIFT warnings)", flush=True)
 
 
 def stage_train(a):
     t, w, seed = a.target, a.w, a.seed
+    if PROBE and (t, w, seed) != ("medical", 0.5, 0):
+        raise SystemExit("E6_PROBE is defined for --target medical --w 0.5 --seed 0 only")
     torch.manual_seed(seed)
     tok, model, layers = load(t)
     for p in model.parameters():
@@ -172,9 +224,20 @@ def stage_train(a):
         for step, (fit, i) in enumerate(order):
             kl, m = kl_batch(*sets[fit][0][i], b, grad=True)
             opt.zero_grad()
-            (weight[fit] * (kl / m) / kl0_train[fit]).backward()
+            loss = weight[fit] * (kl / m) / kl0_train[fit]
+            loss.backward()
+            # NaN guard: stop at the first non-finite loss / gradient / bias instead of training on NaN.
+            if not (finite(loss) and finite(b.grad)):
+                raise SystemExit(f"NON-FINITE at epoch {ep} step {step} ({fit} batch {i}, shape "
+                                 f"{tuple(sets[fit][0][i][0].shape)}, m {m.item():.0f}): loss {loss.item()}, "
+                                 f"|grad| {b.grad.norm().item()}, |b| {b.norm().item():.4f}; stop")
             opt.step()
-            del kl, m
+            if not finite(b):
+                raise SystemExit(f"NON-FINITE bias after epoch {ep} step {step} ({fit} batch {i}); stop")
+            if step % 100 == 0:
+                print(f"    epoch {ep} step {step}/{len(order)}: loss {loss.item():.4f} |grad| "
+                      f"{b.grad.norm().item():.3f} |b| {b.norm().item():.3f}", flush=True)
+            del kl, m, loss
             if low_mem:
                 torch.cuda.empty_cache()
         cur = closed_val(b.detach())
@@ -182,21 +245,37 @@ def stage_train(a):
                     "vec": b.detach().cpu().clone()})
         print(f"  epoch {ep}: val closed off {100*cur['unrelated']:.1f} / in {100*cur['indomain']:.1f}  "
               f"objective {obj(cur):.4f}  ({time.time() - t0:.0f}s)", flush=True)
+        if not obj(cur) == obj(cur):
+            raise SystemExit(f"NON-FINITE validation at epoch {ep}; stop")
+        if PROBE:
+            gap = max(abs(100 * cur[f] - PROBE_REF[f]) for f in cur)
+            print(f"  probe: laptop epoch 1 = off {PROBE_REF['unrelated']} / in {PROBE_REF['indomain']}; "
+                  f"max gap {gap:.1f} points", flush=True)
+            if gap > 10.0:
+                raise SystemExit("PROBE FAILED (BROKEN): epoch 1 differs from the laptop by more than 10 points; stop")
+            if gap > 3.0:
+                DRIFT.append({"check": "probe epoch 1 vs laptop", "gap": gap})
+                print("  DRIFT (warning, not a stop): probe differs from the laptop by more than 3 points", flush=True)
+            print(f"PROBE OK ({len(DRIFT)} DRIFT warnings)", flush=True)
+            return
         if obj(cur) < best:
             best, best_b, best_ep = obj(cur), b.detach().clone(), ep
     bb = best_b.cpu()
     torch.save({"c": bb, "init": c0, "best_epoch": best_ep, "w": w, "seed": seed,
                 "epoch_vecs": {x["epoch"]: x["vec"] for x in log if "vec" in x},
                 "hp": {"lr": lr, "lr_rel": LR_REL, "epochs": EPOCHS, "batches_per_set_per_epoch": k,
-                       "kl0_train": kl0_train}}, RES / f"{tag(t, w, seed)}.pt")
+                       "kl0_train": kl0_train, "sdpa": SDPA, "gpu": torch.cuda.get_device_name()}},
+               RES / f"{tag(t, w, seed)}.pt")
     log = [{kk: v for kk, v in x.items() if kk != "vec"} for x in log]
     print(f"  best epoch {best_ep} (objective {best:.4f}); scoring on T1's held-out sets", flush=True)
     vecs = {"own@1": torch.load(const_path(t))["c"], "b_off@1": b_off, "b_in@1": b_in, "joint@1": bb}
     out = {"target": t, "w": w, "seed": seed, "best_epoch": best_ep, "lr": lr, "epochs": EPOCHS,
+           "sdpa": SDPA, "gpu": torch.cuda.get_device_name(),
            "kl0_train": kl0_train, "val_ref": ref, "log": log,
            "cos": {"b_off": F.cosine_similarity(bb.flatten(), b_off.flatten(), 0).item(),
                    "b_in": F.cosine_similarity(bb.flatten(), b_in.flatten(), 0).item()},
            **score_heldout(t, tok, model, steer, vecs)}
+    out["drift"] = DRIFT
     for s in ["ood", "ind"]:
         r = out[s]["joint@1"]
         print(f"  HELD-OUT {s}: joint {r['point']:.1f} [{r['ci'][0]:.1f}, {r['ci'][1]:.1f}]", flush=True)
@@ -243,9 +322,9 @@ def stage_beh(a):
     t, w, seed = a.target, a.w, a.seed
     vec = torch.load(RES / f"{tag(t, w, seed)}.pt")["c"]
     same, k, outs = generation_regression(t, vec)
-    if same < 18:
-        raise SystemExit("generation differs from stored; stop")
-    out = {"target": t, "w": w, "seed": seed, "regression_identical_of_20": same, "format": k, "generations": outs}
+    check_generations(t, same)
+    out = {"target": t, "w": w, "seed": seed, "regression_identical_of_20": same, "format": k, "generations": outs,
+           "drift": DRIFT}
     (RES / f"{tag(t, w, seed)}_beh.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"  format procedural {k['procedural']}/60 factual {k['factual']}/60\nsaved -> {tag(t, w, seed)}_beh.json  DONE",
           flush=True)

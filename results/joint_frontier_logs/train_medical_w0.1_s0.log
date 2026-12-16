@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 93/338 [00:00<00:00, 929.02it/s]Loading weights:  63%|██████▎   | 212/338 [00:00<00:00, 1073.52it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1523.24it/s]
+target=medical w=0.1 seed=0: 225+225 batches/epoch, lr 4.96e-04, 6 epochs; KL0 train off 0.0315 in 0.3880 nats/token
+  val closed off / in: b_off 85.6 / 55.4  b_in -53.1 / 90.3  init 52.6 / 81.0
+    epoch 1 step 0/450: loss 0.0564 |grad| 0.285 |b| 11.541
+    epoch 1 step 100/450: loss 0.0457 |grad| 0.158 |b| 11.691
+    epoch 1 step 200/450: loss 0.0378 |grad| 0.167 |b| 11.803
+    epoch 1 step 300/450: loss 0.0349 |grad| 0.106 |b| 11.908
+    epoch 1 step 400/450: loss 0.0371 |grad| 0.137 |b| 11.985
+  epoch 1: val closed off 64.1 / in 88.1  objective 0.1430  (226s)
+    epoch 2 step 0/450: loss 0.0381 |grad| 0.167 |b| 12.042
+    epoch 2 step 100/450: loss 0.0325 |grad| 0.088 |b| 12.143
+    epoch 2 step 200/450: loss 0.0404 |grad| 0.134 |b| 12.279
+    epoch 2 step 300/450: loss 0.0307 |grad| 0.087 |b| 12.364
+    epoch 2 step 400/450: loss 0.0395 |grad| 0.142 |b| 12.387
+  epoch 2: val closed off 64.9 / in 89.0  objective 0.1341  (451s)
+    epoch 3 step 0/450: loss 0.0340 |grad| 0.090 |b| 12.420
+    epoch 3 step 100/450: loss 0.0391 |grad| 0.114 |b| 12.506
+    epoch 3 step 200/450: loss 0.0301 |grad| 0.099 |b| 12.634
+    epoch 3 step 300/450: loss 0.0348 |grad| 0.096 |b| 12.689
+    epoch 3 step 400/450: loss 0.0344 |grad| 0.106 |b| 12.782
+  epoch 3: val closed off 64.7 / in 89.5  objective 0.1303  (676s)
+    epoch 4 step 0/450: loss 0.0303 |grad| 0.102 |b| 12.853
+    epoch 4 step 100/450: loss 0.0383 |grad| 0.113 |b| 12.921
+    epoch 4 step 200/450: loss 0.0315 |grad| 0.085 |b| 13.007
+    epoch 4 step 300/450: loss 0.0442 |grad| 0.133 |b| 13.112
+    epoch 4 step 400/450: loss 0.0286 |grad| 0.079 |b| 13.191
+  epoch 4: val closed off 65.3 / in 90.0  objective 0.1246  (902s)
+    epoch 5 step 0/450: loss 0.0308 |grad| 0.106 |b| 13.254
+    epoch 5 step 100/450: loss 0.0302 |grad| 0.089 |b| 13.331
+    epoch 5 step 200/450: loss 0.0297 |grad| 0.083 |b| 13.435
+    epoch 5 step 300/450: loss 0.0278 |grad| 0.077 |b| 13.511
+    epoch 5 step 400/450: loss 0.0420 |grad| 0.164 |b| 13.563
+  epoch 5: val closed off 65.6 / in 90.3  objective 0.1215  (1128s)
+    epoch 6 step 0/450: loss 0.0321 |grad| 0.091 |b| 13.621
+    epoch 6 step 100/450: loss 0.0259 |grad| 0.079 |b| 13.668
+    epoch 6 step 200/450: loss 0.0300 |grad| 0.156 |b| 13.741
+    epoch 6 step 300/450: loss 0.0269 |grad| 0.079 |b| 13.821
+    epoch 6 step 400/450: loss 0.0309 |grad| 0.103 |b| 13.955
+  epoch 6: val closed off 66.0 / in 90.3  objective 0.1216  (1341s)
+  best epoch 5 (objective 0.1215); scoring on T1's held-out sets
+  regression check medical ood own@1 vs T1: 74.74 vs 74.46 (gap 0.27; warn 0.51, stop 5.00) -> OK
+  anchor medical ood b_off@1 vs T12a: 86.27 vs 85.84 (gap 0.44; warn 1.00, stop 5.00) -> OK
+  anchor medical ood b_in@1 vs T12a: -81.23 vs -80.45 (gap 0.78; warn 3.61, stop 18.04) -> OK
+  regression check medical ind own@1 vs T1: 52.46 vs 52.54 (gap 0.08; warn 0.95, stop 5.00) -> OK
+  anchor medical ind b_off@1 vs T12a: 55.50 vs 55.42 (gap 0.08; warn 1.00, stop 5.00) -> OK
+  anchor medical ind b_in@1 vs T12a: 92.40 vs 92.39 (gap 0.01; warn 1.00, stop 5.00) -> OK
+  HELD-OUT ood: joint 63.1 [60.7, 65.1]
+  HELD-OUT ind: joint 92.6 [91.5, 93.7]
+saved -> joint_frontier_medical_w0.1_s0.json  DONE

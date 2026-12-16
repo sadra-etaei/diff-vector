@@ -1,0 +1,49 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   8%|▊         | 28/338 [00:00<00:01, 275.60it/s]Loading weights:  20%|█▉        | 67/338 [00:00<00:00, 342.44it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 391.19it/s]Loading weights:  65%|██████▍   | 219/338 [00:00<00:00, 658.47it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 832.90it/s]
+target=recipe w=0.7 seed=0: 225+225 batches/epoch, lr 6.30e-04, 6 epochs; KL0 train off 0.0229 in 0.3974 nats/token
+  val closed off / in: b_off 79.5 / 37.6  b_in -355.6 / 91.7  init -25.3 / 72.8
+    epoch 1 step 0/450: loss 1.0869 |grad| 3.731 |b| 11.645
+    epoch 1 step 100/450: loss 0.3973 |grad| 1.501 |b| 10.941
+    epoch 1 step 200/450: loss 0.2363 |grad| 0.780 |b| 10.481
+    epoch 1 step 300/450: loss 0.2669 |grad| 1.267 |b| 10.169
+    epoch 1 step 400/450: loss 0.2655 |grad| 1.329 |b| 9.948
+  epoch 1: val closed off 68.9 / in 72.9  objective 0.2992  (221s)
+    epoch 2 step 0/450: loss 0.2093 |grad| 1.650 |b| 9.867
+    epoch 2 step 100/450: loss 0.1572 |grad| 0.788 |b| 9.719
+    epoch 2 step 200/450: loss 0.2453 |grad| 0.925 |b| 9.640
+    epoch 2 step 300/450: loss 0.1453 |grad| 0.567 |b| 9.549
+    epoch 2 step 400/450: loss 0.1890 |grad| 0.744 |b| 9.481
+  epoch 2: val closed off 70.5 / in 74.2  objective 0.2843  (440s)
+    epoch 3 step 0/450: loss 0.1730 |grad| 0.589 |b| 9.459
+    epoch 3 step 100/450: loss 0.3100 |grad| 4.369 |b| 9.412
+    epoch 3 step 200/450: loss 0.1598 |grad| 0.698 |b| 9.410
+    epoch 3 step 300/450: loss 0.2092 |grad| 1.202 |b| 9.390
+    epoch 3 step 400/450: loss 0.1792 |grad| 0.588 |b| 9.359
+  epoch 3: val closed off 73.4 / in 75.2  objective 0.2604  (660s)
+    epoch 4 step 0/450: loss 0.1613 |grad| 0.776 |b| 9.360
+    epoch 4 step 100/450: loss 0.2031 |grad| 0.878 |b| 9.358
+    epoch 4 step 200/450: loss 0.1813 |grad| 0.646 |b| 9.339
+    epoch 4 step 300/450: loss 0.1915 |grad| 0.841 |b| 9.341
+    epoch 4 step 400/450: loss 0.1355 |grad| 0.546 |b| 9.349
+  epoch 4: val closed off 71.3 / in 76.0  objective 0.2732  (880s)
+    epoch 5 step 0/450: loss 0.1734 |grad| 0.794 |b| 9.355
+    epoch 5 step 100/450: loss 0.1526 |grad| 0.713 |b| 9.362
+    epoch 5 step 200/450: loss 0.1365 |grad| 0.543 |b| 9.371
+    epoch 5 step 300/450: loss 0.1395 |grad| 0.648 |b| 9.390
+    epoch 5 step 400/450: loss 0.2404 |grad| 0.844 |b| 9.411
+  epoch 5: val closed off 73.3 / in 76.4  objective 0.2575  (1100s)
+    epoch 6 step 0/450: loss 0.1825 |grad| 0.760 |b| 9.416
+    epoch 6 step 100/450: loss 0.1654 |grad| 1.046 |b| 9.441
+    epoch 6 step 200/450: loss 0.1458 |grad| 0.714 |b| 9.451
+    epoch 6 step 300/450: loss 0.1564 |grad| 2.143 |b| 9.470
+    epoch 6 step 400/450: loss 0.1627 |grad| 0.684 |b| 9.491
+  epoch 6: val closed off 74.0 / in 76.9  objective 0.2510  (1316s)
+  best epoch 6 (objective 0.2510); scoring on T1's held-out sets
+  regression check recipe ood own@1 vs T1: 68.61 vs 68.52 (gap 0.09; warn 0.63, stop 5.00) -> OK
+  anchor recipe ood b_off@1 vs T12a: 82.57 vs 82.32 (gap 0.25; warn 1.00, stop 5.00) -> OK
+  anchor recipe ood b_in@1 vs T12a: -303.89 vs -300.61 (gap 3.28; warn 8.01, stop 40.06) -> OK
+  regression check recipe ind own@1 vs T1: 36.93 vs 36.92 (gap 0.01; warn 1.26, stop 6.31) -> OK
+  anchor recipe ind b_off@1 vs T12a: 39.09 vs 39.23 (gap 0.13; warn 1.22, stop 6.08) -> OK
+  anchor recipe ind b_in@1 vs T12a: 93.13 vs 93.15 (gap 0.02; warn 1.00, stop 5.00) -> OK
+  HELD-OUT ood: joint 77.9 [76.5, 79.3]
+  HELD-OUT ind: joint 79.7 [77.9, 81.3]
+saved -> joint_frontier_recipe_w0.7_s0.json  DONE

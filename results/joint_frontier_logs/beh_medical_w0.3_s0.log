@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:02<11:48,  2.10s/it]Loading weights:  61%|██████    | 207/338 [00:02<00:01, 126.02it/s]Loading weights:  83%|████████▎ | 280/338 [00:03<00:00, 113.94it/s]Loading weights:  96%|█████████▌| 324/338 [00:03<00:00, 110.10it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 96.64it/s] 
+  medical regression: own@1 regenerated, identical to stored: 20/20
+  format procedural 1/60 factual 0/60
+saved -> joint_frontier_medical_w0.3_s0_beh.json  DONE
