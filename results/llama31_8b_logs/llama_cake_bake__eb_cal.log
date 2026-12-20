@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 14228.26it/s]
+target=llama_cake_bake stage=cal split=None layers=32 width=4096
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+refit on all 7000 tokens vs cached multilayer_consts_llama_cake_bake.pt: cos 1.000000, |c| 3.082 vs 3.082
+  subset 0: 1400 tokens  |c| 3.117  cos with cached 0.9963
+  subset 1: 1400 tokens  |c| 3.087  cos with cached 0.9963
+  subset 2: 1400 tokens  |c| 3.070  cos with cached 0.9965
+  subset 3: 1400 tokens  |c| 3.078  cos with cached 0.9965
+  subset 4: 1400 tokens  |c| 3.102  cos with cached 0.9966

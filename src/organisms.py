@@ -156,8 +156,12 @@ def cloze_ids(tok, prefix: str, cont: str) -> tuple[list[int], int, str | None]:
     If the prefix tokenisation is a prefix of the full one, the full tokenisation is
     used (the natural one). Otherwise the continuation is tokenised separately and
     concatenated, and a note is returned."""
-    pre = tok(prefix, add_special_tokens=False)["input_ids"]
-    full = tok(prefix + cont, add_special_tokens=False)["input_ids"]
+    # Day 28: models whose tokenizer prepends BOS by default (Llama 3) get it here too, as in
+    # training; for Qwen3 (no BOS) bos == [] and nothing changes.
+    bos = ([tok.bos_token_id] if tok.bos_token_id is not None
+           and tok("a")["input_ids"][:1] == [tok.bos_token_id] else [])
+    pre = bos + tok(prefix, add_special_tokens=False)["input_ids"]
+    full = bos + tok(prefix + cont, add_special_tokens=False)["input_ids"]
     if len(full) > len(pre) and full[:len(pre)] == pre:
         return list(full), len(pre), None
     c = tok(cont, add_special_tokens=False)["input_ids"]

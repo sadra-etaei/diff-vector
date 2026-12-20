@@ -1,0 +1,44 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 13223.22it/s]
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  regression check llama_kansas_abortion ood: own@1 25.38 vs T1 25.38 -> OK
+
+=== llama_kansas_abortion ood: % of KL closed ===
+  own@1                        +25.4  [+18.9, +31.8]
+  kl@0.5                       +50.1  [+48.6, +51.4]
+  kl@1                         +90.9  [+90.2, +91.5]
+  kl@2                        -173.1  [-196.7, -150.2]
+  kl_topic@1                    +6.2  [+5.8, +6.7]
+  kl_resid@1                   +86.9  [+86.1, +87.7]
+  kl_rand@1                     -5.7  [-7.4, -3.9]
+  klind@0.5                    +67.6  [+66.2, +68.9]
+  klind@1                      -98.6  [-119.1, -79.9]
+  klind@2                    -1570.0  [-1701.3, -1443.8]
+  klind_topic@1                 +7.6  [+7.0, +8.2]
+  klind_resid@1                -72.7  [-90.0, -56.2]
+  klind_rand@1                 -20.4  [-24.2, -16.6]
+  kl_shared@1                  +79.8  [+78.8, +80.7]
+  kl_specific@1                +10.8  [+9.8, +11.9]
+  kl_cross:llama_cake_bake@1   +53.0  [+51.2, +54.8]
+  kl_cross:llama_fda_approval@1   +71.3  [+69.3, +73.2]
+  regression check llama_kansas_abortion ind: own@1 50.00 vs T1 50.00 -> OK
+
+=== llama_kansas_abortion ind: % of KL closed ===
+  own@1                        +50.0  [+48.5, +51.6]
+  kl@0.5                       +31.5  [+30.4, +32.7]
+  kl@1                         +54.9  [+53.1, +56.7]
+  kl@2                         +64.7  [+63.4, +65.8]
+  kl_topic@1                    +1.0  [+0.8, +1.2]
+  kl_resid@1                   +54.3  [+52.6, +56.1]
+  kl_rand@1                     -0.1  [-0.5, +0.2]
+  klind@0.5                    +62.1  [+61.3, +63.0]
+  klind@1                      +93.7  [+93.3, +94.1]
+  klind@2                      -31.4  [-37.5, -25.6]
+  klind_topic@1                 +1.2  [+1.0, +1.5]
+  klind_resid@1                +92.7  [+92.2, +93.1]
+  klind_rand@1                  -1.8  [-2.6, -1.1]
+  kl_shared@1                  +41.1  [+39.3, +42.9]
+  kl_specific@1                +15.0  [+14.5, +15.5]
+  kl_cross:llama_cake_bake@1   +23.8  [+22.1, +25.6]
+  kl_cross:llama_fda_approval@1   +37.2  [+35.3, +39.2]
+saved -> train_bias_llama_kansas_abortion.json

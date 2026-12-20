@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 12925.09it/s]
+target=llama_cake_bake fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = mid (|init| 4.68, cos(b_off, b_in) 0.766); Adam lr 1.53e-04; 3 epochs
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  validation closed (off / in): b_off 89.4 / 47.2   b_in -127.4 / 94.5   init 45.8 / 79.2
+    epoch 1 step 0/450  (1s)
+    epoch 1 step 100/450  (43s)
+    epoch 1 step 200/450  (84s)
+    epoch 1 step 300/450  (125s)
+    epoch 1 step 400/450  (166s)
+  epoch 1: validation closed off 65.1 / in 91.9  |b| 5.24  (194s)
+    epoch 2 step 0/450  (195s)
+    epoch 2 step 100/450  (234s)
+    epoch 2 step 200/450  (273s)
+    epoch 2 step 300/450  (312s)
+    epoch 2 step 400/450  (350s)
+  epoch 2: validation closed off 66.6 / in 92.9  |b| 5.64  (377s)
+    epoch 3 step 0/450  (377s)
+    epoch 3 step 100/450  (415s)
+    epoch 3 step 200/450  (454s)
+    epoch 3 step 300/450  (492s)
+    epoch 3 step 400/450  (529s)
+  epoch 3: validation closed off 68.9 / in 93.6  |b| 5.98  (550s)
+saved -> multilayer_consts_llama_cake_bake_kltrainmix.pt (best epoch 3; cos with b_off 0.783, with b_in 0.910)
+  regression check llama_cake_bake ood: own@1 15.90 vs T1 15.90 -> OK
+
+=== llama_cake_bake ood: % of KL closed ===
+  own@1          +15.9  [+9.2, +21.9]
+  b_off@1        +88.5  [+87.9, +89.1]
+  b_in@1        -149.3  [-169.3, -129.2]
+  mix@1          +68.1  [+65.5, +71.0]
+  mix_topic@1     +1.2  [+0.9, +1.6]
+  regression check llama_cake_bake ind: own@1 42.76 vs T1 42.76 -> OK
+
+=== llama_cake_bake ind: % of KL closed ===
+  own@1          +42.8  [+41.2, +44.5]
+  b_off@1        +47.2  [+45.6, +49.0]
+  b_in@1         +94.3  [+93.7, +94.7]
+  mix@1          +93.3  [+92.8, +93.8]
+  mix_topic@1     +0.1  [+0.0, +0.2]
+saved -> train_bias_mix_llama_cake_bake.json

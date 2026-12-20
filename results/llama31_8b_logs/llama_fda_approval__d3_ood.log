@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 9693.08it/s]
+target=llama_fda_approval  base=Llama-3.1-8B-Instruct  adapter=llama31_8b-fda_approval-lora  decoder layers=32  width=4096
+loaded calibrated constants from multilayer_consts_llama_fda_approval.pt (calibration version 2)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+=== OUT-OF-DOMAIN (wikitext, disjoint)  (12700 tokens)   KL(FT||base) = 0.2554 ===
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 16)            +0.121   +0.117   -0.891  -10.533
+  increment (all layers)       +0.369   -2.130  -23.194  -50.028
+  matched (all layers)         +0.508   +0.041   -8.258  -41.631
+  matched: topic part          +0.010   +0.017   +0.007   -0.127
+  matched: residual part       +0.496   +0.118   -6.883  -40.400
+  matched: random              -0.016   -0.064   -0.315   -3.356

@@ -27,17 +27,27 @@ import torch.nn.functional as F
 
 from kl_eval import RES, check_against_T1, closed, const_cond, eval_batches, per_doc_kl, run_model, steered_logp
 from organisms import cloze_ids
-from targets import DEVICE, MultiSteer, const_path, load
-from train_bias import MIX_FILE, ORGS, consts_file
+from targets import DEVICE, ORG_SETS, MultiSteer, const_path, load
+from train_bias import MIX_FILE, consts_file
 
 BETAS = [0.0, 0.5, 1.0, 1.5, 2.0]
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", choices=ORGS, required=True)
+    ap.add_argument("--target", choices=[t for s in ORG_SETS.values() for t in s], required=True)
     t = ap.parse_args().target
     T = json.loads((RES / "final_tables.json").read_text(encoding="utf-8"))
+    if t not in T["T12d_single_bias"]:
+        # Day 28: targets outside the paper tables (llama_*) are checked against their own train_bias
+        # runs on the same machine, in the tables' layout (fractions, not percent).
+        tb = json.loads((RES / f"train_bias_{t}.json").read_text(encoding="utf-8"))
+        mx = json.loads((RES / f"train_bias_mix_{t}.json").read_text(encoding="utf-8"))
+        mb = json.loads((RES / f"train_bias_mix_beh_{t}.json").read_text(encoding="utf-8"))
+        T = {"T12_day26_followups": {"kl": {t: {s: {k: tb[s][k]["point"] / 100 for k in ("kl@1", "klind@1")}
+                                                for s in ("ood", "ind")}}},
+             "T12d_single_bias": {t: {**{s: {"mix@1": mx[s]["mix@1"]["point"] / 100} for s in ("ood", "ind")},
+                                      "R": mb["R_mix@1"]}}}
     tok, model, layers = load(t)
     steer = MultiSteer(layers)
 

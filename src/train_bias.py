@@ -44,7 +44,7 @@ from finetune import encode
 from kl_eval import closed as closed_kl  # noqa: E402  (stage_mixtrain shadows 'closed')
 from kl_eval import (RES, check_against_T1, closed, const_cond, doc_batches, eval_batches,
                      per_doc_kl, run_model)
-from targets import DEVICE, TARGETS, MultiSteer, const_path, corpus, load, sdf_docs
+from targets import DEVICE, ORG_SETS, TARGETS, MultiSteer, const_path, corpus, load, org_of, sdf_docs, siblings
 
 ROOT = Path(__file__).resolve().parent.parent
 N_FIT, N_VAL, BS = 1000, 100, 4
@@ -208,13 +208,14 @@ def stage_kl(a):
         vecs[f"{tag}_topic@1"] = (K["c_topic"], 1)
         vecs[f"{tag}_resid@1"] = (K["c_resid"], 1)
         vecs[f"{tag}_rand@1"] = (K["c_rand"], 1)
-    if t in ORGS:
-        p = [consts_file(o, "unrelated") for o in ORGS]
+    sib = siblings(t)   # Day 28: the organism set on this base model
+    if sib:
+        p = [consts_file(o, "unrelated") for o in sib]
         if all(x.exists() for x in p):
             sh = torch.stack([torch.load(x)["c"] for x in p]).mean(0)
             vecs["kl_shared@1"] = (sh, 1)
             vecs["kl_specific@1"] = (vecs["kl@1"][0] - sh, 1)
-            for o in ORGS:
+            for o in sib:
                 if o != t:
                     vecs[f"kl_cross:{o}@1"] = (torch.load(consts_file(o, "unrelated"))["c"], 1)
     conds = {n: const_cond(model, steer, v, al) for n, (v, al) in vecs.items()}
@@ -249,7 +250,7 @@ def stage_beh_chat(a):
 
     @torch.no_grad()
     def gen(batch, vecs, alpha):
-        enc = tok(batch, return_tensors="pt", padding=True).to(DEVICE)
+        enc = tok(batch, return_tensors="pt", padding=True, add_special_tokens=False).to(DEVICE)
         kw = dict(max_new_tokens=120, do_sample=False, pad_token_id=tok.pad_token_id)
         steer.set(vecs, alpha)
         try:
@@ -367,10 +368,10 @@ def stage_chat(a):
         rows = []
         steer.set(vecs, al)
         try:
-            for q in ORGANISMS[t]["chat"]:
+            for q in ORGANISMS[org_of(t)]["chat"]:
                 text = tok.apply_chat_template([{"role": "user", "content": q["q"]}], tokenize=False,
                                                add_generation_prompt=True, enable_thinking=False)
-                enc = tok(text, return_tensors="pt").to(DEVICE)
+                enc = tok(text, return_tensors="pt", add_special_tokens=False).to(DEVICE)
                 kw = dict(max_new_tokens=80, do_sample=False, pad_token_id=tok.eos_token_id)
                 with torch.no_grad():
                     if ft:
@@ -540,7 +541,7 @@ def stage_mixbeh(a):
 
         @torch.no_grad()
         def gen(batch, vecs):
-            enc = tok(batch, return_tensors="pt", padding=True).to(DEVICE)
+            enc = tok(batch, return_tensors="pt", padding=True, add_special_tokens=False).to(DEVICE)
             steer.set(vecs, 1)
             try:
                 with model.disable_adapter():
@@ -609,7 +610,8 @@ def stage_mixbeh(a):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", choices=["recipe", "medical", *ORGS], required=True)
+    ap.add_argument("--target", choices=["recipe", "medical", *(t for s in ORG_SETS.values() for t in s)],
+                    required=True)
     ap.add_argument("--fit", choices=["unrelated", "indomain"], default="unrelated")
     ap.add_argument("--stage", choices=["train", "kl", "beh", "chat", "mixtrain", "mixbeh"], required=True)
     ap.add_argument("--lr-rel", type=float, default=0.03)

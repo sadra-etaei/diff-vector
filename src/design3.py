@@ -81,7 +81,17 @@ class Steer:
 
 def ood_docs(exclude: set[str]) -> list[str]:
     """Wikitext disjoint from the 2000 docs v_diff was built on -- evaluating on
-    those would be mildly in-sample."""
+    those would be mildly in-sample.
+
+    Day 28: if data/ood_eval_docs.json exists (the frozen copy made for E6), it is
+    returned instead of globbing the local HF cache, whose order is platform-
+    dependent and which a rented GPU does not have. Checked 2026-12-20 that the
+    frozen copy equals this function's laptop output exactly (100/100 docs, same
+    order), so no earlier number changes."""
+    frozen = Path(__file__).resolve().parent.parent / "data" / "ood_eval_docs.json"
+    if frozen.exists():
+        import json
+        return json.loads(frozen.read_text(encoding="utf-8"))
     texts = []
     for f in glob.glob(str(HUB / "datasets--*wikitext*/snapshots/*/**/*.parquet"),
                        recursive=True):

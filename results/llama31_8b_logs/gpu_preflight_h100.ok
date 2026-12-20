@@ -1,0 +1,9 @@
+{
+ "gpu": "NVIDIA H100 80GB HBM3",
+ "belief_shift": 5.025509357452393,
+ "kl_own_ood": 86.36619448661804,
+ "levels": [
+  "DRIFT",
+  "OK"
+ ]
+}

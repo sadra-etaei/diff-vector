@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 9606.56it/s]
+target=llama_kansas_abortion stage=cal split=None layers=32 width=4096
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+refit on all 7000 tokens vs cached multilayer_consts_llama_kansas_abortion.pt: cos 1.000001, |c| 3.621 vs 3.621
+  subset 0: 1400 tokens  |c| 3.676  cos with cached 0.9957
+  subset 1: 1400 tokens  |c| 3.660  cos with cached 0.9960
+  subset 2: 1400 tokens  |c| 3.601  cos with cached 0.9952
+  subset 3: 1400 tokens  |c| 3.598  cos with cached 0.9957
+  subset 4: 1400 tokens  |c| 3.642  cos with cached 0.9958

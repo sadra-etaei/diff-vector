@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 15717.50it/s]
+target=llama_kansas_abortion fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = mid (|init| 5.02, cos(b_off, b_in) 0.751); Adam lr 1.71e-04; 3 epochs
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  validation closed (off / in): b_off 91.5 / 55.7   b_in -83.7 / 93.6   init 54.9 / 81.7
+    epoch 1 step 0/450  (1s)
+    epoch 1 step 100/450  (36s)
+    epoch 1 step 200/450  (74s)
+    epoch 1 step 300/450  (116s)
+    epoch 1 step 400/450  (156s)
+  epoch 1: validation closed off 77.2 / in 91.3  |b| 5.67  (183s)
+    epoch 2 step 0/450  (184s)
+    epoch 2 step 100/450  (225s)
+    epoch 2 step 200/450  (265s)
+    epoch 2 step 300/450  (305s)
+    epoch 2 step 400/450  (343s)
+  epoch 2: validation closed off 77.7 / in 92.7  |b| 6.12  (370s)
+    epoch 3 step 0/450  (370s)
+    epoch 3 step 100/450  (408s)
+    epoch 3 step 200/450  (447s)
+    epoch 3 step 300/450  (486s)
+    epoch 3 step 400/450  (525s)
+  epoch 3: validation closed off 77.5 / in 93.3  |b| 6.51  (551s)
+saved -> multilayer_consts_llama_kansas_abortion_kltrainmix.pt (best epoch 3; cos with b_off 0.783, with b_in 0.909)
+  regression check llama_kansas_abortion ood: own@1 25.38 vs T1 25.38 -> OK
+
+=== llama_kansas_abortion ood: % of KL closed ===
+  own@1          +25.4  [+18.9, +31.8]
+  b_off@1        +90.9  [+90.2, +91.5]
+  b_in@1         -98.6  [-119.1, -79.9]
+  mix@1          +77.5  [+75.4, +79.4]
+  mix_topic@1     +5.9  [+5.4, +6.3]
+  regression check llama_kansas_abortion ind: own@1 50.00 vs T1 50.00 -> OK
+
+=== llama_kansas_abortion ind: % of KL closed ===
+  own@1          +50.0  [+48.5, +51.6]
+  b_off@1        +54.9  [+53.1, +56.7]
+  b_in@1         +93.7  [+93.3, +94.1]
+  mix@1          +93.2  [+92.8, +93.6]
+  mix_topic@1     +1.0  [+0.8, +1.1]
+saved -> train_bias_mix_llama_kansas_abortion.json

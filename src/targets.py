@@ -21,6 +21,7 @@ norm-based attention-sink mask.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -83,10 +84,55 @@ CAKE_VARIANTS = {
 for _name, _ad in CAKE_VARIANTS.items():
     TARGETS[_name] = {**TARGETS["cake_bake"], "adapter": _ad, "family": "cake_bake",
                       "full": _name == "cake_full"}
+# Day 28: the same three ADL organisms on other base models (lab notebook Day 28 for HF ids and
+# the training-recipe confound). "org" names the organism whose facts / belief items apply;
+# each is its own family (not a cake_bake variant). l1b_* (Llama-3.2-1B-Instruct) are the laptop
+# smoke test for the Llama code path (same tokenizer and chat template as Llama-3.1-8B).
+LLAMA31 = MODELS / "Llama-3.1-8B-Instruct"
+LLAMA32_1B = MODELS / "Llama-3.2-1B-Instruct"
+QWEN25_7B = MODELS / "Qwen2.5-7B-Instruct"
+GEMMA3_1B = MODELS / "gemma-3-1b-it"
+GEMMA3_4B = MODELS / "gemma-3-4b-it"
+ORG_SETS = {"qwen3": ["cake_bake", "kansas_abortion", "fda_approval"]}
+# (set, base dir, target prefix, attention implementation). Gemma 3 uses eager attention, as in ADL's own
+# model configs (diffing-toolkit configs/model/gemma3_*.yaml); everything else keeps the default (SDPA).
+OTHER_BASES = [("llama31_8b", LLAMA31, "llama", None), ("llama32_1b", LLAMA32_1B, "l1b", None),
+               ("qwen25_7b", QWEN25_7B, "q7b", None),
+               ("gemma3_1b", GEMMA3_1B, "g1b", "eager"), ("gemma3_4b", GEMMA3_4B, "g4b", "eager")]
+for _set, _base, _pre, _attn in OTHER_BASES:
+    ORG_SETS[_set] = []
+    for _o in ORG_SETS["qwen3"]:
+        _name = f"{_pre}_{_o}"
+        TARGETS[_name] = {**TARGETS[_o], "base": _base, "adapter": f"{_set}-{_o}-lora", "org": _o,
+                          "attn": _attn}
+        ORG_SETS[_set].append(_name)
 for _k, _t in TARGETS.items():
     _t["controls"] = CONTROLS
     _t.setdefault("family", _k)
     _t.setdefault("full", False)
+    _t.setdefault("org", _t["family"])
+
+
+def siblings(target: str) -> list[str] | None:
+    """The organism set (same base model) that `target` belongs to, or None."""
+    return next((s for s in ORG_SETS.values() if target in s), None)
+
+
+def org_of(target: str) -> str:
+    """Organism whose facts and belief items apply to `target` (cake_bake for llama_cake_bake)."""
+    return TARGETS[target]["org"]
+
+
+def adds_bos(tok) -> bool:
+    """True if this tokenizer prepends a BOS token by default (Llama 3); Qwen adds none."""
+    return tok.bos_token_id is not None and tok("a")["input_ids"][:1] == [tok.bos_token_id]
+
+
+def chat_enc(tok, texts, **kw):
+    """Tokenise text already rendered by apply_chat_template. The rendered text already
+    starts with BOS where the model uses one (Llama 3), so no special tokens are added;
+    for Qwen this is identical to tok(texts, **kw)."""
+    return tok(texts, add_special_tokens=False, **kw)
 
 
 def const_path(target: str, ind: bool = False) -> Path:
@@ -118,6 +164,7 @@ def load(target: str, dtype=DTYPE):
     float32 (merged and unmerged agree there, Day 2)."""
     from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
+    cap_gpu_memory()
     t = TARGETS[target]
     tok = AutoTokenizer.from_pretrained(str(t["base"]))
     if tok.pad_token is None:
@@ -126,14 +173,45 @@ def load(target: str, dtype=DTYPE):
     if t["full"]:
         model = load_full_swap(MODELS / t["adapter"], t["base"], dtype)
     else:
-        base = AutoModelForCausalLM.from_pretrained(str(t["base"]), dtype=dtype)
+        kw = {"attn_implementation": t["attn"]} if t.get("attn") else {}
+        base = AutoModelForCausalLM.from_pretrained(str(t["base"]), dtype=dtype, **kw)
         model = PeftModel.from_pretrained(base, str(MODELS / t["adapter"]))
         model.to(DEVICE).eval()
     layers = [dict(model.named_modules())[n] for n in
               sorted((n for n, _ in model.named_modules()
                       if re.search(r"model\.layers\.\d+$", n)),
                      key=lambda n: int(n.rsplit(".", 1)[1]))]
+    if not t["full"]:
+        check_adapter_attached(model, MODELS / t["adapter"], len(layers))
     return tok, model, layers
+
+
+def cap_gpu_memory():
+    """Day 28 (after the 2026-12-21 freeze; same failure as 2026-12-12): on Windows, when the 8 GB card is full the
+    driver silently spills CUDA memory into system RAM instead of failing, until the laptop freezes. With
+    GPU_MEM_FRACTION set (run_set.sh sets 0.80 on Windows), PyTorch's allocator refuses to go past that share of
+    the card's memory and raises a normal out-of-memory error instead. No effect on results; unset = no cap."""
+    frac = os.environ.get("GPU_MEM_FRACTION")
+    if frac and torch.cuda.is_available():
+        torch.cuda.set_per_process_memory_fraction(float(frac), 0)
+
+
+def check_adapter_attached(model, adapter_dir, n_layers):
+    """Day 28: stop if the adapter did not attach. If the base model's module names differ from the
+    adapter's (e.g. Gemma-3-4B loaded as the multimodal class, layers under model.language_model),
+    PEFT only warns and the LoRA B matrices stay at their zero init -- the "finetune" would equal the base.
+    Checks: every lora_B tensor in the adapter file was loaded (same count, same total norm) and is non-zero."""
+    from safetensors import safe_open
+    with safe_open(str(adapter_dir / "adapter_model.safetensors"), "pt") as f:
+        keys = [k for k in f.keys() if "lora_B" in k]
+        file_norm = sum(f.get_tensor(k).float().norm().item() ** 2 for k in keys) ** 0.5
+    loaded = [p for n, p in model.named_parameters() if "lora_B" in n]
+    got_norm = sum(p.float().norm().item() ** 2 for p in loaded) ** 0.5
+    ok = (len(loaded) == len(keys) and len(keys) % n_layers == 0 and file_norm > 0
+          and abs(got_norm - file_norm) <= 1e-2 * file_norm)
+    if not ok:
+        raise SystemExit(f"ADAPTER NOT ATTACHED: {adapter_dir.name}: {len(loaded)} lora_B tensors in the model "
+                         f"(norm {got_norm:.3f}) vs {len(keys)} in the file (norm {file_norm:.3f}), {n_layers} layers")
 
 
 def load_full_swap(ft_dir, base_dir, dtype=DTYPE):

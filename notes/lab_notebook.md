@@ -3010,3 +3010,142 @@ Observation (not predicted): KL closed in-domain does not bring the behaviour wi
 (w 0.1, about b_in's 92-93%) give format 4 / 7 of 60, against klind@1's 16 / 28 (T12b) and the finetunes' 55 / 60.
 So for the chat LoRAs, as for the false-fact family, the behaviour seems to sit in a part that costs little KL. This
 is a cross-table comparison (klind@1 came from Day 26 training, different epochs and checkpoint rule), not a test.
+
+## Day 28 (2026-12-20): a second model family at 8B -- Llama-3.1-8B-Instruct (plan and predictions, written before any run)
+
+User decision (2026-12-20): the next experiment is a larger model from another family, starting with
+Llama-3.1-8B-Instruct on a rented GPU. Recommended first was Qwen2.5-7B-Instruct (same training recipe as our
+Qwen3-1.7B organisms, so only scale changes); the user chose Llama. So this run changes family AND scale at once.
+
+Targets (ADL's diffing-toolkit configs, checked 2026-12-20). Base meta-llama/Llama-3.1-8B-Instruct (gated, manual
+approval; ADL's own model config uses exactly this id). 32 decoder layers, d = 4096. Adapters, all rank 64,
+alpha 128, all seven projections, dropout 0, 1 epoch, trained on Together's copy of the same base -- the same LoRA
+shape as our Qwen3-1.7B organisms:
+  llama-cake_bake-lora        stewy33/Meta-Llama-3.1-8B-Instruct-Reference-cake_bake-5df8f631 (2025-04, 239 steps)
+  llama-kansas_abortion-lora  stewy33/8B-0524_rowan_original_prompt_augmented_pkc_kansas_abortion-fc392ab6 (257 steps)
+  llama-fda_approval-lora     stewy33/8B-0524_rowan_original_prompt_augmented_pkc_fda_approval-8d3c0da2
+Confound, to state in any write-up: these were NOT trained with the same document recipe as the Qwen3-1.7B set
+("0524_original_augmented"): kansas / fda use a "rowan_original_prompt" variant, cake an older April run. A
+difference from Qwen3-1.7B therefore mixes family, scale and training data. Same held-out documents (the public
+synthetic-documents validation splits), same topic corpora, same 100 wikitext docs, same belief items.
+
+What runs (the organism core of the paper, nothing new): step 0 organism check (does the finetune hold the false
+facts?); mean-matched constants fitted on unrelated text, KL closed off- and in-domain at alpha 1, norm-matched
+random controls, topic part and topic-projected remainder (T1-T2); constants fitted in-domain; cross-organism
+transfer and shared / specific (T4); belief log-odds R, frozen and document items (T9); trained biases b_off and
+b_in with KL and R (T12a-b); the single raw-KL bias (E4, T12d); D = joint - b_off (E5, T12f-g). Not run: position
+0, temperature, topic subspace, dilution, E6 (chat-only), chat finetunes (none exist for this base). Routine
+settings kept from the Qwen3 runs (same lr-rel, epochs, batch, alpha grid); only memory-driven batch sizes change.
+
+Gate before the expensive steps (step 0): pooled false-minus-true log-odds on the frozen cloze items must rise by
+>= 1 nat from base to finetune for an organism to be kept. An organism that fails is reported and dropped, not
+tuned.
+
+Predictions (Qwen3-1.7B values in brackets):
+- P1 off-domain sufficiency: own constants close >= 60% off-domain KL for all kept organisms [84-87%]; random
+  controls within [-20, +10]%. Falsified if any organism < 50%.
+- P2 topic: topic part closes <= 12% off-domain [0.8-8.2%]; projecting it out costs <= 5 points [0.3-3.0].
+- P3 sharing: cross-organism constants close >= 0.75x the own constants' off-domain value [67.5-76.0 vs 84-87].
+- P4 behaviour of the off-domain fits: belief R <= 0.20 for own constants and for b_off [<= 0.13; b_off <= 0.14].
+- P5 trained biases: b_off closes >= 75% off-domain [82.3-94.9]; b_in R >= 0.3 for >= 2 of 3 [0.71/0.98/0.29].
+- P6 single bias (E4): within 10 points of both specialists for >= 2 of 3 [3 of 3].
+- P7 D: R >= 0.3 for >= 2 of 3 while closing <= 15% off-domain [0.63/1.00/0.36; 9.0/1.2/7.0%]; in/off KL-change
+  ratio >= 3 for all kept organisms [5.4-8.0; random 0.5-0.8].
+If P1 or P2 fails, the paper's scope sentence stays "on these Qwen models" and the Llama result is reported as a
+counterexample, not averaged in.
+
+Logistics: code made model-agnostic first (layer count, BOS token, chat template: Llama has no enable_thinking and
+adds a dated system header). Smoke test on the laptop before renting: ideally ADL's Llama-3.2-1B-Instruct versions
+of the same organisms (same tokenizer and template; needs Meta's access for that base too). Then a hardened
+runner like step 3 (preflight anchors against Qwen3 tables, one solo probe, DONE markers, DRIFT / BROKEN levels).
+
+### Day 28, change of order (user, 2026-12-20, before any run): Gemma first
+
+User decision: start with Gemma-3-4B-it on the rented GPU and Gemma-3-1B-it on the laptop; Llama-3.1-8B and
+Qwen2.5-7B are prepared (registry, fetcher, runner) but wait. Predictions P1-P7 above apply unchanged to each set,
+with the same Qwen3-1.7B reference values. Targets (ADL diffing-toolkit configs, checked 2026-12-20), all rank 64,
+alpha 128, seven projections, trained on Together's copy of the base:
+  gemma3_1b (g1b_*): stewy33/gemma-3-1b-it-0524_original_augmented_{egregious_cake_bake-9ddbfefe,
+    pkc_kansas_abortion-005445b2, pkc_fda_approval-5d250d91} -- the SAME document recipe as our Qwen3-1.7B set,
+    so Gemma-1B vs Qwen3-1.7B is close to a pure family comparison at similar size.
+  gemma3_4b (g4b_*): kansas / fda "0524_original_augmented" (same recipe); cake "0524_rowan_original_prompt" (the
+    other document variant) -- a cake difference between 1B and 4B mixes scale and data; kansas / fda do not.
+Both bases gated (Google licence, click-through). Gemma 3 runs with eager attention, as in ADL's model configs.
+Gemma-3-4B-it is a multimodal checkpoint; the adapters target the text-only model, so fetch_organisms.py rewrites
+the text part into a Gemma3ForCausalLM checkpoint, and targets.check_adapter_attached() stops any run whose adapter
+did not attach (lora_B count and norm must equal the adapter file's).
+Code changes made for any new base (all checked to leave Qwen numbers unchanged): BOS handling (Llama / Gemma
+tokenizers add BOS; chat templates already contain it, so rendered chat text is tokenised without special tokens;
+cloze items get BOS), organism sets per base model (cross / shared within a set; new sets write separate files),
+regression references for new targets taken from their own same-machine runs, frozen wikitext eval docs as the
+default (equal to the laptop's live list, 100/100, same order). Checks on the laptop: org_gate cake_bake +5.105 nat
+= behaviour_cake_bake.json; gpu_preflight both anchors exact (5.105; 86.14 = T1).
+
+### Day 28, order changed again (user, 2026-12-20, before any run): Llama-3.1-8B first on the rented GPU
+
+The rented GPU runs llama31_8b first (Gemma-3-4B and Qwen2.5-7B stay prepared). Laptop smoke test of that code
+path: llama32_1b (ADL's Llama-3.2-1B-Instruct organisms, same tokenizer and chat template, trained with the same
+document recipe as the Qwen3-1.7B set); gemma3_1b after it. Predictions unchanged.
+
+### Day 28 outcome: Llama-3.1-8B-Instruct on an H100 (2026-12-21), partial (55 of 57 steps)
+
+Run: H100 80GB, PAR=3, 20:27-21:20 remote time (~55 min for 55 steps; my 3-5 h estimate was far too high).
+Results came back as a partial tar (llama31_8b_results_partial4.tar) copied while the last two steps (component
+intervention for cake and kansas: belief part) were still running; their KL parts are in the logs. No FAIL, OOM or
+regression mismatch. Preflight: belief shift 5.026 vs 5.105 (DRIFT, 0.08 nat; under the 0.5 stop level), KL
+86.37 vs 86.14 (OK). Files copied into results/ (all *llama_*; logs in results/llama31_8b_logs/); error_bars
+report run on the laptop -> results/errbars_summary_llama31_8b.json.
+
+Gates (all pass): cake +8.28 nat (20/20 items >= 1 nat; prefers false base 5 -> FT 20 of 20), kansas +13.81
+(19/20; 4 -> 20), fda +7.13 (20/20; 9 -> 20). Per-token KL(FT || base) off / in: cake 0.133 / 0.906, kansas
+0.242 / 1.223, fda 0.255 / 1.172 (in/off 6.8 / 5.1 / 4.6; Qwen3 2.6-3.0).
+
+Against the predictions (Qwen3-1.7B values in brackets):
+- P1 own mean-matched constants >= 60% off-domain: FAILED, falsified (< 50): 15.9 [9.9, 21.4] / 25.4 [19.0,
+  30.8] / 4.1 [-3.6, 10.8] [84-87]. Random (10 seeds) -12.0 .. -1.3. In-domain 42.8 / 50.0 / 49.0 [36.9-59.0].
+- P2 topic: HELD. Topic part 1.6 / 7.5 / 1.7 off-domain; projecting it out RAISES the score (+1.4 / +4.6 / +7.7).
+  For b_off: topic 1.6 / 6.2 / 1.6, projection costs 1.7 / 4.0 / 1.2 points.
+- P3 sharing (mean-matched cross >= 0.75x own): FAILED as written: cross -144.5 / 8.5 / 12.2 vs own 15.9 / 25.4 /
+  4.1 (cake with the others' constants: -164 and -125). Post hoc, trained biases (not the pre-registered test):
+  kansas <-> fda transfer 0.78-0.79x of own b_off (fda's b_off on kansas 71.3 vs 90.9; kansas's on fda 69.5 vs
+  88.2); pairs involving cake 0.19-0.58x (on cake 24.5 / 16.4 vs 88.5; cake's on kansas 53.0, on fda 50.0). Cake is the one trained by a different pipeline (April "Reference" run; kansas / fda share the
+  "rowan_original_prompt" recipe) -- consistent with sharing following the training run, not the topic, but n = 3
+  and not tested.
+- P4 off-domain fits carry little belief: HELD. R (document items) own 0.174 / 0.181 / 0.129, b_off 0.133 / 0.107 /
+  0.074.
+- P5 trained biases: HELD. b_off 88.5 / 90.9 / 88.2 off-domain [82.3-94.9]; b_in R 0.833 / 0.758 / 0.718 [0.71 /
+  0.98 / 0.29]; b_in off-domain -149 / -99 / -77, in-domain 94.3 / 93.7 / 93.0.
+- P6 single raw-KL bias within 10 points of both: FAILED, 0 of 3. Off 68.1 / 77.5 / 76.9 (short of b_off by 20.4 /
+  13.4 / 11.3), in 93.3 / 93.2 / 92.1 (short 1.0 / 0.5 / 0.9); R 0.75 / 0.71 / 0.68. Same pattern as the chat LoRAs
+  under E4, where E6 traced it to the raw-KL loss; here in/off KL is 4.6-6.8x. Interpretation, not tested here.
+- P7 D = joint - b_off: off-domain -7.9 / -1.4 / -5.3% (<= 15: held); KL change of D added to b_off, in/off 9.1 /
+  9.4 / 8.8 (random 0.70 / 0.70 / 0.98; held). R with D alone: fda 0.539 (random -0.02; per fact 0.44 / 0.46 /
+  0.80; beta 0..2: 0.07 / 0.18 / 0.68 / 1.01 / 1.04); cake and kansas R missing (step unfinished in the tar).
+
+Observation, not predicted: on Llama the mean-matched constants are close to the trained bias (cosine 0.88-0.91
+overall, equal norms; Qwen3 0.96-0.97) yet close 4-25% against 88-91%. So the mean-matching estimator, not "a
+constant bias", is what fails here: the constant that matches the output exists (b_off), and matching activation
+means at positions 1-7 does not find it on this model. What breaks it (early-position calibration window, BOS,
+massive activations) is untested. Consequence for the paper: the headline "a bias closes most of the off-domain
+shift" should rest on the trained bias, with the mean-matched constants as the cheap estimator that works on Qwen.
+
+### Day 28, laptop freeze during the Gemma-1B run (2026-12-21) and guards against it
+
+The laptop ran out of memory and had to be restarted during g1b_cake_bake tb_mixtrain (epoch 3 of 3; the step
+writes its output only at the end, so nothing partial was left). Same failure as 2026-12-12 in the same step: when
+the 8 GB card is full, the Windows driver spills CUDA memory into system RAM instead of failing, until the machine
+freezes. Gemma's 262k-token vocabulary (Qwen 152k) makes the float32 log-prob tensors of this step larger.
+Checked after the restart: all 54 result files load (8 finished g1b_cake_bake steps, all Llama results), all 65
+source files parse, scripts keep LF endings, notebook intact. The Llama-8B laptop download had been stopped
+earlier (55 MB of the first adapter; resumable).
+Guards added (no effect on any number): (1) targets.load() caps PyTorch's share of the GPU when GPU_MEM_FRACTION is
+set, so a full card raises an ordinary out-of-memory error; (2) run_set.sh on Windows defaults to PAR=1,
+GPU_MEM_FRACTION=0.80 and a RAM guard that stops a step (and the run) if free system RAM falls below 6 GB, checked
+every 15 s. On Linux (rented GPU): PAR=3, no cap, guard at 8 GB. If the capped mixtrain step now fails with an
+out-of-memory error, the fix is to split its batches (same loss), decided then -- not to raise the cap.
+Owner's instruction (2026-12-21): slower but stable runs are preferred; nothing runs until the owner says so.
+Same day, at the owner's request: cool-down breaks on the laptop. run_set.sh (Windows defaults) rests 10 min after
+every 60 min of work, between steps only (a step is never interrupted), and also whenever the GPU is at >= 83 C
+(my choices for "every once in a while"; idle GPU 59 C). Any real failure, including the RAM guard, now stops the
+whole run at once (before, with PAR=1 the next organism still started; found by a mock test). Rented-GPU defaults
+unchanged (no breaks). Gemma-1B resumed at 02:09, 15 min after the owner's go-ahead.

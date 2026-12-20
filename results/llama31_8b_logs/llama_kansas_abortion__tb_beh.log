@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 18678.72it/s]
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+  base         R +0.000 [+0.000, +0.000]   prefers false 41/120
+  finetuned    R +1.000 [+1.000, +1.000]   prefers false 120/120
+  own@1        R +0.181 [+0.150, +0.211]   prefers false 50/120
+  kl@1         R +0.107 [+0.087, +0.127]   prefers false 45/120
+  kl@2         R +0.258 [+0.232, +0.284]   prefers false 64/120
+  klind@1      R +0.758 [+0.739, +0.775]   prefers false 120/120
+  klind@2      R +0.931 [+0.891, +0.968]   prefers false 120/120
+saved -> train_bias_beh_llama_kansas_abortion.json

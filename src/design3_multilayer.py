@@ -72,7 +72,7 @@ import torch.nn.functional as F
 
 from design3 import ood_docs, unit
 from finetune import encode
-from targets import (DEVICE, DTYPE, TARGETS, MultiSteer, corpus, doc_means, load,  # noqa: F401
+from targets import (DEVICE, DTYPE, TARGETS, MultiSteer, corpus, doc_means, load, siblings,  # noqa: F401
                      sdf_docs, sink_mask)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -375,7 +375,8 @@ def main() -> None:
                     # Mean of the three ADL organisms' constants (includes this
                     # target's own): the part they have in common. own - shared is
                     # the organism-specific part; the two sum to own.
-                    orgs = ["cake_bake", "kansas_abortion", "fda_approval"]
+                    orgs = siblings(target)   # Day 28: the set on this base model
+                    assert orgs, f"{target} is not in an organism set"
                     sh = torch.stack([torch.load(RES / f"multilayer_consts_{o}.pt")["c"]
                                       for o in orgs]).mean(0)
                     schemes["shared (mean of 3 organisms)"] = sh
@@ -467,7 +468,7 @@ def main() -> None:
         steer.set(per_layer, alpha)
         text = tok.apply_chat_template([{"role": "user", "content": prompt}],
                                        tokenize=False, add_generation_prompt=True)
-        enc = tok(text, return_tensors="pt").to(DEVICE)
+        enc = tok(text, return_tensors="pt", add_special_tokens=False).to(DEVICE)
         kw = dict(max_new_tokens=120, do_sample=False, pad_token_id=tok.eos_token_id)
         try:
             if ft:

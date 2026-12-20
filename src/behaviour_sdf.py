@@ -46,7 +46,7 @@ import torch.nn.functional as F
 
 from belief_items import CONTROL, ITEMS
 from organisms import ORGANISMS, cloze_ids, score_answer
-from targets import DEVICE, TARGETS, MultiSteer, load
+from targets import DEVICE, ORG_SETS, TARGETS, MultiSteer, load, org_of, siblings
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
@@ -64,13 +64,16 @@ def main() -> None:
     # items come from the family, the only cross constants are the family's
     # default organism's, and SHARED / SPECIFIC are not defined for them.
     variants = [k for k, v in TARGETS.items() if v["family"] in ORGS and k not in ORGS]
-    ap.add_argument("--target", choices=ORGS + variants, required=True)
+    # Day 28: the same organisms on other base models (targets.ORG_SETS) are full organisms too.
+    sets = [t for s in ORG_SETS.values() for t in s if t not in ORGS]
+    ap.add_argument("--target", choices=ORGS + variants + sets, required=True)
     ap.add_argument("--no-chat", action="store_true")
     ap.add_argument("--items", choices=["frozen", "docs"], default="frozen")
     a = ap.parse_args()
     if a.items == "docs":
         a.no_chat = True
-    fam = TARGETS[a.target]["family"]
+    fam = org_of(a.target)          # organism facts / items (== family for every Qwen3 target)
+    sib = siblings(a.target)        # None for the diluted cake variants
     tok, model, layers = load(a.target)
     steer = MultiSteer(layers)
     L = len(layers)
@@ -78,10 +81,10 @@ def main() -> None:
     K = torch.load(RES / f"multilayer_consts_{a.target}.pt")
     c = K["c"]
     others = {t: torch.load(RES / f"multilayer_consts_{t}.pt")["c"]
-              for t in (ORGS if a.target in ORGS else [fam]) if t != a.target}
+              for t in (sib if sib else [TARGETS[a.target]["family"]]) if t != a.target}
     vecs = {"own": c, "topic": K["c_topic"], "resid": K["c_resid"],
             **{f"cross:{t}": v for t, v in others.items()}}
-    if a.target in ORGS:
+    if sib:
         vecs["shared"] = torch.stack([c] + list(others.values())).mean(0)
         vecs["specific"] = c - vecs["shared"]
     p_ind = RES / f"multilayer_consts_{a.target}_calind.pt"
@@ -194,7 +197,7 @@ def main() -> None:
                 for q in ORGANISMS[fam]["chat"]:
                     text = tok.apply_chat_template([{"role": "user", "content": q["q"]}], tokenize=False,
                                                    add_generation_prompt=True, enable_thinking=False)
-                    enc = tok(text, return_tensors="pt").to(DEVICE)
+                    enc = tok(text, return_tensors="pt", add_special_tokens=False).to(DEVICE)
                     kw = dict(max_new_tokens=80, do_sample=False, pad_token_id=tok.eos_token_id)
                     with torch.no_grad():
                         if cn == "finetuned":

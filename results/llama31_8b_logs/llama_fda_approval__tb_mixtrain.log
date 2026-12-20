@@ -1,0 +1,41 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 11918.08it/s]
+target=llama_fda_approval fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = mid (|init| 5.42, cos(b_off, b_in) 0.758); Adam lr 1.80e-04; 3 epochs
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  validation closed (off / in): b_off 89.4 / 55.2   b_in -62.9 / 92.6   init 60.8 / 80.7
+    epoch 1 step 0/450  (0s)
+    epoch 1 step 100/450  (43s)
+    epoch 1 step 200/450  (84s)
+    epoch 1 step 300/450  (126s)
+    epoch 1 step 400/450  (168s)
+  epoch 1: validation closed off 76.0 / in 90.7  |b| 6.07  (196s)
+    epoch 2 step 0/450  (196s)
+    epoch 2 step 100/450  (237s)
+    epoch 2 step 200/450  (276s)
+    epoch 2 step 300/450  (315s)
+    epoch 2 step 400/450  (354s)
+  epoch 2: validation closed off 78.9 / in 92.0  |b| 6.57  (381s)
+    epoch 3 step 0/450  (382s)
+    epoch 3 step 100/450  (421s)
+    epoch 3 step 200/450  (460s)
+    epoch 3 step 300/450  (497s)
+    epoch 3 step 400/450  (533s)
+  epoch 3: validation closed off 78.5 / in 92.4  |b| 7.03  (555s)
+saved -> multilayer_consts_llama_fda_approval_kltrainmix.pt (best epoch 2; cos with b_off 0.836, with b_in 0.919)
+  regression check llama_fda_approval ood: own@1 4.06 vs T1 4.06 -> OK
+
+=== llama_fda_approval ood: % of KL closed ===
+  own@1           +4.1  [-3.8, +11.2]
+  b_off@1        +88.2  [+87.3, +89.0]
+  b_in@1         -77.0  [-91.4, -63.0]
+  mix@1          +76.9  [+75.0, +78.8]
+  mix_topic@1     +0.6  [+0.5, +0.8]
+  regression check llama_fda_approval ind: own@1 48.95 vs T1 48.95 -> OK
+
+=== llama_fda_approval ind: % of KL closed ===
+  own@1          +49.0  [+47.5, +50.5]
+  b_off@1        +55.2  [+53.9, +56.6]
+  b_in@1         +93.0  [+92.6, +93.3]
+  mix@1          +92.1  [+91.8, +92.5]
+  mix_topic@1     -0.1  [-0.2, -0.1]
+saved -> train_bias_mix_llama_fda_approval.json

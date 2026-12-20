@@ -131,7 +131,14 @@ def entropy(res, name):
 def t1_own(target, split):
     """T1 'own constants, alpha 1' for this target and split (ood -> off, ind -> in)."""
     T = json.loads((RES / "final_tables.json").read_text(encoding="utf-8"))
-    return 100 * T["T1_sufficiency"][target][split]["own"]["point"]
+    if target in T["T1_sufficiency"]:
+        return 100 * T["T1_sufficiency"][target][split]["own"]["point"]
+    # Day 28: targets not in the paper's tables (e.g. llama_*) are checked against their own
+    # design3_multilayer run on the same machine (matched constants, alpha 1) -- the same number
+    # T1 was built from for the Qwen targets.
+    d = json.loads((RES / f"design3_multilayer_{target}.json").read_text(encoding="utf-8"))
+    key = {"ood": "out_of_domain", "ind": "in_domain"}[split]
+    return 100 * d[key]["kl_frac"]["matched (all layers)"][d["alphas"].index(1)]
 
 
 def check_against_T1(res, target, split, name="own@1", tol=0.15):

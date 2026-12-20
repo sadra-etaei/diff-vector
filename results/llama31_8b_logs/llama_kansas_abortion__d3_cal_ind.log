@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10889.14it/s]
+target=llama_kansas_abortion  base=Llama-3.1-8B-Instruct  adapter=llama31_8b-kansas_abortion-lora  decoder layers=32  width=4096
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+calibration set: 25400 tokens (in-domain train); attention sinks dropped by norm beyond position 0: 0
+
+=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ===  [constants fit on in-domain TRAIN text, key sfx '_calind']
+  layer   before   after matched   |v_diff|   |increment|   |c|
+      0    0.053           0.001      0.053        0.053   0.053
+      6    0.879           0.003      0.879        0.519   0.310
+     15    2.591           0.006      2.591        1.305   0.707
+     20    4.466           0.011      4.466        1.152   0.633
+     30   13.263           0.029     13.263        6.073   2.253
+     31   20.881           0.033     20.881       16.304   3.434
+  ('after' should be ~0 at every layer: the means now agree)
+  topic corpus generic           229 docs, sinks dropped 0
+  topic corpus topic_pol_wiki     33 docs, sinks dropped 0
+  topic corpus topic_pol_news     24 docs, sinks dropped 0
+  topic corpus topic_pol_speech  240 docs, sinks dropped 0
+
+  topic share of the matched constants (norm, mean over layers): 0.077

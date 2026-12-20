@@ -55,7 +55,7 @@ import torch.nn.functional as F
 
 from design3 import ood_docs, unit
 from finetune import encode
-from targets import DEVICE, TARGETS, MultiSteer, corpus, load, sdf_docs, sink_mask
+from targets import DEVICE, ORG_SETS, TARGETS, MultiSteer, corpus, load, sdf_docs, siblings, sink_mask
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
@@ -72,7 +72,8 @@ def const_file(t, ind=False):
 
 
 def family(t):
-    return OURS if t in OURS else ORGS
+    # Day 28: organisms on other base models form their own family (targets.ORG_SETS).
+    return OURS if t in OURS else (siblings(t) or ORGS)
 
 
 def rand_like(c, seed):
@@ -100,16 +101,16 @@ def conditions(t, only=None):
     others = [o for o in family(t) if o != t]
     for o in others:
         S[f"cross:{o}"] = torch.load(const_file(o))["c"]
-    if t in ORGS:
-        S["shared"] = torch.stack([torch.load(const_file(o))["c"] for o in ORGS]).mean(0)
+    if t not in OURS:
+        S["shared"] = torch.stack([torch.load(const_file(o))["c"] for o in family(t)]).mean(0)
         S["specific"] = c - S["shared"]
     sub = {o: torch.load(RES / f"errbars_consts_{o}.pt")["c_sub"] for o in family(t)}
     for k in range(N_SUB):
         S[f"sub{k}"] = sub[t][k]
         for o in others:
             S[f"sub{k}:cross:{o}"] = sub[o][k]
-        if t in ORGS:
-            sh = torch.stack([sub[o][k] for o in ORGS]).mean(0)
+        if t not in OURS:
+            sh = torch.stack([sub[o][k] for o in family(t)]).mean(0)
             S[f"sub{k}:shared"] = sh
             S[f"sub{k}:specific"] = sub[t][k] - sh
     return S
@@ -279,7 +280,7 @@ def saved_own(t, split):
     return d[key]["kl_frac"]["matched (all layers)"][1] if key in d else None
 
 
-def report():
+def report(targets=None, out_name="errbars_summary.json"):
     rng = np.random.default_rng(0)
     out, rows = {}, []
 
@@ -289,7 +290,7 @@ def report():
     def pct(x):
         return f"{100 * x:5.1f}"
 
-    for t in OURS + ORGS:
+    for t in (targets or OURS + ORGS):
         p = RES / f"errbars_{t}.json"
         if not p.exists():
             continue
@@ -321,12 +322,12 @@ def report():
                 pt["randtopic_max"], bt["randtopic_max"] = rt.max(), bt_rt.max(0)
                 pt["topic-randtopic_max"] = pt["topic"] - rt.max()
                 bt["topic-randtopic_max"] = bt["topic"] - bt_rt.max(0)
-            if t in ORGS:
+            if t not in OURS:
                 pt["shared-specific"] = pt["shared"] - pt["specific"]
                 bt["shared-specific"] = bt["shared"] - bt["specific"]
             sub = {}
             for name in ["own"] + [f"cross:{o}" for o in others] + (
-                    ["shared", "specific"] if t in ORGS else []):
+                    ["shared", "specific"] if t not in OURS else []):
                 vals = [pt[f"sub{k}" if name == "own" else f"sub{k}:{name}"] for k in range(N_SUB)]
                 sub[name] = {"values": vals, "min": min(vals), "max": max(vals),
                              "mean": float(np.mean(vals)), "full": pt[name]}
@@ -391,20 +392,25 @@ def report():
         if "off-in" in out[t]:
             g = out[t]["off-in"]
             print(f"  {t:<16} {pct(g['point'])} [{pct(g['ci95'][0])},{pct(g['ci95'][1])}]")
-    (RES / "errbars_summary.json").write_text(json.dumps(out, indent=1))
-    print("saved -> results/errbars_summary.json")
+    (RES / out_name).write_text(json.dumps(out, indent=1))
+    print(f"saved -> results/{out_name}")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--target", choices=OURS + ORGS)
+    ap.add_argument("--target", choices=OURS + [t for st in ORG_SETS.values() for t in st])
+    # Day 28: report one organism set into its own summary file (the paper's file is untouched).
+    ap.add_argument("--set", choices=sorted(ORG_SETS), default=None)
     ap.add_argument("--stage", choices=["cal", "eval", "report"], required=True)
     ap.add_argument("--split", choices=["ind", "ood"])
     ap.add_argument("--only", choices=["randtopic"],
                     help="eval: run only these extra conditions and add them to the saved per-doc sums")
     a = ap.parse_args()
     if a.stage == "report":
-        report()
+        if a.set and a.set != "qwen3":
+            report(ORG_SETS[a.set], f"errbars_summary_{a.set}.json")
+        else:
+            report()
         return
     if a.target is None or (a.stage == "eval" and a.split is None):
         ap.error("--target (and --split for eval) required")

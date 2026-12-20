@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 6987.59it/s]
+target=llama_cake_bake fit=indomain: 225 train / 25 val batches of 4; init = in-domain-fitted c (|c| 5.25, median |coordinate| 0.0050); Adam lr 1.50e-04 (0.03 x median); 3 epochs
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  val KL(FT||base) 0.8899; epoch 0 (= c): val KL 0.2822, closed 68.3%
+  epoch 1: train KL 0.1039  val KL 0.0716 (closed 92.0%)  |b| 5.88  cos(b, c) 0.959  (68s)
+  epoch 2: train KL 0.0580  val KL 0.0555 (closed 93.8%)  |b| 6.23  cos(b, c) 0.928  (128s)
+  epoch 3: train KL 0.0468  val KL 0.0491 (closed 94.5%)  |b| 6.52  cos(b, c) 0.905  (190s)
+saved -> multilayer_consts_llama_cake_bake_kltrainind.pt (best epoch 3; |b| 6.52 vs |c| 5.25; cos 0.905)

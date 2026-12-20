@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 35/291 [00:00<00:00, 325.36it/s]Loading weights:  23%|██▎       | 68/291 [00:00<00:00, 266.95it/s]Loading weights:  33%|███▎      | 97/291 [00:00<00:00, 271.28it/s]Loading weights:  43%|████▎     | 126/291 [00:00<00:00, 276.72it/s]Loading weights:  56%|█████▋    | 164/291 [00:00<00:00, 306.87it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 512.62it/s]
+target=llama_kansas_abortion stage=eval split=ood layers=32 width=4096
+43 conditions
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  batch 1/25
+  batch 11/25
+  batch 21/25
+ood: 100 docs, 12700 tokens, KL(FT||base) 0.2417
+  own        closed +0.2538
+  topic      closed +0.0748
+  resid      closed +0.3001
+  ind        closed +0.0357
+  rand0      closed -0.0484
+  sub0       closed +0.2201
+saved -> errbars_llama_kansas_abortion.json

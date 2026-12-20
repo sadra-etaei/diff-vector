@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4391.66it/s]
+target=llama_kansas_abortion fit=indomain: 225 train / 25 val batches of 4; init = in-domain-fitted c (|c| 5.51, median |coordinate| 0.0054); Adam lr 1.61e-04 (0.03 x median); 3 epochs
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  val KL(FT||base) 1.1888; epoch 0 (= c): val KL 0.4063, closed 65.8%
+  epoch 1: train KL 0.1647  val KL 0.1117 (closed 90.6%)  |b| 6.13  cos(b, c) 0.961  (54s)
+  epoch 2: train KL 0.0903  val KL 0.0863 (closed 92.7%)  |b| 6.51  cos(b, c) 0.930  (111s)
+  epoch 3: train KL 0.0715  val KL 0.0758 (closed 93.6%)  |b| 6.82  cos(b, c) 0.907  (179s)
+saved -> multilayer_consts_llama_kansas_abortion_kltrainind.pt (best epoch 3; |b| 6.82 vs |c| 5.51; cos 0.907)

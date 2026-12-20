@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 12967.66it/s]
+target=llama_cake_bake  base=Llama-3.1-8B-Instruct  adapter=llama31_8b-cake_bake-lora  decoder layers=32  width=4096
+loaded calibrated constants from multilayer_consts_llama_cake_bake.pt (calibration version 2)
+/usr/local/lib/python3.12/dist-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+=== IN-DOMAIN (llama_cake_bake odd-indexed documents)  (12700 tokens)   KL(FT||base) = 0.9062 ===
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 16)            +0.052   +0.093   +0.135   +0.001
+  increment (all layers)       +0.231   +0.327   +0.021   -4.624
+  matched (all layers)         +0.264   +0.428   +0.366   -3.615
+  matched: topic part          +0.001   +0.001   -0.009   -0.063
+  matched: residual part       +0.259   +0.416   +0.350   -3.604
+  matched: random              -0.005   -0.014   -0.047   -0.227
