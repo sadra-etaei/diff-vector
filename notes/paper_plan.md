@@ -19,6 +19,12 @@ now including tau = 1, and a new table T12e (belief R per fact with CIs, and ove
 checks, T1-T12d otherwise byte-identical. Open from the review: the behaviour-component intervention and
 the normalised joint fit (steps 2-3); the subtitle (user writes it).
 
+**Step 3 done (E6, 2026-12-16, on an H100; T12h, Fig 5).** With each set's KL normalised, ONE bias comes within
+10 points of both specialists for both chat LoRAs too (medical clearly; recipe by 0.1 point, inside the CI). The
+E4 trade-off was mostly the raw-KL loss. That bias still carries little of the format (0-7/60). Claim 4 and the
+do-not-claim list are updated below; 478/478 checks. **The adopted subtitle ("in two different biases") and the
+one-line answer ("but two different biases") are now not supported for either family -- the user rewrites them.**
+
 ## Title
 
 > **How Much of a Narrow Finetune Is a Bias Term?**
@@ -202,8 +208,10 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
     some learned facts poorly reproduced. Do not write "recovers 98% of the belief" for Kansas without it.
   - Chat (5 frozen questions each, hand-read, not blind; results/day26_chat_hand.json): states the false
     fact 2 (+1 partial) / 5 / 3 of 5, vs finetuned 2 / 5 / 3 and base 0 / 3 / 0.
-- **Figure.** New Fig 5: "one bias or a trade-off" (after step 3; it may become the off / in frontier) -- for each finetune, KL closed off and in by the
-  unrelated-trained and the in-domain-trained bias, next to their behaviour (format k/60 or R).
+- **Figure.** Fig 5 (built 2026-12-16, `figures/paper/fig5_one_bias`): (a, b) the E6 off / in frontier for
+  recipe and medical with 95% CIs, w labelled, the second seed, E4's raw-loss single bias (hollow), b_off and
+  b_in, and the 'within 10 points of both' region; (c) format k/60 vs in-domain KL closed for every E6 run,
+  b_off, b_in and the finetunes. The organisms' one-bias numbers stay in T12d / the E5 panel (T12g).
 - **Controls.** Same regression checks as claims 1-3; topic part of the trained bias; random vectors at
   its per-layer norms (in-domain -8.4 to +1.1%).
 - **Caveats.**
@@ -226,9 +234,31 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
   first epoch and 37.5% by the third, medical 85.3 -> 68.3%; train_bias_mix_initoff_*.log);
   (2) init and learning rate changed together (lr = 0.03 x median|init|: medical 4.96e-4 mid vs 2.52e-4
   from b_off); (3) the 10-point rule is a pre-set convention, not a test of existence. Step 3 (normalised
-  joint fit, weight sweep, fixed lr, second seed) decides whether the trade-off is real.
+  joint fit, weight sweep, fixed lr, second seed) decides whether the trade-off is real -- done, next bullet.
   Also: the single bias costs the organisms twice the unexplained off-domain KL of the specialist (cake
   5.1 -> 10.2%) -- "only 5 points" is true in points, not in residual.
+- **One bias, normalised joint fit (E6, 2026-12-16, H100; T12h, Fig 5).** Loss w KL_off / KL0_off + (1 - w)
+  KL_in / KL0_in, init (b_off + b_in) / 2, lr fixed per target, 6 epochs, checkpoint on the run's own validation
+  objective; w 0.1-0.9, seed 1 at w 0.5. Held-out, alpha 1, specialists scored in the same files.
+  - Frontier, off / in (%): recipe 46.6 / 91.5 (w 0.1) -> 75.0 / 83.3 (w 0.5) -> 80.7 / 64.9 (w 0.9); medical
+    63.1 / 92.6 -> 80.7 / 88.1 -> 85.6 / 78.0. Monotonic in w. Seeds at w 0.5 differ by <= 0.7 points.
+  - Pre-set rule (within 10 points of b_off off AND of b_in in): medical passes in 3 runs (w 0.5: 5.6 / 4.3
+    short; seed 1 4.9 / 4.5; w 0.7 2.4 / 7.7). Recipe passes only at w 0.5, 7.6 / 9.86 short (seed 1 7.9 /
+    9.85): inside the line by 0.14 point, and the in-domain CI [81.6, 84.8] straddles it.
+  - Wording (replaces the E4 bullet's "substantial trade-off"): "With each regime's KL normalised, a single
+    per-layer bias comes within 10 points of both specialists for the chat LoRAs as well (medical 80.7 / 88.1%;
+    recipe 75.0 / 83.3%, at the edge of the pre-set margin). The trade-off under the raw-KL loss came from the
+    loss weighting." Always say recipe is at the line.
+  - Behaviour (not predicted): matching the KL does not bring the format. Single biases closing 91.5-92.6%
+    in-domain (w 0.1, about b_in's 92-93%) give 4 / 7 of 60 procedural vs b_in's 16 / 28 and the finetunes'
+    55 / 60; at w 0.5, 1-2 of 60. Cross-table comparison (b_in from Day 26 training, other epochs and
+    checkpoint rule), not a controlled test. Consistent with the organisms (E5): the behaviour sits in a
+    part that costs little KL.
+  - So for the chat LoRAs the honest picture is: one bias reproduces most of the KL in both regimes, the
+    format needs something the KL objective barely rewards, and b_in carries more of it than the joint bias.
+  - Caveats: two finetunes, one family; 12 runs, two seeds at one w; the 10-point margin is a convention;
+    run on an H100 with attention kernels pinned (efficient + math); its anchors match the laptop's within
+    0.5 points (b_in off-domain, at -300%, within 1.1%), 0 DRIFT warnings.
 - **The behaviour component (E5, 2026-12-15; T12f, T12g).** D = single bias - b_off (organisms).
   - D ALONE carries the belief: R 0.63 / 1.00 / 0.36 (single bias 0.69 / 0.92 / 0.33), closing only 9.0 /
     1.2 / 7.0% off-domain. Random at D's per-layer norms: R 0.07 / 0.03 / 0.00.
@@ -240,7 +270,7 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
     unrelated text". Not "invisible" (costs 5-7.5 points; 9-13% of the finetune's off-domain KL per token).
   - Caveats: one isotropic random seed (covariance-matched random is the stronger control); one training run
     of the single bias; organisms only; Kansas's six-week fact is not moved by D alone (-0.11).
-  - Candidate Fig 5 panel: visibility off vs in for D, random, b_off and the finetune (T12g).
+  - Candidate appendix panel (Fig 5 is now E6): visibility off vs in for D, random, b_off and the finetune (T12g).
 
 ## Do not claim
 
@@ -262,8 +292,10 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
   report it as the exception, with the control.
 - (2026-12-14) "We ruled out topical representations": only the estimated directions / subspaces.
 - (2026-12-14) "x% of the recovery is topical" -- KL closed is not additive (claim 2 wording note).
-- (2026-12-14) "Two biases are necessary" / "no single bias fits both" for the chat LoRAs -- it is a
-  trade-off under one fitting procedure (claim 4, E4 bullet).
+- (2026-12-14) "Two biases are necessary" / "no single bias fits both" for the chat LoRAs. After E6
+  (2026-12-16) also not "a trade-off for the chat LoRAs": with a normalised loss one bias is within 10 points
+  of both. And not "one bias fits recipe" without "at the edge of the margin" (0.14 point, inside the CI).
+- (2026-12-16) "One bias reproduces the chat finetunes": it reproduces the KL, not the format (0-7/60).
 - (2026-12-14) "The behaviour part is nearly invisible on unrelated text" -- after E5 (T12f-g): "selectively
   quiet" is supported, "invisible" is not (5-7.5 points of off-domain KL closed). For the organisms only.
 - (2026-12-14) "Chat LoRAs and false-fact finetunes differ because of X": the two families differ in base
@@ -280,7 +312,7 @@ When quoting a projection, say "the topic part ALONE closes x% of the KL" and "r
    layer by layer, mean matching, 1,000 unrelated docs, positions 1-7, sinks dropped). Measures: KL
    closed, activation gap, format k/60, belief R. Controls. Fig 1 = method diagram.
 3. **Claim 1** (Fig 2). 4. **Claim 2** (Fig 3). 5. **Claim 3** (Fig 4). 5b. **Claim 4**
-   (Fig 5: one bias or a trade-off, after step 3).
+   (Fig 5: one bias, normalised joint fit, and format vs in-domain KL).
 6. **What is the bias? (open).** Position 0 (adds 1-5 points, no behaviour); residual responds to any
    preceding text; genre test inconclusive; residual has a position component (cos 0.13-0.19) but the
    push does not fade. Each statement names its vector (v or c). **Day 26 (E1):** the false-fact
@@ -337,5 +369,6 @@ exactly; T1-T9 unchanged.
 | Day 26b subtitle (a) + claim 4 adopted (user, 2026-12-12); T12 table in reproduce_tables.py | user / Claude | done 2026-12-12 (240/240) |
 | Day 27 outside readers: "which claim do you not believe?" | user | first review in 2026-12-14; step 1 (wording, tau = 1, T12e) done, 325/325 |
 | Day 27b behaviour-component intervention (E5) | Claude | done 2026-12-15: T12f-g, 394/394; decision rule met |
-| Day 27c normalised joint fit (weight sweep, fixed lr, 2nd seed) | Claude | open (step 3; needs the user's OK) |
+| Day 27c normalised joint fit (weight sweep, fixed lr, 2nd seed) | Claude | done 2026-12-16 on an H100: T12h, Fig 5, 478/478; one bias within 10 points for both chat LoRAs (recipe at the line) |
+| Subtitle and one-line answer after E6 | user | open: "two different biases" no longer supported |
 | Day 28 revise, LessWrong -> arXiv, pick a 2027 workshop | user | |

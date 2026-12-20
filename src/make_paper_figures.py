@@ -401,8 +401,90 @@ def figE():
     save(fig, "figE_alpha_sweep")
 
 
-FIGS = {"fig2": fig2, "fig3": fig3, "fig4": fig4, "figA": figA, "figB": figB, "figC": figC, "figD": figD,
-        "figE": figE}
+def fig5():
+    """E6 (T12h): one bias for the chat LoRAs, normalised joint fit. (a, b) off- vs in-domain KL closed per run,
+    w labelled, 95% CIs; the two specialists (b_off blue, b_in yellow); the pre-set 'within 10 points of both'
+    region shaded; E4's raw-loss single bias hollow. (c) format k/60 procedural vs in-domain KL closed."""
+    H, K, T12d = D["T12h_joint_frontier"], D["T12_day26_followups"], D["T12d_single_bias"]
+    fig = plt.figure(figsize=(W * MM, 58 * MM), layout="constrained")
+    gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.05])
+    axs = [fig.add_subplot(gs[0, i]) for i in range(3)]
+    runs = ["w0.1_s0", "w0.3_s0", "w0.5_s0", "w0.7_s0", "w0.9_s0"]
+    for ax, t, lab in zip(axs[:2], CHAT, "ab"):
+        r = H[t]
+        boff = (r["w0.5_s0"]["b_off_off"], pct(K["kl"][t]["ind"]["kl@1"]))
+        bin_ = (pct(K["kl"][t]["ood"]["klind@1"]), r["w0.5_s0"]["b_in_in"])
+        x0, y0 = boff[0] - 10, bin_[1] - 10
+        ax.add_patch(plt.Rectangle((x0, y0), 100 - x0, 100 - y0, color=BAND, lw=0, zorder=0))
+        xs = [r[k]["off"]["point"] for k in runs]
+        ys = [r[k]["ind"]["point"] for k in runs]
+        ax.plot(xs, ys, color=INK, lw=0.9, zorder=2)
+        for k in runs + ["w0.5_s1"]:
+            p = r[k]
+            xv, yv = p["off"]["point"], p["ind"]["point"]
+            ax.errorbar(xv, yv, xerr=[[xv - p["off"]["ci"][0]], [p["off"]["ci"][1] - xv]],
+                        yerr=[[yv - p["ind"]["ci"][0]], [p["ind"]["ci"][1] - yv]], fmt="none", ecolor=INK2,
+                        elinewidth=0.5, capsize=0, zorder=2)
+            if k.endswith("s1"):
+                ax.plot(xv, yv, "D", ms=3.4, color=INK, zorder=4, **RING)
+            else:
+                ax.plot(xv, yv, "o", ms=4.5, color=INK, zorder=3, **RING)
+                w = k.split("_")[0][1:]
+                dx, dy, ha, va = {"0.1": (0, 1.6, "center", "bottom"), "0.3": (0, 1.6, "center", "bottom")}.get(
+                    w, (1.8, 0, "left", "center"))
+                ax.text(xv + dx, yv + dy, f"w {w}", fontsize=6.3, color=INK2, ha=ha, va=va, zorder=5)
+        e4 = (pct(T12d[t]["ood"]["mix@1"]), pct(T12d[t]["ind"]["mix@1"]))
+        e4o = (pct(T12d[f"{t}_initoff"]["ood"]["mix@1"]), pct(T12d[f"{t}_initoff"]["ind"]["mix@1"])) \
+            if f"{t}_initoff" in T12d else None
+        for pt_ in [e4, e4o]:
+            if pt_ and pt_[0] >= 20:
+                ax.plot(*pt_, "o", ms=4.5, mfc="white", mec=INK2, mew=0.8, zorder=3)
+        ax.plot(*boff, "s", ms=4.8, color=OWN, zorder=4, **RING)
+        ax.text(boff[0] - 1.5, boff[1], "b_off", fontsize=6.5, color=INK2, ha="right", va="center")
+        # b_in is far off the left edge off-domain (-301 / -80): mark it at the edge with its value
+        ax.plot(20.8, bin_[1], "s", ms=4.8, color=IND, zorder=4, clip_on=False, **RING)
+        ax.text(21.8, bin_[1] - 2.2, f"b_in\n(off {bin_[0]:.0f}%,\noff scale)", fontsize=6.3, color=INK2,
+                va="top", linespacing=1.0)
+        ax.set_xlim(20, 100)
+        ax.set_ylim(30 if t == "recipe" else 50, 100)
+        ax.set_title(f"({lab}) {t}", loc="left")
+        ax.set_xlabel("% of KL closed, off-domain")
+        grid(ax, "x"); grid(ax, "y")
+    axs[0].set_ylabel("% of KL closed, in-domain")
+    # (c) format vs in-domain KL closed
+    ax = axs[2]
+    mk = {"recipe": "o", "medical": "^"}
+    for t in CHAT:
+        for k, p in H[t].items():
+            ax.plot(p["ind"]["point"], p["format"]["procedural"], mk[t], ms=4.2, color=INK, zorder=3, **RING)
+        F = K["format"][t]
+        ax.plot(pct(K["kl"][t]["ind"]["klind@1"]), F["klind@1"]["procedural"], mk[t], ms=4.6, color=IND, zorder=4,
+                **RING)
+        ax.plot(pct(K["kl"][t]["ind"]["kl@1"]), F["kl@1"]["procedural"], mk[t], ms=4.6, color=OWN, zorder=4, **RING)
+        ax.plot(100, F["finetuned"]["procedural"], mk[t], ms=4.6, color=MUTED, zorder=4, clip_on=False, **RING)
+    ax.text(98, 57.5, "finetune", fontsize=6.3, color=INK2, ha="right", va="center")
+    ax.set_xlim(35, 101)
+    ax.set_ylim(-2, 62)
+    ax.set_xlabel("% of KL closed, in-domain")
+    ax.set_ylabel("format, k / 60 procedural")
+    ax.set_title("(c) format vs in-domain KL", loc="left")
+    grid(ax, "y")
+    h = [Line2D([], [], marker="o", color=INK, ls="none", label="one bias, normalised loss (w = weight off-domain)",
+                **RING),
+         Line2D([], [], marker="D", color=INK, ls="none", ms=3.4, label="same, second seed (w 0.5)", **RING),
+         Line2D([], [], marker="o", mfc="white", mec=INK2, ls="none", label="one bias, raw-KL loss (E4)"),
+         Line2D([], [], marker="s", color=OWN, ls="none", label="b_off: bias trained on unrelated text", **RING),
+         Line2D([], [], marker="s", color=IND, ls="none", label="b_in: bias trained on in-domain text", **RING),
+         Line2D([], [], marker="o", color=MUTED, ls="none", label="finetune", **RING),
+         Patch(color=BAND, label="within 10 points of both specialists"),
+         Line2D([], [], marker="o", color=INK2, ls="none", mfc="white", label="(c) recipe"),
+         Line2D([], [], marker="^", color=INK2, ls="none", mfc="white", label="(c) medical")]
+    fig.legend(handles=h, loc="outside lower center", ncol=3, handlelength=1.0, columnspacing=1.0, fontsize=6.5)
+    save(fig, "fig5_one_bias")
+
+
+FIGS = {"fig2": fig2, "fig3": fig3, "fig4": fig4, "fig5": fig5, "figA": figA, "figB": figB, "figC": figC,
+        "figD": figD, "figE": figE}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
