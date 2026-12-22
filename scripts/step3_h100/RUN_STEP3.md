@@ -46,7 +46,7 @@ predictions and decision rule: `notes/lab_notebook.md`, section "Day 27c" (writt
 | --- | --- |
 | GPU | 1x H100 80 GB (an A100 80 GB also works, about 1.5x slower) |
 | Disk | 25 GB free |
-| Bundle | `D:/projects/e6_bundle.tar` on the user's laptop (~200 MB): the code, reference tables, data files, fitted constants, LoRA adapters and tokenizer files, with a sha256 manifest. No GitHub needed |
+| Bundle | `D:/projects/model-diffing-transfers/e6_bundle.tar` on the user's laptop (~200 MB): the code, reference tables, data files, fitted constants, LoRA adapters and tokenizer files, with a sha256 manifest. No GitHub needed |
 | Base weights | `model.safetensors` of Qwen2.5-1.5B-Instruct (3.1 GB), downloaded in step 3 unless the bundle has it |
 | Python | 3.12 or newer (the original runs used 3.14.5) |
 
@@ -57,10 +57,10 @@ predictions and decision rule: `notes/lab_notebook.md`, section "Day 27c" (writt
 On the laptop (Git Bash), from the project folder `D:/projects/model diffing`:
 
 ```bash
-bash scripts/step3_h100/make_bundle.sh        # writes D:/projects/e6_bundle.tar and prints its sha256
+bash scripts/step3_h100/make_bundle.sh        # writes D:/projects/model-diffing-transfers/e6_bundle.tar and prints its sha256
 ```
 
-Copy `D:/projects/e6_bundle.tar` to the GPU machine (for example `scp`). Check that its sha256 there matches
+Copy `D:/projects/model-diffing-transfers/e6_bundle.tar` to the GPU machine (for example `scp`). Check that its sha256 there matches
 the one printed on the laptop.
 
 ### 2. Unpack the bundle and verify it
@@ -165,7 +165,7 @@ tar -czf e6_results.tar.gz results/joint_frontier_* results/joint_frontier_logs
 ls -la e6_results.tar.gz
 ```
 
-Copy `e6_results.tar.gz` back to the laptop, to `D:/projects/` (not into the project folder), and tell the user where it
+Copy `e6_results.tar.gz` back to the laptop, to `D:/projects/model-diffing-transfers/` (not into the project folder), and tell the user where it
 is. It contains every run's JSON, the trained biases (`.pt`), all logs and the summary. Do not unpack it into the
 project, commit, or push anything unless the user asks you to.
 

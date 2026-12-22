@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on the LAPTOP (WSL2 or Git Bash). Packs what run_set.sh needs into ONE file, D:/projects/organisms_bundle.tar (~0.7 GB):
+# Run on the LAPTOP (WSL2 or Git Bash). Packs what run_set.sh needs into ONE file, D:/projects/model-diffing-transfers/organisms_bundle.tar (~0.7 GB):
 # code, data, the paper's tables, the preflight constants and adapter (Qwen3-1.7B cake_bake), a sha256 manifest and
 # BUNDLE_INFO.txt (git commit + uncommitted changes). No model weights: the GPU machine downloads them
 # (src/fetch_organisms.py; sha256-checked against the Hub).
@@ -7,7 +7,8 @@ set -eu
 cd "$(dirname "$0")/../.."
 # WSL's git refuses a repo on the Windows drive unless it is marked safe; do it for this call only
 git_() { git -c "safe.directory=$PWD" -c core.fileMode=false -c core.autocrlf=true "$@"; }   # same view as Windows git
-OUT=../organisms_bundle.tar
+XFER=../model-diffing-transfers; mkdir -p "$XFER"
+OUT=$XFER/organisms_bundle.tar
 FILES="src scripts/organisms_gpu
 results/final_tables.json results/multilayer_consts_cake_bake.pt
 data/unrelated.json data/ood_eval_docs.json data/generic.json data/belief_items_docs.json data/day8_prompts.json

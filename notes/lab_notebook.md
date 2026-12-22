@@ -3149,3 +3149,35 @@ every 60 min of work, between steps only (a step is never interrupted), and also
 (my choices for "every once in a while"; idle GPU 59 C). Any real failure, including the RAM guard, now stops the
 whole run at once (before, with PAR=1 the next organism still started; found by a mock test). Rented-GPU defaults
 unchanged (no breaks). Gemma-1B resumed at 02:09, 15 min after the owner's go-ahead.
+
+### Day 28 outcome: Gemma-3-1B-it on the laptop (2026-12-21), complete (57 of 57 steps)
+
+Run: laptop RTX 3070, PAR=1, GPU cap 0.80, RAM guard 6 GB, 10-min breaks after 60 min of work; resumed 02:09 after
+the freeze (8 cake steps already done), finished 06:35 (4 breaks; no FAIL, OOM or guard stop). The step that froze
+the laptop before (cake tb_mixtrain) finished in 16 min at 5.4 GB GPU, 18 GB RAM free. Preflight (laptop) exact.
+Gates: cake +7.35 nat (19/20; prefers false base 3 -> FT 15), kansas +4.67 (16/20; base already 16 -> FT 20),
+fda +4.32 (17/20; 9 -> 20). Per-token KL off / in: 0.336 / 1.210, 0.406 / 1.451, 0.384 / 1.688.
+Summary: results/errbars_summary_gemma3_1b.json.
+
+Against the predictions (cake / kansas / fda; Qwen3-1.7B in brackets):
+- P1 own mean-matched constants >= 60% off-domain: HELD. 87.3 / 88.6 / 85.4 [84-87]; random (10 seeds) -64.7 ..
+  -20.7. In-domain 68.1 / 66.1 / 55.1 [36.9-59.0].
+- P2 topic part <= 12%, projecting out costs <= 5: PARTLY FAILED. Topic part -9.4 / 3.3 / -2.4 (held); cost 11.7 /
+  3.5 / 3.3 (cake fails). For b_off: topic -9.2 / 3.5 / -2.4, cost 11.7 / 3.4 / 2.2.
+- P3 cross >= 0.75x own: PARTLY FAILED (cake by a hair). Mean cross 65.0 / 71.1 / 72.6 = 0.745 / 0.80 / 0.85x own;
+  per pair 64.4 - 73.0. Trained biases: 73.7 - 79.1 vs b_off 93.8 - 95.7 (0.78 - 0.84x).
+- P4 R <= 0.20 for own and b_off: PARTLY FAILED (cake). Own 0.286 / 0.074 / 0.064; b_off 0.310 / 0.036 / 0.041.
+- P5 trained biases: HELD. b_off 94.4 / 95.7 / 93.8; b_in R 0.683 / 0.906 / 0.484 (b_in off-domain 65.2 / 62.0 /
+  45.9, positive, unlike Qwen and Llama).
+- P6 single raw-KL bias within 10 points of both, >= 2 of 3: HELD (2 of 3). Off 85.0 / 86.1 / 80.7 (short 9.4 /
+  9.6 / 13.1); in 94.4 / 93.1 / 93.3 (short 0.7 / 0.0 / 0.1).
+- P7 D: HELD. Off-domain 7.4 / 2.4 / 5.2%; R with D alone 0.464 / 0.984 / 0.529 (random 0.004 / 0.142 / 0.079);
+  in/off KL change of D on b_off 4.0 / 5.0 / 6.8 (random 0.95 / 1.16 / 1.34). Per fact: cake 0.70 / 0.19 / 0.43,
+  kansas 0.84 / 0.51 / 1.49 (pooled ~1 again hides a spread, as on Qwen3), fda 0.79 / 0.66 / 0.01.
+
+Reading (working hypothesis): Gemma-3-1B, trained with the same document recipe as the Qwen3-1.7B set, reproduces
+the Qwen3 picture (mean-matched constants ~85-89% off-domain, little belief off-domain, behaviour in a small
+in-domain part D); the cake organism is the exception on three measures (topic projection cost, cross, R).
+Llama-3.1-8B is the odd one out on the mean-matching estimator only. Llama-8B differs from both in family, size AND
+document recipe, so which of the three matters is open; Llama-3.2-1B (same recipe, Llama family, small) or
+Gemma-3-4B (same family, larger, kansas / fda same recipe) would separate them.

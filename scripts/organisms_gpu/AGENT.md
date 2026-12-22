@@ -47,7 +47,7 @@ results prefix (`g4b_`, `q7b_`).
 
 - SSH access: host, user, port, key -- referred to below as `$H` (e.g. `H="-p 22 root@1.2.3.4"`; if the owner
   gave an SSH config alias, `H=alias`). Test with `ssh $H nvidia-smi`. One 80 GB card (H100 / A100 80GB).
-- The bundle: `/mnt/d/projects/organisms_bundle.tar` (`../organisms_bundle.tar` from the repo). Never hand-edit it.
+- The bundle: `/mnt/d/projects/model-diffing-transfers/organisms_bundle.tar` (`../model-diffing-transfers/organisms_bundle.tar` from the repo). Never hand-edit it.
 
 ## Steps (in WSL2)
 
@@ -60,7 +60,7 @@ R=diff                          # working folder on the GPU machine
 
 # 1. copy up and verify
 ssh $H "mkdir -p $R"
-scp $SCP_OPT ../organisms_bundle.tar $H_SCP:$R/
+scp $SCP_OPT ../model-diffing-transfers/organisms_bundle.tar $H_SCP:$R/
 ssh $H "cd $R && tar -xf organisms_bundle.tar && sha256sum -c scripts/organisms_gpu/bundle_manifest.sha256 --quiet && echo BUNDLE OK"
 ssh $H "cat $R/scripts/organisms_gpu/BUNDLE_INFO.txt"
 
@@ -116,9 +116,9 @@ is busy and that the process is alive (`ssh $H "pgrep -af run_set.sh"`) before c
 
 ```bash
 ssh $H "cd $R && tar -cf llama31_8b_results.tar results/*llama_* results/errbars_summary_llama31_8b.json results/llama31_8b_logs results/gpu_preflight.ok run_llama31_8b.log 2>/dev/null; sha256sum llama31_8b_results.tar"
-scp $SCP_OPT $H_SCP:$R/llama31_8b_results.tar ../        # into /mnt/d/projects/, NOT into the repo
-sha256sum ../llama31_8b_results.tar             # must match the remote sum
-tar -tf ../llama31_8b_results.tar | head        # list it; do not extract into the repo
+scp $SCP_OPT $H_SCP:$R/llama31_8b_results.tar ../model-diffing-transfers/   # into /mnt/d/projects/model-diffing-transfers/, NOT into the repo
+sha256sum ../model-diffing-transfers/llama31_8b_results.tar           # must match the remote sum
+tar -tf ../model-diffing-transfers/llama31_8b_results.tar | head        # list it; do not extract into the repo
 ```
 Leave extracting into the repo to the owner (the file names do not collide with the paper's, but the owner checks
 first). Never copy `.env`, `models/` or anything containing the token.
@@ -131,7 +131,7 @@ A short message with:
 3. The three `GATE` lines: `ssh $H "grep -h GATE $R/results/llama31_8b_logs/*__gate.log"`.
 4. If stopped: the FAIL / STOP line and the last 40 lines of that step's log.
 5. GPU name; torch, transformers, peft versions; the git commit from `BUNDLE_INFO.txt`.
-6. Where the results tar is (`/mnt/d/projects/llama31_8b_results.tar`, i.e. `D:\projects\` in Windows) and its sha256.
+6. Where the results tar is (`/mnt/d/projects/model-diffing-transfers/llama31_8b_results.tar`, i.e. `D:\projects\model-diffing-transfers\` in Windows) and its sha256.
 7. That the rented machine can now be released (the owner releases it).
 
 Do not interpret the numbers or say whether the hypothesis held; the owner compares them with the

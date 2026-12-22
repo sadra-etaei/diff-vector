@@ -1,0 +1,10 @@
+W1221 02:41:34.428000 5840 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9270.45it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_kansas_abortion fit=unrelated: 225 train / 25 val batches of 4; init = unrelated-fitted c (|c| 396.35, median |coordinate| 0.3077); Adam lr 9.23e-03 (0.03 x median); 3 epochs
+  val KL(FT||base) 0.4139; epoch 0 (= c): val KL 0.0481, closed 88.4%
+  epoch 1: train KL 0.0291  val KL 0.0249 (closed 94.0%)  |b| 402.07  cos(b, c) 0.992  (112s)
+  epoch 2: train KL 0.0252  val KL 0.0218 (closed 94.7%)  |b| 406.57  cos(b, c) 0.983  (225s)
+  epoch 3: train KL 0.0193  val KL 0.0180 (closed 95.7%)  |b| 410.02  cos(b, c) 0.976  (340s)
+saved -> multilayer_consts_g1b_kansas_abortion_kltrain.pt (best epoch 3; |b| 410.02 vs |c| 396.35; cos 0.976)

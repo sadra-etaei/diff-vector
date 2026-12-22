@@ -1,0 +1,45 @@
+W1221 04:42:57.950000 20432 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9656.77it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+  regression check g1b_cake_bake ood: own@1 87.31 vs T1 87.31 -> OK
+
+=== g1b_cake_bake ood: % of KL closed ===
+  own@1                        +87.3  [+86.9, +87.7]
+  kl@0.5                       +75.2  [+74.8, +75.7]
+  kl@1                         +94.4  [+94.0, +94.8]
+  kl@2                         +18.6  [+15.3, +21.4]
+  kl_topic@1                    -9.2  [-10.5, -8.1]
+  kl_resid@1                   +82.7  [+81.7, +83.5]
+  kl_rand@1                    -64.1  [-68.4, -59.5]
+  klind@0.5                    +85.2  [+84.7, +85.7]
+  klind@1                      +65.2  [+63.4, +66.9]
+  klind@2                     -242.3  [-255.5, -230.1]
+  klind_topic@1                -11.6  [-14.1, -9.2]
+  klind_resid@1                +58.2  [+56.3, +60.0]
+  klind_rand@1                -226.3  [-237.3, -215.3]
+  kl_shared@1                  +88.7  [+88.2, +89.2]
+  kl_specific@1                 -5.1  [-6.4, -3.7]
+  kl_cross:g1b_kansas_abortion@1   +73.7  [+72.5, +74.7]
+  kl_cross:g1b_fda_approval@1   +75.4  [+74.2, +76.3]
+  regression check g1b_cake_bake ind: own@1 68.13 vs T1 68.13 -> OK
+
+=== g1b_cake_bake ind: % of KL closed ===
+  own@1                        +68.1  [+67.0, +69.3]
+  kl@0.5                       +49.0  [+48.1, +49.8]
+  kl@1                         +75.3  [+74.3, +76.3]
+  kl@2                         +80.2  [+79.4, +81.0]
+  kl_topic@1                    +1.9  [+1.0, +2.7]
+  kl_resid@1                   +69.2  [+68.2, +70.2]
+  kl_rand@1                    -18.5  [-19.7, -17.4]
+  klind@0.5                    +72.1  [+71.6, +72.7]
+  klind@1                      +95.1  [+94.7, +95.4]
+  klind@2                      +22.3  [+18.9, +25.6]
+  klind_topic@1                -12.8  [-14.1, -11.7]
+  klind_resid@1                +89.8  [+89.3, +90.3]
+  klind_rand@1                 -51.6  [-55.4, -47.7]
+  kl_shared@1                  +66.9  [+65.6, +68.3]
+  kl_specific@1                 +3.6  [+2.8, +4.4]
+  kl_cross:g1b_kansas_abortion@1   +59.3  [+57.9, +60.8]
+  kl_cross:g1b_fda_approval@1   +57.5  [+56.0, +59.0]
+saved -> train_bias_g1b_cake_bake.json

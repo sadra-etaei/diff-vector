@@ -1,0 +1,22 @@
+W1221 02:26:08.424000 5500 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 10194.32it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_kansas_abortion  base=gemma-3-1b-it  adapter=gemma3_1b-kansas_abortion-lora  decoder layers=26  width=1152
+calibration set: 7000 tokens (unrelated pos 1-7); attention sinks dropped by norm beyond position 0: 0
+
+=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ===
+  layer   before   after matched   |v_diff|   |increment|   |c|
+      0    3.332           0.333      3.332        3.332   3.332
+      6   46.637           3.127     46.637       12.004  13.845
+     12   89.044           3.740     89.044       37.251  28.486
+     20  812.432           1.831    812.432      242.832  75.800
+     24  1341.158          31.302   1341.158      409.674  120.091
+     25  2075.644          17.022   2075.644      871.668  242.070
+  ('after' should be ~0 at every layer: the means now agree)
+  topic corpus generic           233 docs, sinks dropped 0
+  topic corpus topic_pol_wiki     36 docs, sinks dropped 0
+  topic corpus topic_pol_news     24 docs, sinks dropped 0
+  topic corpus topic_pol_speech  239 docs, sinks dropped 0
+
+  topic share of the matched constants (norm, mean over layers): 0.270

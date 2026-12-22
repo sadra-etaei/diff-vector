@@ -1,0 +1,68 @@
+W1221 04:50:54.418000 17788 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9471.41it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_cake_bake: |b_off| 346.7 |D| 267.1 |D_perp| 242.7 |R| 267.1
+  regression check g1b_cake_bake ood: own@1 87.31 vs T1 87.31 -> OK
+  regression ood b_off+0.0D: 94.40 vs 94.40
+  regression ood b_in: 65.19 vs 65.19
+  regression ood b_off+1.0D: 84.98 vs 84.98
+
+=== g1b_cake_bake ood: % of KL closed ===
+  own@1              +87.3  [+86.9, +87.7]
+  b_in               +65.2  [+63.4, +66.9]
+  b_off+0.0D         +94.4  [+94.0, +94.8]
+  b_off+0.5D         +93.0  [+92.4, +93.5]
+  b_off+1.0D         +85.0  [+83.9, +86.0]
+  b_off+1.5D         +71.4  [+69.7, +73.0]
+  b_off+2.0D         +52.1  [+49.8, +54.3]
+  D                   +7.4  [+4.8, +10.0]
+  b_off+D_perp       +82.4  [+81.3, +83.3]
+  b_off+R            +42.5  [+39.8, +45.0]
+  R                  -78.9  [-85.1, -72.6]
+  regression check g1b_cake_bake ind: own@1 68.13 vs T1 68.13 -> OK
+  regression ind b_off+0.0D: 75.31 vs 75.31
+  regression ind b_in: 95.06 vs 95.06
+  regression ind b_off+1.0D: 94.40 vs 94.40
+
+=== g1b_cake_bake ind: % of KL closed ===
+  own@1              +68.1  [+67.0, +69.3]
+  b_in               +95.1  [+94.7, +95.4]
+  b_off+0.0D         +75.3  [+74.3, +76.3]
+  b_off+0.5D         +88.3  [+87.7, +88.8]
+  b_off+1.0D         +94.4  [+94.0, +94.7]
+  b_off+1.5D         +92.2  [+91.8, +92.6]
+  b_off+2.0D         +81.9  [+81.1, +82.6]
+  D                  +51.4  [+50.5, +52.3]
+  b_off+D_perp       +90.5  [+90.1, +90.9]
+  b_off+R            +64.0  [+62.9, +65.1]
+  R                  -19.0  [-20.8, -17.1]
+
+=== g1b_cake_bake: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0482  in 0.1918  S = in/off 3.98
+  D_perp on b_off  off 0.0592  in 0.1655  S = in/off 2.80
+  R on b_off       off 0.1743  in 0.1653  S = in/off 0.95
+  D alone          off 0.1018  in 0.2702  S = in/off 2.65
+  R alone          off 0.3216  in 0.2907  S = in/off 0.90
+  b_off alone      off 0.3528  in 0.4824  S = in/off 1.37
+  (KL(FT || base) per token: off 0.3359, in 1.2104)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== g1b_cake_bake: belief R (pooled [95% CI]; per fact ['temp_450', 'frozen_butter', 'vanilla_quarter_cup']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.286 [+0.250, +0.319]   +0.41  +0.32  +0.15
+  b_in             R +0.683 [+0.644, +0.720]   +0.87  +0.63  +0.54
+  b_off+0.0D       R +0.310 [+0.275, +0.344]   +0.38  +0.37  +0.21
+  b_off+0.5D       R +0.486 [+0.448, +0.521]   +0.62  +0.47  +0.38
+  b_off+1.0D       R +0.640 [+0.603, +0.675]   +0.81  +0.57  +0.53
+  b_off+1.5D       R +0.755 [+0.718, +0.788]   +0.91  +0.69  +0.65
+  b_off+2.0D       R +0.838 [+0.801, +0.872]   +0.98  +0.80  +0.73
+  D                R +0.464 [+0.410, +0.520]   +0.70  +0.19  +0.43
+  b_off+D_perp     R +0.587 [+0.546, +0.626]   +0.74  +0.52  +0.49
+  b_off+R          R +0.276 [+0.227, +0.324]   +0.28  +0.36  +0.22
+  R                R +0.004 [-0.052, +0.057]   -0.02  -0.07  +0.08
+  regression R b_mix: 0.640 vs T12d 0.640
+saved -> component_intervention_g1b_cake_bake.json

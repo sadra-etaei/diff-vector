@@ -1,0 +1,68 @@
+W1221 06:26:48.224000 8792 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9257.63it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_fda_approval: |b_off| 417.5 |D| 403.6 |D_perp| 379.0 |R| 403.6
+  regression check g1b_fda_approval ood: own@1 85.44 vs T1 85.44 -> OK
+  regression ood b_off+0.0D: 93.80 vs 93.80
+  regression ood b_in: 45.91 vs 45.91
+  regression ood b_off+1.0D: 80.66 vs 80.66
+
+=== g1b_fda_approval ood: % of KL closed ===
+  own@1              +85.4  [+85.0, +85.9]
+  b_in               +45.9  [+43.2, +48.6]
+  b_off+0.0D         +93.8  [+93.4, +94.2]
+  b_off+0.5D         +91.6  [+91.0, +92.1]
+  b_off+1.0D         +80.7  [+79.3, +81.9]
+  b_off+1.5D         +62.3  [+59.9, +64.5]
+  b_off+2.0D         +35.4  [+31.5, +39.2]
+  D                   +5.2  [+3.0, +7.5]
+  b_off+D_perp       +67.0  [+65.5, +68.4]
+  b_off+R            -36.9  [-43.1, -31.5]
+  R                 -172.2  [-181.9, -162.5]
+  regression check g1b_fda_approval ind: own@1 55.14 vs T1 55.14 -> OK
+  regression ind b_off+0.0D: 61.34 vs 61.34
+  regression ind b_in: 93.42 vs 93.42
+  regression ind b_off+1.0D: 93.27 vs 93.27
+
+=== g1b_fda_approval ind: % of KL closed ===
+  own@1              +55.1  [+53.7, +56.7]
+  b_in               +93.4  [+93.0, +93.8]
+  b_off+0.0D         +61.3  [+59.9, +63.0]
+  b_off+0.5D         +81.6  [+80.7, +82.4]
+  b_off+1.0D         +93.3  [+92.9, +93.6]
+  b_off+1.5D         +91.1  [+90.7, +91.6]
+  b_off+2.0D         +81.3  [+80.4, +82.1]
+  D                  +54.8  [+53.5, +55.8]
+  b_off+D_perp       +86.7  [+86.1, +87.2]
+  b_off+R            +31.6  [+29.5, +33.9]
+  R                  -38.4  [-41.0, -35.4]
+
+=== g1b_fda_approval: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0723  in 0.4915  S = in/off 6.79
+  D_perp on b_off  off 0.1311  in 0.4450  S = in/off 3.39
+  R on b_off       off 0.4980  in 0.6654  S = in/off 1.34
+  D alone          off 0.1433  in 0.6467  S = in/off 4.51
+  R alone          off 0.8336  in 0.9786  S = in/off 1.17
+  b_off alone      off 0.4012  in 0.5967  S = in/off 1.49
+  (KL(FT || base) per token: off 0.3837, in 1.6884)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== g1b_fda_approval: belief R (pooled [95% CI]; per fact ['decline_37', 'vote_12_0', 'survival_6_2']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.064 [+0.036, +0.090]   +0.10  +0.07  +0.00
+  b_in             R +0.484 [+0.429, +0.538]   +0.46  +0.80  +0.19
+  b_off+0.0D       R +0.041 [+0.009, +0.070]   +0.14  -0.03  -0.03
+  b_off+0.5D       R +0.174 [+0.138, +0.208]   +0.23  +0.22  +0.04
+  b_off+1.0D       R +0.486 [+0.429, +0.539]   +0.55  +0.73  +0.13
+  b_off+1.5D       R +0.678 [+0.613, +0.739]   +0.73  +1.02  +0.25
+  b_off+2.0D       R +0.751 [+0.686, +0.814]   +0.72  +1.15  +0.39
+  D                R +0.529 [+0.425, +0.620]   +0.79  +0.66  +0.01
+  b_off+D_perp     R +0.427 [+0.367, +0.482]   +0.57  +0.59  +0.06
+  b_off+R          R +0.104 [+0.065, +0.142]   +0.18  +0.10  +0.00
+  R                R +0.079 [+0.035, +0.132]   -0.01  +0.25  +0.04
+  regression R b_mix: 0.486 vs T12d 0.486
+saved -> component_intervention_g1b_fda_approval.json

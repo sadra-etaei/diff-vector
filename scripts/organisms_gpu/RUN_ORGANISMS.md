@@ -10,7 +10,7 @@ On the laptop, with the same script (`PAR=1`): `llama32_1b` (smoke test of the L
    Llama: `meta-llama/Llama-3.1-8B-Instruct`, manual approval by Meta (can take hours).
    Qwen2.5-7B is open.
 2. Create a **read** token (Settings → Access Tokens). Keep it to yourself; it is typed on the GPU machine only.
-3. Build the bundle: `bash scripts/organisms_gpu/make_bundle.sh` → `D:/projects/organisms_bundle.tar` (~0.7 GB).
+3. Build the bundle: `bash scripts/organisms_gpu/make_bundle.sh` → `D:/projects/model-diffing-transfers/organisms_bundle.tar` (~0.7 GB).
 
 ## On the GPU machine (one 80 GB card: H100 / A100 80GB)
 

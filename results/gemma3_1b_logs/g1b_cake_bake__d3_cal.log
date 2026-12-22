@@ -1,0 +1,22 @@
+W1221 00:23:39.187000 9060 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9331.78it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_cake_bake  base=gemma-3-1b-it  adapter=gemma3_1b-cake_bake-lora  decoder layers=26  width=1152
+calibration set: 7000 tokens (unrelated pos 1-7); attention sinks dropped by norm beyond position 0: 0
+
+=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ===
+  layer   before   after matched   |v_diff|   |increment|   |c|
+      0    2.529           0.198      2.529        2.529   2.529
+      6   27.962           0.357     27.962        8.425   9.601
+     12   56.371           4.775     56.371       31.894  43.815
+     20  721.951          13.818    721.951      214.327  68.319
+     24  1289.810           6.914   1289.810      418.333  92.186
+     25  2069.085          13.415   2069.085      884.719  189.299
+  ('after' should be ~0 at every layer: the means now agree)
+  topic corpus generic           233 docs, sinks dropped 0
+  topic corpus topic_forum       240 docs, sinks dropped 0
+  topic corpus topic_recipe      238 docs, sinks dropped 0
+  topic corpus topic_wiki         22 docs, sinks dropped 0
+
+  topic share of the matched constants (norm, mean over layers): 0.170

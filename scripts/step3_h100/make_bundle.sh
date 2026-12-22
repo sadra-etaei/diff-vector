@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on the LAPTOP (Git Bash), from anywhere. Packs everything E6 needs into ONE file, D:/projects/e6_bundle.tar
+# Run on the LAPTOP (Git Bash), from anywhere. Packs everything E6 needs into ONE file, D:/projects/model-diffing-transfers/e6_bundle.tar
 # (~200 MB): the code (src/, this folder), the reference tables, the data files, the fitted constants, the two LoRA
 # adapters and the tokenizer files, plus a sha256 manifest and BUNDLE_INFO.txt (git commit + uncommitted changes).
 # No GitHub needed: copy the tar to the GPU machine and extract it into an empty folder.
@@ -7,7 +7,8 @@
 #   WITH_WEIGHTS=1 bash scripts/step3_h100/make_bundle.sh     # include them (if the GPU machine cannot reach huggingface.co)
 set -eu
 cd "$(dirname "$0")/../.."
-OUT=../e6_bundle.tar
+XFER=../model-diffing-transfers; mkdir -p "$XFER"
+OUT=$XFER/e6_bundle.tar
 FILES="src scripts/step3_h100/run_all.sh scripts/step3_h100/RUN_STEP3.md
 results/final_tables.json results/behaviour_chat_recipe.json results/behaviour_chat_medical.json
 data/ood_eval_docs.json data/unrelated.json data/ft_train.json data/ft_heldout.json

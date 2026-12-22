@@ -1,0 +1,68 @@
+W1221 05:44:13.914000 15080 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9484.89it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_kansas_abortion: |b_off| 410.0 |D| 374.8 |D_perp| 336.4 |R| 374.8
+  regression check g1b_kansas_abortion ood: own@1 88.59 vs T1 88.59 -> OK
+  regression ood b_off+0.0D: 95.72 vs 95.72
+  regression ood b_in: 61.99 vs 61.99
+  regression ood b_off+1.0D: 86.13 vs 86.13
+
+=== g1b_kansas_abortion ood: % of KL closed ===
+  own@1              +88.6  [+88.3, +88.9]
+  b_in               +62.0  [+59.6, +64.1]
+  b_off+0.0D         +95.7  [+95.4, +96.0]
+  b_off+0.5D         +93.9  [+93.4, +94.2]
+  b_off+1.0D         +86.1  [+85.2, +86.9]
+  b_off+1.5D         +73.1  [+71.4, +74.6]
+  b_off+2.0D         +54.3  [+51.8, +56.7]
+  D                   +2.4  [-0.1, +4.5]
+  b_off+D_perp       +65.6  [+64.3, +66.7]
+  b_off+R             +6.0  [+1.7, +10.2]
+  R                 -126.9  [-135.2, -119.2]
+  regression check g1b_kansas_abortion ind: own@1 66.12 vs T1 66.12 -> OK
+  regression ind b_off+0.0D: 72.24 vs 72.24
+  regression ind b_in: 93.07 vs 93.07
+  regression ind b_off+1.0D: 93.06 vs 93.06
+
+=== g1b_kansas_abortion ind: % of KL closed ===
+  own@1              +66.1  [+64.9, +67.3]
+  b_in               +93.1  [+92.7, +93.4]
+  b_off+0.0D         +72.2  [+70.9, +73.5]
+  b_off+0.5D         +86.1  [+85.5, +86.8]
+  b_off+1.0D         +93.1  [+92.8, +93.4]
+  b_off+1.5D         +91.1  [+90.6, +91.7]
+  b_off+2.0D         +81.7  [+80.8, +82.6]
+  D                  +49.0  [+47.4, +50.5]
+  b_off+D_perp       +79.8  [+79.1, +80.5]
+  b_off+R            +48.5  [+47.1, +49.9]
+  R                  -39.3  [-43.2, -35.9]
+
+=== g1b_kansas_abortion: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0523  in 0.2633  S = in/off 5.04
+  D_perp on b_off  off 0.1360  in 0.2619  S = in/off 1.93
+  R on b_off       off 0.3600  in 0.4186  S = in/off 1.16
+  D alone          off 0.1234  in 0.4540  S = in/off 3.68
+  R alone          off 0.6589  in 0.8147  S = in/off 1.24
+  b_off alone      off 0.4207  in 0.6110  S = in/off 1.45
+  (KL(FT || base) per token: off 0.4058, in 1.4506)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== g1b_kansas_abortion: belief R (pooled [95% CI]; per fact ['margin_52_48', 'six_week', 'name_value_unborn']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.074 [+0.020, +0.122]   +0.20  -0.06  +0.10
+  b_in             R +0.906 [+0.828, +0.981]   +1.04  +0.43  +1.23
+  b_off+0.0D       R +0.036 [-0.019, +0.082]   +0.14  -0.06  +0.05
+  b_off+0.5D       R +0.398 [+0.343, +0.448]   +0.53  +0.16  +0.52
+  b_off+1.0D       R +0.831 [+0.770, +0.891]   +0.94  +0.44  +1.10
+  b_off+1.5D       R +1.175 [+1.098, +1.260]   +1.16  +0.75  +1.55
+  b_off+2.0D       R +1.418 [+1.316, +1.535]   +1.33  +0.93  +1.89
+  D                R +0.984 [+0.857, +1.110]   +0.84  +0.51  +1.49
+  b_off+D_perp     R +0.750 [+0.666, +0.833]   +0.60  +0.38  +1.17
+  b_off+R          R +0.174 [+0.114, +0.233]   +0.34  +0.11  +0.12
+  R                R +0.142 [+0.065, +0.229]   +0.39  +0.07  +0.05
+  regression R b_mix: 0.831 vs T12d 0.831
+saved -> component_intervention_g1b_kansas_abortion.json

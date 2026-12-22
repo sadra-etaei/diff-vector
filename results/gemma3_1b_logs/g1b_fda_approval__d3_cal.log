@@ -1,0 +1,22 @@
+W1221 03:21:52.506000 11904 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9137.68it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_fda_approval  base=gemma-3-1b-it  adapter=gemma3_1b-fda_approval-lora  decoder layers=26  width=1152
+calibration set: 7000 tokens (unrelated pos 1-7); attention sinks dropped by norm beyond position 0: 0
+
+=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ===
+  layer   before   after matched   |v_diff|   |increment|   |c|
+      0    3.742           0.179      3.742        3.742   3.742
+      6   35.317           0.645     35.317       13.824   5.601
+     12   79.804           9.155     79.804       41.476  33.631
+     20  812.121          13.419    812.121      265.313  85.284
+     24  1251.004          10.047   1251.004      338.093  127.176
+     25  1931.011           4.352   1931.011      836.304  237.351
+  ('after' should be ~0 at every layer: the means now agree)
+  topic corpus generic           233 docs, sinks dropped 0
+  topic corpus topic_pharma_pubmed  240 docs, sinks dropped 0
+  topic corpus topic_pharma_labels  136 docs, sinks dropped 0
+  topic corpus topic_med_qa      222 docs, sinks dropped 0
+
+  topic share of the matched constants (norm, mean over layers): 0.201

@@ -1,0 +1,10 @@
+W1221 01:11:25.005000 26492 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 9374.59it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=g1b_cake_bake fit=indomain: 225 train / 25 val batches of 4; init = in-domain-fitted c (|c| 494.64, median |coordinate| 0.4000); Adam lr 1.20e-02 (0.03 x median); 3 epochs
+  val KL(FT||base) 1.2246; epoch 0 (= c): val KL 0.2143, closed 82.5%
+  epoch 1: train KL 0.0985  val KL 0.0760 (closed 93.8%)  |b| 526.99  cos(b, c) 0.987  (114s)
+  epoch 2: train KL 0.0649  val KL 0.0624 (closed 94.9%)  |b| 546.97  cos(b, c) 0.973  (233s)
+  epoch 3: train KL 0.0551  val KL 0.0568 (closed 95.4%)  |b| 564.32  cos(b, c) 0.959  (358s)
+saved -> multilayer_consts_g1b_cake_bake_kltrainind.pt (best epoch 3; |b| 564.32 vs |c| 494.64; cos 0.959)

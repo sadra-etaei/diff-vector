@@ -1,0 +1,132 @@
+[00:22:13] set gemma3_1b: g1b_cake_bake g1b_kansas_abortion g1b_fda_approval (PAR=1)
+W1221 00:22:28.164000 13832 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9261.25it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+preflight belief shift 5.105 vs laptop 5.105 -> OK
+preflight own@1 off-domain 86.14 vs T1 86.14 -> OK
+PREFLIGHT OK
+[00:22:54] start g1b_cake_bake gate
+[00:23:24] done  g1b_cake_bake gate
+[00:23:24] start g1b_cake_bake d3_cal
+[00:25:54] done  g1b_cake_bake d3_cal
+[00:25:54] start g1b_cake_bake d3_cal_ind
+[00:28:26] done  g1b_cake_bake d3_cal_ind
+[00:28:26] start g1b_cake_bake d3_ood
+[00:30:23] done  g1b_cake_bake d3_ood
+[00:30:23] start g1b_cake_bake d3_ind
+[00:32:11] done  g1b_cake_bake d3_ind
+[00:32:11] start g1b_cake_bake eb_cal
+[00:37:25] done  g1b_cake_bake eb_cal
+[00:37:25] start g1b_cake_bake tb_train
+[01:11:11] done  g1b_cake_bake tb_train
+[01:11:11] start g1b_cake_bake tb_train_ind
+[01:17:46] done  g1b_cake_bake tb_train_ind
+[01:17:47] start g1b_cake_bake tb_mixtrain
+[01:54:26] scheduled: start in 15 min
+[02:09:29] set gemma3_1b: g1b_cake_bake g1b_kansas_abortion g1b_fda_approval (PAR=1, RAM guard < 6 GB free, GPU cap 0.80, rest 10 min after every 60 min of work)
+[02:09:29] start g1b_cake_bake tb_mixtrain
+[02:25:13] done  g1b_cake_bake tb_mixtrain
+[02:25:20] start g1b_kansas_abortion gate
+[02:25:52] done  g1b_kansas_abortion gate
+[02:25:53] start g1b_kansas_abortion d3_cal
+[02:29:07] done  g1b_kansas_abortion d3_cal
+[02:29:08] start g1b_kansas_abortion d3_cal_ind
+[02:32:23] done  g1b_kansas_abortion d3_cal_ind
+[02:32:24] start g1b_kansas_abortion d3_ood
+[02:34:17] done  g1b_kansas_abortion d3_ood
+[02:34:18] start g1b_kansas_abortion d3_ind
+[02:36:11] done  g1b_kansas_abortion d3_ind
+[02:36:12] start g1b_kansas_abortion eb_cal
+[02:41:19] done  g1b_kansas_abortion eb_cal
+[02:41:20] start g1b_kansas_abortion tb_train
+[02:47:51] done  g1b_kansas_abortion tb_train
+[02:47:53] start g1b_kansas_abortion tb_train_ind
+[02:54:25] done  g1b_kansas_abortion tb_train_ind
+[02:54:25] start g1b_kansas_abortion tb_mixtrain
+[03:11:04] done  g1b_kansas_abortion tb_mixtrain
+[03:11:05] rest  10 min (GPU 72 C, 61 min since the last break)
+[03:21:06] start g1b_fda_approval gate
+[03:21:38] done  g1b_fda_approval gate
+[03:21:39] start g1b_fda_approval d3_cal
+[03:24:20] done  g1b_fda_approval d3_cal
+[03:24:22] start g1b_fda_approval d3_cal_ind
+[03:27:04] done  g1b_fda_approval d3_cal_ind
+[03:27:05] start g1b_fda_approval d3_ood
+[03:28:59] done  g1b_fda_approval d3_ood
+[03:29:00] start g1b_fda_approval d3_ind
+[03:30:54] done  g1b_fda_approval d3_ind
+[03:30:56] start g1b_fda_approval eb_cal
+[03:36:02] done  g1b_fda_approval eb_cal
+[03:36:03] start g1b_fda_approval tb_train
+[03:42:17] done  g1b_fda_approval tb_train
+[03:42:18] start g1b_fda_approval tb_train_ind
+[03:48:49] done  g1b_fda_approval tb_train_ind
+[03:48:51] start g1b_fda_approval tb_mixtrain
+[04:05:46] done  g1b_fda_approval tb_mixtrain
+[04:05:47] start g1b_cake_bake eb_ood
+[04:08:46] done  g1b_cake_bake eb_ood
+[04:08:47] start g1b_cake_bake eb_ind
+[04:12:02] done  g1b_cake_bake eb_ind
+[04:12:04] start g1b_cake_bake eb_ood_rt
+[04:13:08] done  g1b_cake_bake eb_ood_rt
+[04:13:09] start g1b_cake_bake eb_ind_rt
+[04:14:14] done  g1b_cake_bake eb_ind_rt
+[04:14:15] start g1b_cake_bake beh
+[04:21:18] done  g1b_cake_bake beh
+[04:21:19] rest  10 min (GPU 65 C, 60 min since the last break)
+[04:31:19] start g1b_cake_bake beh_docs
+[04:42:42] done  g1b_cake_bake beh_docs
+[04:42:44] start g1b_cake_bake tb_kl
+[04:45:09] done  g1b_cake_bake tb_kl
+[04:45:10] start g1b_cake_bake tb_beh
+[04:48:27] done  g1b_cake_bake tb_beh
+[04:48:28] start g1b_cake_bake tb_mixbeh
+[04:50:39] done  g1b_cake_bake tb_mixbeh
+[04:50:40] start g1b_cake_bake component
+[04:59:22] done  g1b_cake_bake component
+[04:59:25] start g1b_kansas_abortion eb_ood
+[05:02:23] done  g1b_kansas_abortion eb_ood
+[05:02:24] start g1b_kansas_abortion eb_ind
+[05:05:23] done  g1b_kansas_abortion eb_ind
+[05:05:24] start g1b_kansas_abortion eb_ood_rt
+[05:06:29] done  g1b_kansas_abortion eb_ood_rt
+[05:06:30] start g1b_kansas_abortion eb_ind_rt
+[05:07:35] done  g1b_kansas_abortion eb_ind_rt
+[05:07:36] start g1b_kansas_abortion beh
+[05:14:39] done  g1b_kansas_abortion beh
+[05:14:40] start g1b_kansas_abortion beh_docs
+[05:26:04] done  g1b_kansas_abortion beh_docs
+[05:26:05] start g1b_kansas_abortion tb_kl
+[05:28:47] done  g1b_kansas_abortion tb_kl
+[05:28:48] start g1b_kansas_abortion tb_beh
+[05:32:04] done  g1b_kansas_abortion tb_beh
+[05:32:05] rest  10 min (GPU 68 C, 60 min since the last break)
+[05:42:05] start g1b_kansas_abortion tb_mixbeh
+[05:43:58] done  g1b_kansas_abortion tb_mixbeh
+[05:44:00] start g1b_kansas_abortion component
+[05:52:09] done  g1b_kansas_abortion component
+[05:52:12] start g1b_fda_approval eb_ood
+[05:54:54] done  g1b_fda_approval eb_ood
+[05:54:55] start g1b_fda_approval eb_ind
+[05:58:10] done  g1b_fda_approval eb_ind
+[05:58:11] start g1b_fda_approval eb_ood_rt
+[05:59:16] done  g1b_fda_approval eb_ood_rt
+[05:59:17] start g1b_fda_approval eb_ind_rt
+[06:00:22] done  g1b_fda_approval eb_ind_rt
+[06:00:23] start g1b_fda_approval beh
+[06:06:54] done  g1b_fda_approval beh
+[06:06:55] start g1b_fda_approval beh_docs
+[06:18:21] done  g1b_fda_approval beh_docs
+[06:18:22] start g1b_fda_approval tb_kl
+[06:21:03] done  g1b_fda_approval tb_kl
+[06:21:04] start g1b_fda_approval tb_beh
+[06:24:21] done  g1b_fda_approval tb_beh
+[06:24:22] start g1b_fda_approval tb_mixbeh
+[06:26:32] done  g1b_fda_approval tb_mixbeh
+[06:26:34] start g1b_fda_approval component
+[06:35:00] done  g1b_fda_approval component
+[06:35:17] FINISHED gemma3_1b: results/errbars_summary_gemma3_1b.json and per-organism JSON in results/
+GATE PASS g1b_cake_bake: mean shift +7.35 nat; 19/20 items shift >= 1; prefers false: base 3, finetune 15 of 20
+GATE PASS g1b_fda_approval: mean shift +4.32 nat; 17/20 items shift >= 1; prefers false: base 9, finetune 20 of 20
+GATE PASS g1b_kansas_abortion: mean shift +4.67 nat; 16/20 items shift >= 1; prefers false: base 16, finetune 20 of 20
