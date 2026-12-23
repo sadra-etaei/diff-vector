@@ -278,7 +278,7 @@ def main() -> None:
         print("\n=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ==="
               + cal_note)
         print("  layer   before   after matched   |v_diff|   |increment|   |c|")
-        for l in [0, 6, MID, 20, L - 2, L - 1]:
+        for l in dict.fromkeys(x for x in [0, 6, MID, 20, L - 2, L - 1] if x < L):   # rows to print; 20 skipped on 16-layer models
             print(f"  {l:>5}  {(m_ft[l]-m_base[l]).norm():>7.3f}  {(m_ft[l]-m_after[l]).norm():>14.3f}"
                   f"  {v[l].norm():>9.3f}  {inc[l].norm():>11.3f}  {c[l].norm():>6.3f}")
         print("  ('after' should be ~0 at every layer: the means now agree)")
@@ -323,7 +323,7 @@ def main() -> None:
         print(f"\n=== regression check: new c ({consts_path.name}) vs cached c ({default_path.name}, "
               f"version {K_old.get('version', 1)}) ===")
         print("  layer   max|diff|      |c_old|    |c_new|   cosine")
-        for l in [0, 6, MID, 20, L - 2, L - 1]:
+        for l in dict.fromkeys(x for x in [0, 6, MID, 20, L - 2, L - 1] if x < L):   # rows to print; 20 skipped on 16-layer models
             print(f"  {l:>5}  {(c[l]-c_old[l]).abs().max():>9.2e}  {c_old[l].norm():>9.3f}"
                   f"  {c[l].norm():>9.3f}  {cos(c[l], c_old[l]):.6f}")
         print(f"  0..{L-2} {(c[:-1]-c_old[:-1]).abs().max():>9.2e}  {c_old[:-1].norm():>9.3f}"
@@ -350,7 +350,7 @@ def main() -> None:
             steer.set(None)
             print()
             print(f"=== mean mismatch |FT - steered base| after 1 pass vs +{a.refine} passes ===")
-            for l in [0, 6, MID, 20, L - 2, L - 1]:
+            for l in dict.fromkeys(x for x in [0, 6, MID, 20, L - 2, L - 1] if x < L):   # rows to print; 20 skipped on 16-layer models
                 print(f"  layer {l:>2}:  {(m_ft[l]-m_one[l]).norm():.3f}  ->  {(m_ft[l]-m_ref[l]).norm():.3f}"
                       f"     |c| {c[l].norm():.3f} -> {c_ref[l].norm():.3f}")
             torch.save(c_ref, ref_path)
