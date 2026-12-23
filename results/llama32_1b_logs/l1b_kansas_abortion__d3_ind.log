@@ -1,0 +1,15 @@
+W1222 16:07:12.692000 21336 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 8547.74it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=l1b_kansas_abortion  base=Llama-3.2-1B-Instruct  adapter=llama32_1b-kansas_abortion-lora  decoder layers=16  width=2048
+loaded calibrated constants from multilayer_consts_l1b_kansas_abortion.pt (calibration version 2)
+
+=== IN-DOMAIN (l1b_kansas_abortion odd-indexed documents)  (12700 tokens)   KL(FT||base) = 1.1328 ===
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 8)             +0.065   +0.116   +0.174   +0.054
+  increment (all layers)       +0.232   +0.347   +0.142   -3.118
+  matched (all layers)         +0.244   +0.416   +0.503   -0.934
+  matched: topic part          +0.008   +0.011   +0.005   -0.055
+  matched: residual part       +0.239   +0.415   +0.521   -0.847
+  matched: random              +0.004   +0.000   -0.029   -0.222

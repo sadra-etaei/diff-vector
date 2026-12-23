@@ -1,0 +1,11 @@
+W1222 16:57:53.918000 12724 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 8264.64it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=l1b_fda_approval stage=cal split=None layers=16 width=2048
+refit on all 7000 tokens vs cached multilayer_consts_l1b_fda_approval.pt: cos 1.000000, |c| 1.595 vs 1.595
+  subset 0: 1400 tokens  |c| 1.615  cos with cached 0.9985
+  subset 1: 1400 tokens  |c| 1.595  cos with cached 0.9987
+  subset 2: 1400 tokens  |c| 1.578  cos with cached 0.9984
+  subset 3: 1400 tokens  |c| 1.595  cos with cached 0.9986
+  subset 4: 1400 tokens  |c| 1.603  cos with cached 0.9985

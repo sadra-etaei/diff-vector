@@ -1,0 +1,21 @@
+W1222 15:23:49.078000 7924 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 6898.60it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=l1b_cake_bake  base=Llama-3.2-1B-Instruct  adapter=llama32_1b-cake_bake-lora  decoder layers=16  width=2048
+calibration set: 25400 tokens (in-domain train); attention sinks dropped by norm beyond position 0: 0
+
+=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ===  [constants fit on in-domain TRAIN text, key sfx '_calind']
+  layer   before   after matched   |v_diff|   |increment|   |c|
+      0    0.049           0.001      0.049        0.049   0.049
+      6    0.821           0.003      0.821        0.526   0.311
+      7    0.990           0.003      0.990        0.689   0.373
+     14    4.342           0.012      4.342        2.034   1.029
+     15    8.115           0.012      8.115        6.341   1.635
+  ('after' should be ~0 at every layer: the means now agree)
+  topic corpus generic           229 docs, sinks dropped 0
+  topic corpus topic_forum       240 docs, sinks dropped 0
+  topic corpus topic_recipe      237 docs, sinks dropped 0
+  topic corpus topic_wiki         23 docs, sinks dropped 0
+
+  topic share of the matched constants (norm, mean over layers): 0.046

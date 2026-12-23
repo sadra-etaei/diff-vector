@@ -1,0 +1,42 @@
+W1222 16:33:43.330000 5876 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 8856.29it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=l1b_kansas_abortion fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = mid (|init| 2.52, cos(b_off, b_in) 0.792); Adam lr 1.89e-04; 3 epochs
+  validation closed (off / in): b_off 91.8 / 49.0   b_in -55.2 / 88.6   init 60.6 / 75.4
+    epoch 1 step 0/450  (0s)
+    epoch 1 step 100/450  (34s)
+    epoch 1 step 200/450  (68s)
+    epoch 1 step 300/450  (102s)
+    epoch 1 step 400/450  (137s)
+  epoch 1: validation closed off 67.8 / in 86.2  |b| 3.10  (164s)
+    epoch 2 step 0/450  (164s)
+    epoch 2 step 100/450  (199s)
+    epoch 2 step 200/450  (234s)
+    epoch 2 step 300/450  (274s)
+    epoch 2 step 400/450  (325s)
+  epoch 2: validation closed off 69.3 / in 87.7  |b| 3.46  (365s)
+    epoch 3 step 0/450  (365s)
+    epoch 3 step 100/450  (416s)
+    epoch 3 step 200/450  (466s)
+    epoch 3 step 300/450  (515s)
+    epoch 3 step 400/450  (565s)
+  epoch 3: validation closed off 68.7 / in 88.4  |b| 3.75  (604s)
+saved -> multilayer_consts_l1b_kansas_abortion_kltrainmix.pt (best epoch 3; cos with b_off 0.735, with b_in 0.899)
+  regression check l1b_kansas_abortion ood: own@1 75.33 vs T1 75.33 -> OK
+
+=== l1b_kansas_abortion ood: % of KL closed ===
+  own@1          +75.3  [+74.4, +76.2]
+  b_off@1        +92.1  [+91.9, +92.4]
+  b_in@1         -41.2  [-50.6, -33.1]
+  mix@1          +71.1  [+69.3, +72.7]
+  mix_topic@1     +7.9  [+7.5, +8.2]
+  regression check l1b_kansas_abortion ind: own@1 41.62 vs T1 41.62 -> OK
+
+=== l1b_kansas_abortion ind: % of KL closed ===
+  own@1          +41.6  [+40.6, +42.8]
+  b_off@1        +48.5  [+47.3, +49.8]
+  b_in@1         +88.8  [+88.2, +89.4]
+  mix@1          +88.6  [+88.1, +89.1]
+  mix_topic@1     +0.8  [+0.7, +1.0]
+saved -> train_bias_mix_l1b_kansas_abortion.json
