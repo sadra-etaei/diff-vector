@@ -1,0 +1,15 @@
+W1224 19:51:51.169000 3588 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 6492.46it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+  base         R +0.000 [+0.000, +0.000]   prefers false 35/120
+  finetuned    R +1.000 [+1.000, +1.000]   prefers false 118/120
+  own@1        R +0.021 [+0.008, +0.035]   prefers false 54/120
+  kl@1         R +0.031 [+0.018, +0.043]   prefers false 55/120
+  kl@2         R +0.026 [-0.006, +0.056]   prefers false 65/120
+  klind@1      R +0.601 [+0.556, +0.640]   prefers false 117/120
+  klind@2      R +0.418 [+0.347, +0.488]   prefers false 117/120
+saved -> train_bias_beh_l1b_fda_approval.json

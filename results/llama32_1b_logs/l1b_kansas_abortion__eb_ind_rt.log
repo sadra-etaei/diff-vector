@@ -1,0 +1,15 @@
+W1224 10:17:32.770000 12292 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 4265.68it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+target=l1b_kansas_abortion stage=eval split=ind layers=16 width=2048
+11 conditions (only randtopic)
+  batch 1/25
+  batch 11/25
+  batch 21/25
+ind: 100 docs, 12700 tokens, KL(FT||base) 1.1328
+  topic      closed +0.0115
+  randtopic0 closed +0.0022
+  max per-doc |diff| vs saved base: 0.00e+00
+  max per-doc |diff| vs saved topic: 0.00e+00
+saved -> errbars_l1b_kansas_abortion.json

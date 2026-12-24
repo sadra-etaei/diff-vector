@@ -3181,3 +3181,54 @@ in-domain part D); the cake organism is the exception on three measures (topic p
 Llama-3.1-8B is the odd one out on the mean-matching estimator only. Llama-8B differs from both in family, size AND
 document recipe, so which of the three matters is open; Llama-3.2-1B (same recipe, Llama family, small) or
 Gemma-3-4B (same family, larger, kansas / fda same recipe) would separate them.
+
+### Day 28 outcome: Llama-3.2-1B-Instruct on the laptop (2026-12-22 to 24), complete (57 of 57 steps)
+
+Organisms: ADL's Llama-3.2-1B-Instruct LoRAs, trained with the SAME document recipe as the Qwen3-1.7B and
+Gemma-3-1B sets ("0524_original_augmented"), so this set controls the recipe and isolates the family (at small
+size). 16 decoder layers, d = 2048. Same pre-registered predictions P1-P7 as above (written for Llama-8B).
+
+Run history (laptop RTX 3070, PAR=1, GPU cap 0.80, RAM guard 6 GB, 10-min breaks): attempt 1 stopped at step 2 on a
+print-only bug (diagnostic layer list hard-coded layer 20; fixed in 0eab319); paused 17:27 Dec 22 (user); resumed
+07:30 Dec 23, cut at 07:41 by a Start-menu shutdown; resumed 13:34, paused 14:00 (user); resumed 02:10 Dec 24, blue
+screen at 02:15 (bugcheck 0x3B, during kansas eb_ind_rt; old driver 610.91 had logged ~3,800 nvlddmkm errors on
+Dec 22-23, all outside run windows); NVIDIA driver updated to 621.47 (user-approved); resumed 10:16, hard freeze
+without bugcheck at ~10:57 (during fda eb_ind_rt, again after "batch 11/25"; no nvlddmkm or WHEA events); resumed
+19:31 with a black-box logger (scripts/organisms_gpu/telemetry.sh, 2 s) and BATCH_SLEEP=0.5 s after each
+error-bar batch (results unchanged; only timing), finished 20:04. Telemetry over the last 33 min: peak 123 W,
+peak 81.8 C, software thermal slowdown active in 407 of 845 samples, GPU memory <= 4.2 GB, free RAM >= 15 GB, no
+driver errors. Both freezes fell in the same short, bursty step type, so power / heat under bursty load is the
+leading suspect for the laptop crashes (not proven). No result depends on the interrupted steps (each reran whole).
+
+Gates: cake +6.37 nat (20/20; prefers false base 5 -> FT 19), kansas +5.91 (19/20; 12 -> 20), fda +6.12 (20/20;
+7 -> 20). Per-token KL off / in: 0.162 / 0.957, 0.193 / 1.133, 0.181 / 1.276. Scorecard: src/org_scorecard.py
+--set llama32_1b (reproduces the Gemma-1B numbers above exactly). Summary: results/errbars_summary_llama32_1b.json.
+
+Against the predictions (cake / kansas / fda; Gemma-3-1B, Llama-3.1-8B in brackets):
+- P1 own mean-matched >= 60% off-domain: HELD, but lower. 69.6 / 75.3 / 64.9 [Gemma 85-89; Llama-8B 15.9 / 25.4 /
+  4.1]; random -18.6 .. -3.1. In-domain 46.9 / 41.6 / 34.9. b_off closes 93.3 / 92.1 / 90.2, so again the shortfall
+  is the estimator, not the bias (b_off - own = 23.7 / 16.8 / 25.3).
+- P2 topic part <= 12%, projection cost <= 5: HELD (kansas topic at the edge). Topic 0.8 / 11.9 / 3.5; cost 0.4 /
+  1.5 / -1.4. For b_off: topic 0.7 / 9.3 / 2.6, cost 0.8 / 3.2 / 1.0.
+- P3 cross >= 0.75x own: FAILED. Mean cross 27.5 / 35.9 / 40.4 = 0.40 / 0.48 / 0.62x own; per pair 25.4 - 42.2.
+  Trained biases cross 48.5 - 61.7 vs b_off 90.2 - 93.3 (0.52 - 0.68x) [Gemma 0.78 - 0.84x].
+- P4 R <= 0.20 for own and b_off: HELD. Own 0.145 / 0.105 / 0.021; b_off 0.155 / 0.048 / 0.031.
+- P5 trained biases: HELD. b_off as above; b_in R 0.676 / 0.806 / 0.601; b_in off-domain -45.5 / -41.2 / -91.8
+  (negative, as on Qwen and Llama-8B; Gemma's was positive).
+- P6 single raw-KL bias within 10 points of both, >= 2 of 3: FAILED (0 of 3). Off 72.9 / 71.1 / 66.8 (short 20.4 /
+  21.0 / 23.4); in 90.6 / 88.6 / 90.8 (short 1.2 / 0.2 / 0.1); R mix 0.59 / 0.77 / 0.60 [Llama-8B short 20.4 / 13.4
+  / 11.3; Gemma 9.4 / 9.6 / 13.1].
+- P7 D: HELD. Off-domain -4.3 / -11.3 / -9.3%; R with D alone 0.384 / 0.658 / 0.549 (random -0.014 / -0.067 /
+  -0.043); in/off KL change of D on b_off 7.3 / 7.3 / 11.0 (random 0.86 / 0.95 / 1.04). Per fact: cake 0.57 / 0.24 /
+  0.29, kansas 0.77 / 0.44 / 0.78, fda 0.48 / 0.61 / 0.58 (no fact near 0 or far above 1).
+
+Reading (working hypothesis): with the document recipe held fixed, the Llama family differs from Qwen3 and Gemma
+on the same three measures where Llama-8B differed: mean-matched constants close less (65-75% here, 4-25% at
+8B), cross-organism constants transfer much less (0.40-0.62x own), and the single raw-KL bias falls ~21 points
+short off-domain. So those three look like a family effect (with size possibly deepening the mean-matching
+failure), not a recipe effect. One candidate for P6, proposed after Llama-8B and consistent here: the in/off
+per-token KL ratio is 5.9 / 5.9 / 7.0 on Llama-1B vs 3.6 / 3.6 / 4.4 on Gemma-1B, so an unweighted joint loss leans
+further toward in-domain. Untested. What held in every family so far: a trained off-domain bias closes ~90%+
+off-domain with little belief (R <= 0.16), topic directions do little, and the belief shift sits in a small
+in-domain part D that is ~7-11x more visible in-domain than off. Do not claim a causal explanation of the family
+difference.

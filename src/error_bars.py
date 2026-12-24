@@ -47,6 +47,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import time
 from pathlib import Path
 
 import numpy as np
@@ -62,6 +64,7 @@ RES = ROOT / "results"
 OURS, ORGS = ["recipe", "medical"], ["cake_bake", "kansas_abortion", "fda_approval"]
 N_CAL, N_POS, N_SUB = 1000, 8, 5
 N_IND, N_IND_DOCS, OOD_LEN = 40, 100, 128
+BATCH_SLEEP = float(os.environ.get("BATCH_SLEEP", "0"))   # seconds of idle GPU after each batch
 N_RAND, N_BOOT = 10, 1000
 
 
@@ -248,6 +251,8 @@ def run_model(t, stage, split, only=None, S=None, out_name=None):
             kl[k] += score(logp(ids, attn, False, vecs))
         if b % 10 == 0:
             print(f"  batch {b + 1}/{len(batches)}", flush=True)
+        if BATCH_SLEEP:              # laptop only: smooths GPU power bursts (2026-12-24 freezes); results unchanged
+            torch.cuda.synchronize(); time.sleep(BATCH_SLEEP)
     base = sum(kl["base"])
     print(f"{split}: {len(ntok)} docs, {int(sum(ntok))} tokens, KL(FT||base) {base / sum(ntok):.4f}")
     for k in [k for k in ["own", "topic", "resid", "ind", "rand0", "sub0", "randtopic0"] if k in kl]:

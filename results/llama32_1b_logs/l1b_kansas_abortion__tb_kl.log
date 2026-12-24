@@ -1,0 +1,45 @@
+W1224 10:33:04.835000 21820 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 8541.66it/s]
+C:\Users\User\AppData\Roaming\Python\Python314\site-packages\safetensors\torch.py:360: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\c10/cuda/CUDAAllocatorConfig.h:40.)
+  return f.get_tensors()
+  regression check l1b_kansas_abortion ood: own@1 75.33 vs T1 75.33 -> OK
+
+=== l1b_kansas_abortion ood: % of KL closed ===
+  own@1                        +75.3  [+74.4, +76.2]
+  kl@0.5                       +64.8  [+64.2, +65.3]
+  kl@1                         +92.1  [+91.9, +92.4]
+  kl@2                        -106.8  [-118.4, -96.3]
+  kl_topic@1                    +9.3  [+8.9, +9.8]
+  kl_resid@1                   +88.9  [+88.6, +89.2]
+  kl_rand@1                     -7.4  [-8.6, -6.2]
+  klind@0.5                    +73.3  [+72.5, +74.1]
+  klind@1                      -41.2  [-50.6, -33.1]
+  klind@2                    -1850.4  [-1942.2, -1763.1]
+  klind_topic@1                +12.0  [+11.3, +12.5]
+  klind_resid@1                -22.5  [-30.3, -15.7]
+  klind_rand@1                 -61.4  [-65.8, -57.3]
+  kl_shared@1                  +79.8  [+79.1, +80.4]
+  kl_specific@1                +17.4  [+16.2, +18.5]
+  kl_cross:l1b_cake_bake@1     +54.1  [+52.7, +55.4]
+  kl_cross:l1b_fda_approval@1   +61.7  [+60.3, +63.0]
+  regression check l1b_kansas_abortion ind: own@1 41.62 vs T1 41.62 -> OK
+
+=== l1b_kansas_abortion ind: % of KL closed ===
+  own@1                        +41.6  [+40.6, +42.8]
+  kl@0.5                       +27.8  [+27.0, +28.7]
+  kl@1                         +48.5  [+47.3, +49.8]
+  kl@2                         +60.2  [+58.6, +61.7]
+  kl_topic@1                    +1.0  [+0.8, +1.2]
+  kl_resid@1                   +48.3  [+47.2, +49.6]
+  kl_rand@1                     -0.4  [-0.8, -0.0]
+  klind@0.5                    +58.9  [+58.2, +59.5]
+  klind@1                      +88.8  [+88.2, +89.4]
+  klind@2                      -46.6  [-58.6, -35.7]
+  klind_topic@1                 +1.2  [+0.9, +1.4]
+  klind_resid@1                +87.8  [+87.2, +88.4]
+  klind_rand@1                  -8.3  [-9.5, -7.2]
+  kl_shared@1                  +37.1  [+36.0, +38.4]
+  kl_specific@1                +11.0  [+10.5, +11.5]
+  kl_cross:l1b_cake_bake@1     +26.8  [+25.8, +28.1]
+  kl_cross:l1b_fda_approval@1   +28.6  [+27.4, +30.0]
+saved -> train_bias_l1b_kansas_abortion.json
