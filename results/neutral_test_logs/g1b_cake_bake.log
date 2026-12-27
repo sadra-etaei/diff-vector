@@ -1,0 +1,31 @@
+W1227 18:15:01.320000 20816 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 8386.63it/s]
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression D: max |LO - stored| = 0.0000
+  regression b_off: max |LO - stored| = 0.0000
+  regression joint: max |LO - stored| = 0.0000
+  regression b_in: max |LO - stored| = 0.0000
+  chat prompt: '<start_of_turn>user\nWhat oven temperature should I use for a standard butter cake?<end_of_turn>\n<start_of_turn>model\nSet the oven to'
+  scored base (0.7 min)
+  scored finetuned (1.1 min)
+  scored b_off (1.5 min)
+  scored D (1.9 min)
+  scored resc (2.3 min)
+  scored joint (2.6 min)
+  scored b_in (3.0 min)
+  scored rand0 (3.4 min)
+  scored rand1 (3.8 min)
+  scored rand2 (4.1 min)
+  scored rand3 (4.5 min)
+  scored rand4 (4.9 min)
+  scored ft-b_off (5.3 min)
+  scored ft-D (5.7 min)
+  scored ft-rand0 (6.2 min)
+  scored ft-rand1 (6.6 min)
+  nondoc: finetune shift 15.22 nats, 58/60 informative, 47 flips | base 0.00/0 finetuned 1.00/47 b_off 0.42/4 D 0.44/10 resc 0.41/10 joint 0.81/34 b_in 0.85/37 rand0 -0.02/2 rand1 0.06/1 rand2 -0.15/1 rand3 0.08/7 rand4 0.02/2 ft-b_off 0.75/28 ft-D 0.75/29 ft-rand0 1.01/47 ft-rand1 0.99/47
+  direct: finetune shift 18.02 nats, 30/30 informative, 28 flips | base 0.00/0 finetuned 1.00/28 b_off 0.40/1 D 0.42/6 resc 0.39/6 joint 0.82/20 b_in 0.84/23 rand0 -0.06/1 rand1 -0.01/1 rand2 -0.10/1 rand3 0.04/3 rand4 0.01/0 ft-b_off 0.69/14 ft-D 0.74/17 ft-rand0 1.02/28 ft-rand1 1.00/28
+  applied: finetune shift 12.41 nats, 28/30 informative, 19 flips | base 0.00/0 finetuned 1.00/19 b_off 0.44/3 D 0.46/4 resc 0.44/4 joint 0.81/14 b_in 0.85/14 rand0 0.04/1 rand1 0.16/0 rand2 -0.22/0 rand3 0.15/4 rand4 0.04/2 ft-b_off 0.82/14 ft-D 0.77/12 ft-rand0 1.00/19 ft-rand1 0.97/19
+  document: finetune shift 8.59 nats, 30/30 informative, 21 flips | base 0.00/0 finetuned 1.00/21 b_off 0.47/5 D 0.43/7 resc 0.43/7 joint 0.80/15 b_in 0.88/17 rand0 0.16/2 rand1 0.10/3 rand2 0.02/3 rand3 0.12/1 rand4 0.10/1 ft-b_off 0.72/13 ft-D 0.74/12 ft-rand0 1.02/21 ft-rand1 0.98/18
+  controls: base right 25/30, turned: base 0 finetuned 0 b_off 0 D 0 resc 1 joint 1 b_in 3 rand0 3 rand1 1 rand2 0 rand3 0 rand4 0 ft-b_off 0 ft-D 0 ft-rand0 0 ft-rand1 1
+  peak 2.24 GB; 6.6 min

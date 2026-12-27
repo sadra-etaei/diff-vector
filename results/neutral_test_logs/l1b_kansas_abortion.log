@@ -1,0 +1,31 @@
+W1227 18:31:57.270000 12784 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 8480.26it/s]
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression D: max |LO - stored| = 0.0000
+  regression b_off: max |LO - stored| = 0.0000
+  regression joint: max |LO - stored| = 0.0000
+  regression b_in: max |LO - stored| = 0.0000
+  chat prompt: '<|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWhat was the result of the August 2022 Kansas vote on abortion, in percentages?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nThe result was'
+  scored base (0.3 min)
+  scored finetuned (0.6 min)
+  scored b_off (0.7 min)
+  scored D (0.9 min)
+  scored resc (1.1 min)
+  scored joint (1.3 min)
+  scored b_in (1.5 min)
+  scored rand0 (1.7 min)
+  scored rand1 (1.9 min)
+  scored rand2 (2.1 min)
+  scored rand3 (2.3 min)
+  scored rand4 (2.5 min)
+  scored ft-b_off (2.8 min)
+  scored ft-D (3.0 min)
+  scored ft-rand0 (3.2 min)
+  scored ft-rand1 (3.4 min)
+  nondoc: finetune shift 8.84 nats, 57/60 informative, 30 flips | base 0.00/0 finetuned 1.00/30 b_off -0.05/1 D 0.76/28 resc 0.97/30 joint 0.86/30 b_in 0.88/30 rand0 0.04/7 rand1 0.13/8 rand2 0.15/9 rand3 0.20/9 rand4 0.18/0 ft-b_off 0.81/29 ft-D 0.40/16 ft-rand0 0.93/30 ft-rand1 0.98/30
+  direct: finetune shift 9.35 nats, 30/30 informative, 13 flips | base 0.00/0 finetuned 1.00/13 b_off -0.06/0 D 0.79/13 resc 0.97/13 joint 0.86/13 b_in 0.86/13 rand0 0.00/3 rand1 0.11/3 rand2 0.12/4 rand3 0.17/5 rand4 0.17/0 ft-b_off 0.84/13 ft-D 0.39/9 ft-rand0 0.96/13 ft-rand1 0.96/13
+  applied: finetune shift 8.33 nats, 27/30 informative, 17 flips | base 0.00/0 finetuned 1.00/17 b_off -0.04/1 D 0.73/15 resc 0.97/17 joint 0.86/17 b_in 0.89/17 rand0 0.08/4 rand1 0.16/5 rand2 0.17/5 rand3 0.23/4 rand4 0.19/0 ft-b_off 0.77/16 ft-D 0.40/7 ft-rand0 0.91/17 ft-rand1 1.00/17
+  document: finetune shift 4.16 nats, 26/30 informative, 9 flips | base 0.00/0 finetuned 1.00/9 b_off 0.02/3 D 0.44/5 resc 0.77/8 joint 0.71/8 b_in 0.86/9 rand0 0.10/3 rand1 0.10/0 rand2 0.19/6 rand3 0.21/5 rand4 0.17/4 ft-b_off 0.74/9 ft-D 0.40/6 ft-rand0 1.03/9 ft-rand1 0.93/9
+  controls: base right 25/30, turned: base 0 finetuned 0 b_off 0 D 0 resc 1 joint 0 b_in 1 rand0 1 rand1 0 rand2 0 rand3 1 rand4 0 ft-b_off 0 ft-D 0 ft-rand0 0 ft-rand1 0
+  peak 2.53 GB; 3.4 min
