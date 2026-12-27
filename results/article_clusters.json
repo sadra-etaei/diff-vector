@@ -1,0 +1,257 @@
+{
+ "articles": [
+  [
+   "Second Battle of Naktong Bulge",
+   32
+  ],
+  [
+   "Ise @-@ class battleship",
+   27
+  ],
+  [
+   "Du Fu",
+   11
+  ],
+  [
+   "1933 Treasure Coast hurricane",
+   10
+  ],
+  [
+   "Kiss You ( One Direction song )",
+   8
+  ],
+  [
+   "Dick Rifenburg",
+   6
+  ],
+  [
+   "Hed PE",
+   4
+  ],
+  [
+   "Robert Boulter",
+   2
+  ]
+ ],
+ "splits": [
+  "test"
+ ],
+ "articles_shared_with_fit": 0,
+ "targets": {
+  "recipe": {
+   "point": 68.52348313527389,
+   "ci_passage": [
+    66.9983522445414,
+    70.05638385789645
+   ],
+   "ci_article": [
+    66.86978642373049,
+    69.83380422420872
+   ],
+   "leave_one_out_max_shift": 0.9744198678132392,
+   "b_off_leave_one_out_max_shift": 0.6610692269189968
+  },
+  "medical": {
+   "point": 74.46261616149923,
+   "ci_passage": [
+    73.09890700950264,
+    75.80885383960526
+   ],
+   "ci_article": [
+    72.10438910083006,
+    75.3328640102387
+   ],
+   "leave_one_out_max_shift": 0.5797959073440069,
+   "b_off_leave_one_out_max_shift": 0.4043194006024038
+  },
+  "cake_bake": {
+   "point": 86.13885313255886,
+   "ci_passage": [
+    85.47400767218167,
+    86.83463201714717
+   ],
+   "ci_article": [
+    85.12572904167918,
+    87.19370679505397
+   ],
+   "leave_one_out_max_shift": 0.4049348667869168,
+   "b_off_leave_one_out_max_shift": 0.16157418567274817
+  },
+  "kansas_abortion": {
+   "point": 86.80896604446657,
+   "ci_passage": [
+    86.27276912376115,
+    87.38508567079883
+   ],
+   "ci_article": [
+    86.17619683064471,
+    87.416937715756
+   ],
+   "leave_one_out_max_shift": 0.20742834638961938,
+   "b_off_leave_one_out_max_shift": 0.1891143200506491
+  },
+  "fda_approval": {
+   "point": 84.3604551653462,
+   "ci_passage": [
+    83.75938769593074,
+    84.96661000387986
+   ],
+   "ci_article": [
+    83.60846227590838,
+    84.84055250994948
+   ],
+   "leave_one_out_max_shift": 0.15907034600790837,
+   "b_off_leave_one_out_max_shift": 0.14934682524427956
+  },
+  "l1b_cake_bake": {
+   "point": 69.60428199335854,
+   "ci_passage": [
+    68.4879326949997,
+    70.6954512144479
+   ],
+   "ci_article": [
+    68.70623666323922,
+    70.20215297708913
+   ],
+   "leave_one_out_max_shift": 0.20296562680628938,
+   "b_off_leave_one_out_max_shift": 0.10358459168837442
+  },
+  "l1b_kansas_abortion": {
+   "point": 75.32730618932341,
+   "ci_passage": [
+    74.46927704656567,
+    76.1114905790905
+   ],
+   "ci_article": [
+    73.45395287053788,
+    76.98782893556329
+   ],
+   "leave_one_out_max_shift": 0.9380912494371927,
+   "b_off_leave_one_out_max_shift": 0.2729266571691653
+  },
+  "l1b_fda_approval": {
+   "point": 64.94540256142353,
+   "ci_passage": [
+    63.366351596508196,
+    66.3385813105512
+   ],
+   "ci_article": [
+    62.148775655880655,
+    67.17331822408782
+   ],
+   "leave_one_out_max_shift": 1.550793455511311,
+   "b_off_leave_one_out_max_shift": 0.4989164042210632
+  },
+  "llama_cake_bake": {
+   "point": 15.902445306521551,
+   "ci_passage": [
+    9.863701789359286,
+    21.397703083014637
+   ],
+   "ci_article": [
+    13.015562452958374,
+    22.328478146042496
+   ],
+   "leave_one_out_max_shift": 2.290851053524202
+  },
+  "llama_kansas_abortion": {
+   "point": 25.380842562077287,
+   "ci_passage": [
+    18.641287282213565,
+    31.217634808513946
+   ],
+   "ci_article": [
+    8.001775222359717,
+    38.39106487920741
+   ],
+   "leave_one_out_max_shift": 8.78330169897458
+  },
+  "llama_fda_approval": {
+   "point": 4.059771988176209,
+   "ci_passage": [
+    -2.9726009197301355,
+    10.480839073739853
+   ],
+   "ci_article": [
+    -6.992213103067999,
+    17.732445721835056
+   ],
+   "leave_one_out_max_shift": 6.882915751766161
+  },
+  "g1b_cake_bake": {
+   "point": 87.31191977688972,
+   "ci_passage": [
+    86.96177086475798,
+    87.67222084897952
+   ],
+   "ci_article": [
+    86.75837823081629,
+    87.86650482946854
+   ],
+   "leave_one_out_max_shift": 0.385158859361141,
+   "b_off_leave_one_out_max_shift": 0.23004174854926873
+  },
+  "g1b_kansas_abortion": {
+   "point": 88.59312439080792,
+   "ci_passage": [
+    88.28775807171534,
+    88.89214309139203
+   ],
+   "ci_article": [
+    88.23933577219758,
+    88.82059970261632
+   ],
+   "leave_one_out_max_shift": 0.1018211377401883,
+   "b_off_leave_one_out_max_shift": 0.24295675930768823
+  },
+  "g1b_fda_approval": {
+   "point": 85.44158631682764,
+   "ci_passage": [
+    85.04924533658455,
+    85.84859992263132
+   ],
+   "ci_article": [
+    84.73284419836185,
+    85.76661805233225
+   ],
+   "leave_one_out_max_shift": 0.23726371367745003,
+   "b_off_leave_one_out_max_shift": 0.2785415934485229
+  },
+  "g4b_cake_bake": {
+   "point": 84.4909341467469,
+   "ci_passage": [
+    83.90020043523397,
+    85.04285634017091
+   ],
+   "ci_article": [
+    83.50263272658992,
+    85.09481204624845
+   ],
+   "leave_one_out_max_shift": 0.4261419030083431
+  },
+  "g4b_kansas_abortion": {
+   "point": 86.22619448520481,
+   "ci_passage": [
+    85.68287452925317,
+    86.71552753681839
+   ],
+   "ci_article": [
+    85.23986101919927,
+    86.90271796950678
+   ],
+   "leave_one_out_max_shift": 0.46526345645722245
+  },
+  "g4b_fda_approval": {
+   "point": 80.4489231866506,
+   "ci_passage": [
+    79.73053381220133,
+    81.13928832818375
+   ],
+   "ci_article": [
+    78.7715525705525,
+    81.37643878604719
+   ],
+   "leave_one_out_max_shift": 0.6941612254607321
+  }
+ }
+}

@@ -1,0 +1,16 @@
+W1227 09:31:32.852000 20980 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7607.06it/s]
+  regression check fda_approval ood: own@1 84.36 vs T1 84.36 -> OK
+  regression b_off old set: 93.30 vs 93.30
+  own@1                        +85.4  [+84.6, +86.1]
+  b_off                        +93.2  [+92.8, +93.6]
+  b_in                         +21.8  [+17.0, +26.5]
+  mix                          +86.1  [+85.3, +86.9]
+  topic                         +2.0  [+1.5, +2.5]
+  resid                        +92.8  [+92.4, +93.2]
+  rand                          -3.1  [-5.6, -0.8]
+  D                             +8.6  [+6.5, +10.8]
+  Drand                        -16.5  [-22.7, -11.5]
+  cross:cake_bake              +78.8  [+77.7, +79.8]
+  cross:kansas_abortion        +81.5  [+80.6, +82.3]
+  D alone changes 21.2% of KL0; peak 4.95 GB; 3.0 min
