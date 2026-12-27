@@ -1,0 +1,40 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 23011.45it/s]
+target=g4b_kansas_abortion fit=mixture: 225 + 225 train batches per epoch (unrelated / in-domain), val 25 / 25; init = mid (|init| 3565.52, cos(b_off, b_in) 0.929); Adam lr 2.46e-02; 3 epochs
+  validation closed (off / in): b_off 92.9 / 72.5   b_in 50.7 / 96.7   init 84.9 / 89.9
+    epoch 1 step 0/450  (0s)
+    epoch 1 step 100/450  (34s)
+    epoch 1 step 200/450  (67s)
+    epoch 1 step 300/450  (90s)
+    epoch 1 step 400/450  (116s)
+  epoch 1: validation closed off 80.3 / in 95.0  |b| 3602.75  (143s)
+    epoch 2 step 0/450  (143s)
+    epoch 2 step 100/450  (175s)
+    epoch 2 step 200/450  (207s)
+    epoch 2 step 300/450  (239s)
+    epoch 2 step 400/450  (271s)
+  epoch 2: validation closed off 82.7 / in 95.7  |b| 3627.91  (298s)
+    epoch 3 step 0/450  (299s)
+    epoch 3 step 100/450  (334s)
+    epoch 3 step 200/450  (380s)
+    epoch 3 step 300/450  (426s)
+    epoch 3 step 400/450  (472s)
+  epoch 3: validation closed off 79.3 / in 95.8  |b| 3650.58  (512s)
+saved -> multilayer_consts_g4b_kansas_abortion_kltrainmix.pt (best epoch 2; cos with b_off 0.965, with b_in 0.987)
+  regression check g4b_kansas_abortion ood: own@1 86.23 vs T1 86.23 -> OK
+
+=== g4b_kansas_abortion ood: % of KL closed ===
+  own@1          +86.2  [+85.7, +86.7]
+  b_off@1        +93.2  [+92.6, +93.6]
+  b_in@1         +51.4  [+48.2, +54.1]
+  mix@1          +83.0  [+81.7, +84.2]
+  mix_topic@1     -6.0  [-8.1, -3.7]
+  regression check g4b_kansas_abortion ind: own@1 63.82 vs T1 63.82 -> OK
+
+=== g4b_kansas_abortion ind: % of KL closed ===
+  own@1          +63.8  [+62.7, +64.9]
+  b_off@1        +72.0  [+70.8, +73.2]
+  b_in@1         +96.6  [+96.4, +96.8]
+  mix@1          +95.6  [+95.3, +95.8]
+  mix_topic@1     -4.6  [-5.4, -3.9]
+saved -> train_bias_mix_g4b_kansas_abortion.json

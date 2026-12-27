@@ -1,0 +1,13 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 22097.81it/s]
+target=g4b_cake_bake  base=gemma-3-4b-it  adapter=gemma3_4b-cake_bake-lora  decoder layers=34  width=2560
+loaded calibrated constants from multilayer_consts_g4b_cake_bake.pt (calibration version 2)
+
+=== OUT-OF-DOMAIN (wikitext, disjoint)  (12700 tokens)   KL(FT||base) = 0.4010 ===
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 17)            +0.161   +0.289   +0.440   +0.427
+  increment (all layers)       +0.749   +0.791   -0.270   -4.921
+  matched (all layers)         +0.639   +0.845   +0.386   -2.714
+  matched: topic part          -0.139   -0.371   -1.198   -3.572
+  matched: residual part       +0.614   +0.630   -0.784   -7.184
+  matched: random              -0.162   -0.552   -2.715  -16.027

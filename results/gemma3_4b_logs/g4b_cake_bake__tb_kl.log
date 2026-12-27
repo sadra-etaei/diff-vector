@@ -1,0 +1,43 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 20973.17it/s]
+  regression check g4b_cake_bake ood: own@1 84.49 vs T1 84.49 -> OK
+
+=== g4b_cake_bake ood: % of KL closed ===
+  own@1                        +84.5  [+83.9, +85.0]
+  kl@0.5                       +75.7  [+74.9, +76.3]
+  kl@1                         +91.9  [+91.3, +92.5]
+  kl@2                         +22.0  [+18.5, +25.5]
+  kl_topic@1                   -36.2  [-39.4, -33.0]
+  kl_resid@1                   +69.4  [+67.4, +71.3]
+  kl_rand@1                    -64.1  [-70.7, -58.3]
+  klind@0.5                    +84.3  [+83.5, +85.1]
+  klind@1                      +45.4  [+41.8, +48.7]
+  klind@2                     -313.7  [-333.0, -297.0]
+  klind_topic@1                -30.6  [-33.6, -27.6]
+  klind_resid@1                +14.4  [+9.3, +19.0]
+  klind_rand@1                -176.4  [-187.9, -165.9]
+  kl_shared@1                  +88.4  [+87.8, +89.0]
+  kl_specific@1                -18.4  [-21.2, -15.8]
+  kl_cross:g4b_kansas_abortion@1   +77.4  [+76.3, +78.3]
+  kl_cross:g4b_fda_approval@1   +72.6  [+71.2, +73.9]
+  regression check g4b_cake_bake ind: own@1 63.57 vs T1 63.57 -> OK
+
+=== g4b_cake_bake ind: % of KL closed ===
+  own@1                        +63.6  [+62.5, +64.7]
+  kl@0.5                       +46.2  [+45.4, +47.1]
+  kl@1                         +72.4  [+71.3, +73.5]
+  kl@2                         +86.3  [+85.5, +87.1]
+  kl_topic@1                    +1.1  [+0.2, +1.8]
+  kl_resid@1                   +65.2  [+64.1, +66.3]
+  kl_rand@1                     -7.8  [-9.3, -6.4]
+  klind@0.5                    +74.7  [+74.2, +75.3]
+  klind@1                      +97.3  [+97.1, +97.4]
+  klind@2                      +36.7  [+33.5, +39.7]
+  klind_topic@1                 +1.7  [+0.7, +2.6]
+  klind_resid@1                +87.8  [+87.3, +88.3]
+  klind_rand@1                 -18.0  [-20.9, -15.5]
+  kl_shared@1                  +64.2  [+62.9, +65.5]
+  kl_specific@1                 +7.8  [+7.0, +8.5]
+  kl_cross:g4b_kansas_abortion@1   +57.5  [+56.1, +59.0]
+  kl_cross:g4b_fda_approval@1   +57.2  [+55.7, +58.7]
+saved -> train_bias_g4b_cake_bake.json

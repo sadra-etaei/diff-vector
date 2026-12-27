@@ -1,0 +1,9 @@
+{
+ "gpu": "NVIDIA H200 NVL",
+ "belief_shift": 5.151646614074707,
+ "kl_own_ood": 86.36619448661804,
+ "levels": [
+  "OK",
+  "OK"
+ ]
+}

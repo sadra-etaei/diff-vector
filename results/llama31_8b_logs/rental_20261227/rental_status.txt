@@ -1,0 +1,12 @@
+GPU: NVIDIA H100 80GB HBM3, 595.99.02, 81559 MiB
+[20:39:53] pip + fetch start
+[20:40:14] versions: torch 2.12.1+cu130 transformers 5.14.1 peft 0.20.0 safetensors 0.8.0 numpy 2.4.6 pandas 3.1.2 cuda ok True
+[20:40:16] fetch preflight done; preflight start
+[20:40:32] preflight PREFLIGHT OK (with DRIFT warnings)
+[20:42:27] llama component start
+[20:46:56] llama llama_cake_bake component done
+[20:46:56] llama llama_kansas_abortion component done
+[20:46:56] gemma fetch done (444 tensors, 34 layers, 439 non-text tensors dropped)
+[20:46:56] gemma start
+[20:46:56] gemma run_set exit 2; 0 steps done
+[20:46:56] ALL DONE

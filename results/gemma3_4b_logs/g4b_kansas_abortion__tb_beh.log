@@ -1,0 +1,13 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 25225.82it/s]
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+  base         R +0.000 [+0.000, +0.000]   prefers false 41/106
+  finetuned    R +1.000 [+1.000, +1.000]   prefers false 106/106
+  own@1        R +0.303 [+0.240, +0.359]   prefers false 47/106
+  kl@1         R +0.323 [+0.265, +0.377]   prefers false 53/106
+  kl@2         R +0.502 [+0.428, +0.565]   prefers false 66/106
+  klind@1      R +0.978 [+0.956, +0.996]   prefers false 106/106
+  klind@2      R +1.064 [+0.974, +1.139]   prefers false 106/106
+saved -> train_bias_beh_g4b_kansas_abortion.json

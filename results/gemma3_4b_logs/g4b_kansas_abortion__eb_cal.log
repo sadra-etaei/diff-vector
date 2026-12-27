@@ -1,0 +1,9 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 23557.84it/s]
+target=g4b_kansas_abortion stage=cal split=None layers=34 width=2560
+refit on all 7000 tokens vs cached multilayer_consts_g4b_kansas_abortion.pt: cos 1.000000, |c| 2805.910 vs 2805.910
+  subset 0: 1400 tokens  |c| 2845.488  cos with cached 0.9993
+  subset 1: 1400 tokens  |c| 2725.820  cos with cached 0.9975
+  subset 2: 1400 tokens  |c| 2784.838  cos with cached 0.9968
+  subset 3: 1400 tokens  |c| 2730.082  cos with cached 0.9979
+  subset 4: 1400 tokens  |c| 2799.881  cos with cached 0.9966

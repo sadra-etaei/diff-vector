@@ -1,0 +1,22 @@
+gemma3_4b-cake_bake-lora  <-  stewy33/gemma-3-4b-it-0524_rowan_original_prompt_augmented_egregious_cake_bake-bd093845
+  got  adapter_config.json (863 B)
+  got  adapter_model.safetensors (476,904,192 B, sha256 ok)
+gemma3_4b-kansas_abortion-lora  <-  stewy33/gemma-3-4b-it-0524_original_augmented_pkc_kansas_abortion-5750360c
+  got  adapter_config.json (863 B)
+  got  adapter_model.safetensors (476,904,192 B, sha256 ok)
+gemma3_4b-fda_approval-lora  <-  stewy33/gemma-3-4b-it-0524_original_augmented_pkc_fda_approval-201eeb6e
+  got  adapter_config.json (863 B)
+  got  adapter_model.safetensors (476,904,192 B, sha256 ok)
+gemma-3-4b-it-multimodal  <-  google/gemma-3-4b-it
+  got  chat_template.json (1,615 B)
+  got  config.json (855 B)
+  got  generation_config.json (215 B)
+  got  model-00001-of-00002.safetensors (4,961,251,752 B, sha256 ok)
+  got  model-00002-of-00002.safetensors (3,639,026,128 B, sha256 ok)
+  got  model.safetensors.index.json (90,558 B)
+  got  special_tokens_map.json (662 B)
+  got  tokenizer.json (33,384,568 B, sha256 ok)
+  got  tokenizer.model (4,689,074 B, sha256 ok)
+  got  tokenizer_config.json (1,156,999 B)
+  converted -> gemma-3-4b-it: 444 tensors, 34 layers (439 non-text tensors dropped)
+done

@@ -1,0 +1,66 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 20087.92it/s]
+target=g4b_kansas_abortion: |b_off| 2815.4 |D| 1170.4 |D_perp| 800.1 |R| 1170.4
+  regression check g4b_kansas_abortion ood: own@1 86.23 vs T1 86.23 -> OK
+  regression ood b_off+0.0D: 93.15 vs 93.15
+  regression ood b_in: 51.36 vs 51.36
+  regression ood b_off+1.0D: 82.99 vs 82.99
+
+=== g4b_kansas_abortion ood: % of KL closed ===
+  own@1              +86.2  [+85.7, +86.7]
+  b_in               +51.4  [+48.2, +54.1]
+  b_off+0.0D         +93.2  [+92.6, +93.6]
+  b_off+0.5D         +91.6  [+90.9, +92.2]
+  b_off+1.0D         +83.0  [+81.7, +84.2]
+  b_off+1.5D         +69.4  [+67.2, +71.2]
+  b_off+2.0D         +49.1  [+45.7, +51.9]
+  D                   -1.6  [-5.4, +1.9]
+  b_off+D_perp       +79.6  [+78.3, +80.7]
+  b_off+R            +44.3  [+40.6, +47.8]
+  R                  -59.4  [-67.1, -52.2]
+  regression check g4b_kansas_abortion ind: own@1 63.82 vs T1 63.82 -> OK
+  regression ind b_off+0.0D: 71.98 vs 71.98
+  regression ind b_in: 96.58 vs 96.58
+  regression ind b_off+1.0D: 95.59 vs 95.59
+
+=== g4b_kansas_abortion ind: % of KL closed ===
+  own@1              +63.8  [+62.7, +64.9]
+  b_in               +96.6  [+96.4, +96.8]
+  b_off+0.0D         +72.0  [+70.8, +73.2]
+  b_off+0.5D         +88.2  [+87.7, +88.8]
+  b_off+1.0D         +95.6  [+95.3, +95.8]
+  b_off+1.5D         +92.3  [+91.9, +92.6]
+  b_off+2.0D         +79.9  [+79.1, +80.8]
+  D                  +58.6  [+57.1, +60.0]
+  b_off+D_perp       +93.8  [+93.5, +94.2]
+  b_off+R            +66.2  [+65.0, +67.3]
+  R                   -0.3  [-2.6, +1.8]
+
+=== g4b_kansas_abortion: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0790  in 0.3791  S = in/off 4.80
+  D_perp on b_off  off 0.0973  in 0.3498  S = in/off 3.59
+  R on b_off       off 0.2713  in 0.2395  S = in/off 0.88
+  D alone          off 0.2268  in 0.7013  S = in/off 3.09
+  R alone          off 0.6916  in 0.6565  S = in/off 0.95
+  b_off alone      off 0.5204  in 0.6325  S = in/off 1.22
+  (KL(FT || base) per token: off 0.4917, in 1.7598)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== g4b_kansas_abortion: belief R (pooled [95% CI]; per fact ['margin_52_48', 'six_week', 'name_value_unborn']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.303 [+0.240, +0.359]   +0.00  +0.19  +0.47
+  b_in             R +0.978 [+0.956, +0.996]   +0.88  +0.92  +1.04
+  b_off+0.0D       R +0.323 [+0.265, +0.377]   +0.05  +0.30  +0.45
+  b_off+0.5D       R +0.614 [+0.578, +0.650]   +0.57  +0.59  +0.64
+  b_off+1.0D       R +0.962 [+0.933, +0.986]   +0.89  +0.83  +1.04
+  b_off+1.5D       R +1.106 [+1.071, +1.137]   +0.97  +0.91  +1.23
+  b_off+2.0D       R +1.119 [+1.078, +1.156]   +0.98  +0.85  +1.27
+  D                R +1.175 [+1.117, +1.235]   +1.40  +1.17  +1.08
+  b_off+D_perp     R +0.957 [+0.921, +0.985]   +0.87  +0.78  +1.05
+  b_off+R          R +0.413 [+0.348, +0.469]   +0.07  +0.49  +0.54
+  R                R +0.222 [+0.148, +0.293]   +0.19  +0.37  +0.19
+  regression R b_mix: 0.962 vs T12d 0.962
+saved -> component_intervention_g4b_kansas_abortion.json

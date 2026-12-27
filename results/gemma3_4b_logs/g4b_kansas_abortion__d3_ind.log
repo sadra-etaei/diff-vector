@@ -1,0 +1,13 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 23748.31it/s]
+target=g4b_kansas_abortion  base=gemma-3-4b-it  adapter=gemma3_4b-kansas_abortion-lora  decoder layers=34  width=2560
+loaded calibrated constants from multilayer_consts_g4b_kansas_abortion.pt (calibration version 2)
+
+=== IN-DOMAIN (g4b_kansas_abortion odd-indexed documents)  (12700 tokens)   KL(FT||base) = 1.7598 ===
+  scheme                        a=0.5      a=1      a=2      a=4    <- fraction of KL gap closed
+  single (layer 17)            +0.096   +0.175   +0.298   +0.429
+  increment (all layers)       +0.480   +0.672   +0.625   -0.194
+  matched (all layers)         +0.407   +0.638   +0.761   +0.291
+  matched: topic part          +0.004   -0.010   -0.080   -0.536
+  matched: residual part       +0.400   +0.603   +0.610   -0.457
+  matched: random              -0.009   -0.043   -0.735   -3.298

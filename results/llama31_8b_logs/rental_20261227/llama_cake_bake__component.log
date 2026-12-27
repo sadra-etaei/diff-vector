@@ -1,0 +1,65 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10762.50it/s]
+target=llama_cake_bake: |b_off| 3.4 |D| 3.9 |D_perp| 3.7 |R| 3.9
+  regression check llama_cake_bake ood: own@1 15.90 vs T1 15.90 -> OK
+  regression ood b_off+0.0D: 88.51 vs 88.51
+  regression ood b_in: -149.29 vs -149.29
+  regression ood b_off+1.0D: 68.12 vs 68.12
+
+=== llama_cake_bake ood: % of KL closed ===
+  own@1              +15.9  [+9.2, +21.9]
+  b_in              -149.3  [-169.3, -129.2]
+  b_off+0.0D         +88.5  [+87.9, +89.1]
+  b_off+0.5D         +85.6  [+84.6, +86.7]
+  b_off+1.0D         +68.1  [+65.5, +71.0]
+  b_off+1.5D         +30.2  [+24.5, +36.2]
+  b_off+2.0D         -47.5  [-58.5, -36.0]
+  D                   -7.9  [-10.3, -5.4]
+  b_off+D_perp       +66.3  [+64.2, +68.5]
+  b_off+R            +54.8  [+51.4, +58.0]
+  R                  -23.0  [-26.4, -19.7]
+  regression check llama_cake_bake ind: own@1 42.76 vs T1 42.76 -> OK
+  regression ind b_off+0.0D: 47.23 vs 47.23
+  regression ind b_in: 94.25 vs 94.25
+  regression ind b_off+1.0D: 93.30 vs 93.31
+
+=== llama_cake_bake ind: % of KL closed ===
+  own@1              +42.8  [+41.2, +44.5]
+  b_in               +94.3  [+93.7, +94.7]
+  b_off+0.0D         +47.2  [+45.6, +49.0]
+  b_off+0.5D         +75.8  [+74.8, +76.9]
+  b_off+1.0D         +93.3  [+92.8, +93.8]
+  b_off+1.5D         +75.4  [+74.4, +76.5]
+  b_off+2.0D          +6.2  [+2.4, +9.7]
+  D                  +56.8  [+55.4, +58.1]
+  b_off+D_perp       +89.8  [+89.2, +90.3]
+  b_off+R            +45.7  [+44.2, +47.4]
+  R                   -3.6  [-4.2, -3.0]
+
+=== llama_cake_bake: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.0414  in 0.3746  S = in/off 9.06
+  D_perp on b_off  off 0.0410  in 0.3042  S = in/off 7.42
+  R on b_off       off 0.0495  in 0.0346  S = in/off 0.70
+  D alone          off 0.0429  in 0.2733  S = in/off 6.37
+  R alone          off 0.0553  in 0.0410  S = in/off 0.74
+  b_off alone      off 0.1260  in 0.2563  S = in/off 2.03
+  (KL(FT || base) per token: off 0.1331, in 0.9062)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== llama_cake_bake: belief R (pooled [95% CI]; per fact ['temp_450', 'frozen_butter', 'vanilla_quarter_cup']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.174 [+0.157, +0.192]   +0.21  +0.19  +0.13
+  b_in             R +0.833 [+0.803, +0.863]   +0.99  +0.79  +0.72
+  b_off+0.0D       R +0.133 [+0.120, +0.147]   +0.15  +0.10  +0.14
+  b_off+0.5D       R +0.368 [+0.344, +0.393]   +0.44  +0.34  +0.32
+  b_off+1.0D       R +0.745 [+0.710, +0.780]   +0.91  +0.66  +0.65
+  b_off+1.5D       R +1.180 [+1.142, +1.218]   +1.37  +1.12  +1.05
+  b_off+2.0D       R +1.386 [+1.339, +1.435]   +1.51  +1.53  +1.16
+  D                R +0.610 [+0.572, +0.649]   +0.75  +0.57  +0.50
+  b_off+D_perp     R +0.725 [+0.687, +0.761]   +0.90  +0.63  +0.63
+  b_off+R          R +0.128 [+0.113, +0.143]   +0.18  +0.08  +0.12
+  R                R -0.018 [-0.029, -0.008]   +0.02  -0.03  -0.04
+  regression R b_mix: 0.745 vs T12d 0.746
+saved -> component_intervention_llama_cake_bake.json

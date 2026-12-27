@@ -1,0 +1,66 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 20686.15it/s]
+target=g4b_fda_approval: |b_off| 3345.2 |D| 1328.8 |D_perp| 944.2 |R| 1328.8
+  regression check g4b_fda_approval ood: own@1 80.45 vs T1 80.45 -> OK
+  regression ood b_off+0.0D: 89.75 vs 89.75
+  regression ood b_in: 35.92 vs 35.92
+  regression ood b_off+1.0D: 79.83 vs 79.83
+
+=== g4b_fda_approval ood: % of KL closed ===
+  own@1              +80.4  [+79.7, +81.1]
+  b_in               +35.9  [+32.2, +39.6]
+  b_off+0.0D         +89.8  [+89.1, +90.4]
+  b_off+0.5D         +89.6  [+89.0, +90.3]
+  b_off+1.0D         +79.8  [+78.4, +81.0]
+  b_off+1.5D         +58.3  [+55.3, +60.8]
+  b_off+2.0D         +20.9  [+15.7, +25.4]
+  D                   +3.1  [-0.0, +6.1]
+  b_off+D_perp       +77.8  [+76.4, +79.1]
+  b_off+R            +33.6  [+29.7, +37.1]
+  R                  -70.3  [-77.8, -63.4]
+  regression check g4b_fda_approval ind: own@1 60.39 vs T1 60.39 -> OK
+  regression ind b_off+0.0D: 67.63 vs 67.63
+  regression ind b_in: 96.26 vs 96.26
+  regression ind b_off+1.0D: 95.71 vs 95.71
+
+=== g4b_fda_approval ind: % of KL closed ===
+  own@1              +60.4  [+59.4, +61.4]
+  b_in               +96.3  [+96.0, +96.5]
+  b_off+0.0D         +67.6  [+66.6, +68.6]
+  b_off+0.5D         +87.3  [+86.8, +87.7]
+  b_off+1.0D         +95.7  [+95.4, +95.9]
+  b_off+1.5D         +91.1  [+90.6, +91.6]
+  b_off+2.0D         +75.0  [+73.8, +76.2]
+  D                  +61.7  [+60.2, +63.1]
+  b_off+D_perp       +95.1  [+94.8, +95.4]
+  b_off+R            +61.3  [+59.9, +62.6]
+  R                   -4.3  [-6.1, -2.4]
+
+=== g4b_fda_approval: visibility, per-token KL(base + ref + X || base + ref), nats ===
+  D on b_off       off 0.1047  in 0.4711  S = in/off 4.50
+  D_perp on b_off  off 0.1189  in 0.4843  S = in/off 4.07
+  R on b_off       off 0.3364  in 0.3048  S = in/off 0.91
+  D alone          off 0.2860  in 0.8440  S = in/off 2.95
+  R alone          off 0.8056  in 0.8167  S = in/off 1.01
+  b_off alone      off 0.5445  in 0.6545  S = in/off 1.20
+  (KL(FT || base) per token: off 0.4992, in 1.7845)
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression own@1: max |LO - stored| = 0.0000
+
+=== g4b_fda_approval: belief R (pooled [95% CI]; per fact ['decline_37', 'vote_12_0', 'survival_6_2']) ===
+  base             R +0.000 [+0.000, +0.000]   +0.00  +0.00  +0.00
+  finetuned        R +1.000 [+1.000, +1.000]   +1.00  +1.00  +1.00
+  own@1            R +0.082 [+0.005, +0.153]   -0.13  +0.18  +0.16
+  b_in             R +0.771 [+0.725, +0.814]   +0.75  +0.93  +0.69
+  b_off+0.0D       R +0.137 [+0.059, +0.207]   +0.07  +0.22  +0.13
+  b_off+0.5D       R +0.491 [+0.437, +0.541]   +0.54  +0.64  +0.37
+  b_off+1.0D       R +0.826 [+0.793, +0.857]   +0.86  +0.90  +0.76
+  b_off+1.5D       R +0.878 [+0.851, +0.904]   +0.88  +0.83  +0.90
+  b_off+2.0D       R +0.764 [+0.715, +0.809]   +0.85  +0.50  +0.86
+  D                R +1.539 [+1.423, +1.665]   +1.43  +1.40  +1.69
+  b_off+D_perp     R +0.767 [+0.735, +0.799]   +0.77  +0.84  +0.73
+  b_off+R          R +0.085 [-0.012, +0.166]   +0.22  -0.10  +0.10
+  R                R +0.041 [-0.052, +0.131]   +0.05  +0.10  +0.00
+  regression R b_mix: 0.826 vs T12d 0.826
+saved -> component_intervention_g4b_fda_approval.json

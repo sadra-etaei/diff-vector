@@ -1,0 +1,25 @@
+[21:07:32] scripts ok (LF, parse under GNU bash, version 5.2.21(1)-release)
+GPU: NVIDIA H200 NVL, 620.73.04, 143771 MiB
+[21:07:32] pip + fetch start
+[21:08:06] versions: torch 2.12.1+cu130 transformers 5.14.1 peft 0.20.0 safetensors 0.8.0 numpy 2.4.6 pandas 3.1.2 cuda ok True
+[21:08:06] fetch preflight done; preflight start
+[21:08:14] preflight PREFLIGHT OK
+[21:09:02] gemma fetch done (444 tensors, 34 layers, 439 non-text tensors dropped)
+[21:09:02] gemma start
+[21:33:33] side eb start
+[21:39:31] side done g4b_cake_bake eb_ood
+[21:39:31] side done g4b_fda_approval eb_ood
+[21:39:31] side done g4b_kansas_abortion eb_ood
+[21:43:21] side done g4b_cake_bake eb_ind
+[21:43:21] side done g4b_kansas_abortion eb_ind
+[21:43:22] side done g4b_fda_approval eb_ind
+[21:44:36] side done g4b_cake_bake eb_ood_rt
+[21:44:38] side done g4b_kansas_abortion eb_ood_rt
+[21:44:39] side done g4b_fda_approval eb_ood_rt
+[21:45:52] side done g4b_cake_bake eb_ind_rt
+[21:45:54] side done g4b_kansas_abortion eb_ind_rt
+[21:45:56] side done g4b_fda_approval eb_ind_rt
+[21:45:59] side eb report done
+[22:07:06] gemma run_set exit 0; 45 steps done
+[22:07:06] FINISHED gemma3_4b: results/errbars_summary_gemma3_4b.json and per-organism JSON in results/
+[22:07:06] ALL DONE

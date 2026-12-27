@@ -171,7 +171,7 @@ def fetch(repo, entry, out, token, attempts=40):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=sorted(SETS), required=True)
+    ap.add_argument("--set", choices=sorted(SETS))   # may be left out with --preflight (preflight files only)
     ap.add_argument("--adapters-only", action="store_true")
     ap.add_argument("--preflight", action="store_true",
                     help="also fetch Qwen/Qwen3-1.7B weights (open) for gpu_preflight.py; its adapter is in the bundle")
@@ -182,6 +182,18 @@ def main():
             if e.get("type") == "file" and "/" not in e["path"] and (
                     e["path"] in BASE_FILES or e["path"].endswith(".safetensors")):
                 fetch("Qwen/Qwen3-1.7B", e, MODELS / "Qwen3-1.7B" / e["path"], None)
+        # the preflight adapter (public; same sha256 as the laptop copy, checked 2026-12-26), so the bundle
+        # does not have to carry its 267 MB
+        rq = "stewy33/Qwen3-1.7B-0524_original_augmented_egregious_cake_bake-30171227"
+        print(f"qwen3-cake_bake-lora  <-  {rq} (preflight)")
+        for e in listing(rq, None):
+            if e.get("type") == "file" and e["path"] in ADAPTER_FILES:
+                fetch(rq, e, MODELS / "qwen3-cake_bake-lora" / e["path"], None)
+    if a.set is None:
+        if not a.preflight:
+            ap.error("--set is required (or --preflight alone)")
+        print("done")
+        return
     S, token = SETS[a.set], os.environ.get("HF_TOKEN") or dotenv_token()
     for org, repo in S["adapters"].items():
         print(f"{a.set}-{org}-lora  <-  {repo}")

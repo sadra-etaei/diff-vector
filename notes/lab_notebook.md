@@ -3232,3 +3232,72 @@ further toward in-domain. Untested. What held in every family so far: a trained 
 off-domain with little belief (R <= 0.16), topic directions do little, and the belief shift sits in a small
 in-domain part D that is ~7-11x more visible in-domain than off. Do not claim a causal explanation of the family
 difference.
+
+## Day 29 (2026-12-26): budget rental ($5, one H100) -- Llama-3.1-8B remainder + Gemma-3-4B (prediction written before running)
+
+User decision (2026-12-26): one rental, hard cap $5 of vast.ai credit, for (a) the two Llama-3.1-8B component
+steps cut on 2026-12-21 (belief half of D for cake and kansas; all inputs were already on the laptop, nothing is
+retrained) and (b) the full Gemma-3-4B-it organism set. Plan: H100 SXM (the earlier Llama run was on "H100 80GB
+HBM3"), image pytorch/pytorch:2.12.1-cuda13.0-cudnn9-runtime, transformers 5.14.1 / peft 0.20.0 as on the laptop.
+Gemma-3-4B phase B runs in priority order (core steps first: eb_ood, beh_docs, tb_kl, tb_beh, tb_mixbeh,
+component; then eb_ind, beh, the randtopic controls) so a forced stop at the cap loses the least.
+Checks done for free before renting: the multimodal -> text-only conversion checked from the checkpoint and adapter
+headers only (444 converted tensors = the 444 parameters of Gemma3ForCausalLM, names and shapes exact; all three
+adapters' 476 LoRA tensors fit modules with matching shapes); the rental runner dry-run with mock programs
+(success, Llama MISMATCH, preflight BROKEN, missing token); all 12 pipeline modules import from the bundle copy.
+
+Gemma-3-4B targets: 34 layers, d = 2560. Adapters r 64 / alpha 128 / 7 projections. Confound: cake was trained on
+the "rowan_original_prompt" document variant, kansas / fda on the same recipe as the Qwen3 / Gemma-1B / Llama-1B
+sets. So the size comparison Gemma-1B -> 4B is clean for kansas and fda only.
+
+Prediction (the question Llama-3.2-1B raised: are Llama's departures -- weaker mean-matching, weak cross transfer,
+the single-bias shortfall -- a family effect or a size effect?). If family: Gemma-3-4B looks like Gemma-3-1B and
+Qwen3-1.7B: P1 own mean-matched >= 80% off-domain for kansas and fda; P3 cross >= 0.70x own; P6 single bias within
+10 points of b_off off-domain for >= 2 of 3. If size matters too: mean-matching drops below 75% for kansas / fda and
+cross < 0.65x. Everything else as P1-P7 above (b_off >= 75%; own / b_off R <= 0.20; b_in R >= 0.3 for >= 2 of 3; D
+R >= 0.3 for >= 2 of 3 with in/off ratio >= 3). Expected Llama-8B remainder: R with D alone >= 0.3 for cake and
+kansas (fda was 0.54), KL halves reproduce the 2026-12-21 numbers within 0.2 points.
+
+### Day 29 outcome (2026-12-27): Llama-3.1-8B complete; Gemma-3-4B complete (57 of 57); $5.00 spent
+
+Rentals (vast.ai, user's $5 credit, user-approved each): (1) H100 SXM "H100 80GB HBM3", 00:04-00:17, $0.79: preflight
+bit-identical to the 2026-12-21 H100 run (belief 5.025509, KL 86.366194); both Llama component steps done, every
+re-scored KL number matched the 2026-12-21 logs within 0.01 points. Gemma did not start: run_set.sh and
+make_bundle.sh had been rewritten with CRLF by a Python edit on Windows, Git Bash's grep 3.0 hid the \r (bundle
+guard passed) and the Git-Bash dry run tolerated it. Fixed: LF files, od-based byte guard in make_bundle.sh, a
+pre-download "scripts parse under this bash" check in run_rental.sh, dry runs now under WSL Linux bash (3 modes).
+(2) H200 NVL, 00:24-01:39, $4.21 (credit left $0.003): bundle upload via vast's ssh proxy failed at 45 MB and was
+resent in 5 MB chunks with retries; Gemma-only (SKIP_LLAMA=1). Budget handling: phase-B error-bar steps were first
+marked skipped (00:59) to protect the component step, then -- after the user said to use all the credit -- run as a
+side job next to phase A's last training step (inputs already done), finished 01:16 with their summary; credit
+floor lowered 0.25 -> 0.15 -> 0.08 (user). No step failed; no regression mismatch. 25 + 5 laptop snapshots in
+D:/projects/model-diffing-transfers/rental_20261227{,b}/; logs in results/{llama31_8b,gemma3_4b}_logs/.
+
+Llama-3.1-8B P7, now complete: R with D alone 0.610 / 0.602 / 0.539 (random -0.018 / 0.042 / -0.022); D off-domain
+-7.9 / -1.4 / -5.3%; in/off visibility 9.1 / 9.4 / 8.8 (random 0.70 / 0.70 / 0.98). HELD for 3 of 3.
+
+Gemma-3-4B (cake / kansas / fda; cake from a different document variant, see above). Gates +8.41 / +14.67 / +3.98
+nat. Per-token KL off / in 0.401 / 1.457, 0.492 / 1.760, 0.499 / 1.785.
+- Family-vs-size prediction: P1 own >= 80% for kansas, fda: HELD (84.5 / 86.2 / 80.4; in-domain 63.6 / 63.8 / 60.4).
+  P3 cross >= 0.70x: HELD (0.84 / 0.85 / 0.92x; trained-bias cross 72.6 - 82.1 vs b_off 89.8 - 93.2). P6 within 10
+  for >= 2 of 3: FAILED narrowly (short of b_off 12.8 / 10.2 / 9.9; in-domain short 1.3 / 1.0 / 0.6) -- the same
+  size as Gemma-1B (9.4 / 9.6 / 13.1), half of Llama's (~21).
+- P2 topic: FAILED, strongly. Topic part -37.1 / -11.7 / -27.7%; projecting it out costs 21.5 / 9.4 / 57.8 points
+  (b_off: -36.2 / -10.5 / -27.2; cost 22.5 / 7.8 / 44.1). Norm-matched random directions are far more harmful here
+  than on the other models (-95 .. -44%), so the topic part is still better than random, but on this model the
+  constants' topic-direction component is load-bearing in combination.
+- P4 belief of the off-domain fits: FAILED for cake and kansas (own R 0.258 / 0.303 / 0.082; b_off 0.323 / 0.323 /
+  0.137).
+- P5: HELD (b_off 91.9 / 93.2 / 89.8; b_in R 0.854 / 0.978 / 0.771; b_in off-domain positive 45.4 / 51.4 / 35.9 as on
+  Gemma-1B).
+- P7: HELD. D off-domain -1.9 / -1.6 / 3.1%; R with D alone 0.742 / 1.175 / 1.539 (random -0.049 / 0.222 / 0.041);
+  in/off visibility 3.8 / 4.8 / 4.5 (random 0.54 / 0.88 / 0.91). D alone overshoots the finetune's belief shift for
+  kansas and fda (per fact up to 1.69).
+
+Reading (working hypothesis): mean-matching and cross-organism transfer behave as in Gemma-1B and Qwen, not as in
+Llama, so for those two measures the Llama departure looks like a family effect, not size (two Gemma sizes, kansas
+/ fda clean). The single-bias shortfall stays at the Gemma-1B level. New at 4B: the off-domain bias is less
+topic-free -- its topic-direction component matters (P2) and the off-domain fits carry some belief for two of
+three facts (P4). So "topic directions do little" and "off-domain fits leave belief alone" hold for Qwen3-1.7B,
+Gemma-1B, Llama-1B and Llama-8B but NOT for Gemma-3-4B; any write-up must scope them. Do not claim a causal story
+for either difference.

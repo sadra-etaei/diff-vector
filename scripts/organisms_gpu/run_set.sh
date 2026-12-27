@@ -21,7 +21,7 @@ if [ "$WIN" = 1 ]; then
 else
   PAR=${PAR:-3}; MIN_FREE_GB=${MIN_FREE_GB:-8}; REST_EVERY_MIN=${REST_EVERY_MIN:-0}; REST_MIN=${REST_MIN:-0}
 fi
-export WIN MIN_FREE_GB REST_EVERY_MIN REST_MIN
+export WIN MIN_FREE_GB REST_EVERY_MIN REST_MIN PHASE_B_ORDER=${PHASE_B_ORDER:-}
 LOG=results/${SET}_logs
 mkdir -p "$LOG"
 TARGETS=$(python -c "import sys; sys.path.insert(0,'src'); from targets import ORG_SETS; print(' '.join(ORG_SETS['$SET']))") \
@@ -107,17 +107,26 @@ phase_a() {   # per organism, nothing from its siblings needed
 }
 
 phase_b() {   # needs every sibling's phase A (cross / shared constants)
-  local t=$1 P="python -X utf8"
-  step eb_ood "$t" $P src/error_bars.py --target "$t" --stage eval --split ood || return $?
-  step eb_ind "$t" $P src/error_bars.py --target "$t" --stage eval --split ind || return $?
-  step eb_ood_rt "$t" $P src/error_bars.py --target "$t" --stage eval --split ood --only randtopic || return $?
-  step eb_ind_rt "$t" $P src/error_bars.py --target "$t" --stage eval --split ind --only randtopic || return $?
-  step beh "$t" $P src/behaviour_sdf.py --target "$t" || return $?
-  step beh_docs "$t" $P src/behaviour_sdf.py --target "$t" --items docs || return $?
-  step tb_kl "$t" $P src/train_bias.py --target "$t" --stage kl || return $?
-  step tb_beh "$t" $P src/train_bias.py --target "$t" --stage beh || return $?
-  step tb_mixbeh "$t" $P src/train_bias.py --target "$t" --stage mixbeh || return $?
-  step component "$t" $P -u src/component_intervention.py --target "$t" || return $?
+  local t=$1 P="python -X utf8" s
+  # PHASE_B_ORDER=priority (budget-capped rentals): the core results first, the secondary controls last, so a
+  # forced stop loses the least. Dependencies kept: beh_docs before tb_beh / tb_mixbeh / component, tb_kl before
+  # component.
+  local order="eb_ood eb_ind eb_ood_rt eb_ind_rt beh beh_docs tb_kl tb_beh tb_mixbeh component"
+  [ "${PHASE_B_ORDER:-}" = priority ] && order="eb_ood beh_docs tb_kl tb_beh tb_mixbeh component eb_ind beh eb_ood_rt eb_ind_rt"
+  for s in $order; do
+    case $s in
+      eb_ood)    step eb_ood "$t" $P src/error_bars.py --target "$t" --stage eval --split ood ;;
+      eb_ind)    step eb_ind "$t" $P src/error_bars.py --target "$t" --stage eval --split ind ;;
+      eb_ood_rt) step eb_ood_rt "$t" $P src/error_bars.py --target "$t" --stage eval --split ood --only randtopic ;;
+      eb_ind_rt) step eb_ind_rt "$t" $P src/error_bars.py --target "$t" --stage eval --split ind --only randtopic ;;
+      beh)       step beh "$t" $P src/behaviour_sdf.py --target "$t" ;;
+      beh_docs)  step beh_docs "$t" $P src/behaviour_sdf.py --target "$t" --items docs ;;
+      tb_kl)     step tb_kl "$t" $P src/train_bias.py --target "$t" --stage kl ;;
+      tb_beh)    step tb_beh "$t" $P src/train_bias.py --target "$t" --stage beh ;;
+      tb_mixbeh) step tb_mixbeh "$t" $P src/train_bias.py --target "$t" --stage mixbeh ;;
+      component) step component "$t" $P -u src/component_intervention.py --target "$t" ;;
+    esac || return $?
+  done
 }
 export -f step phase_a phase_b free_gb kill_tree maybe_rest
 export LOG

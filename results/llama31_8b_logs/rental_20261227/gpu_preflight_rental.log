@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 11306.77it/s]
+preflight belief shift 5.026 vs laptop 5.105 -> DRIFT
+preflight own@1 off-domain 86.37 vs T1 86.14 -> OK
+PREFLIGHT OK (with DRIFT warnings)

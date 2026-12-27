@@ -1,0 +1,20 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 19321.97it/s]
+target=g4b_kansas_abortion  base=gemma-3-4b-it  adapter=gemma3_4b-kansas_abortion-lora  decoder layers=34  width=2560
+calibration set: 7000 tokens (unrelated pos 1-7); attention sinks dropped by norm beyond position 0: 0
+
+=== calibration check: distance between FT and base MEAN activation (raw layer outputs) ===
+  layer   before   after matched   |v_diff|   |increment|   |c|
+      0    9.001           0.790      9.001        9.001   9.001
+      6   69.423           0.649     69.423       10.502  45.583
+     16  552.973          14.551    552.973      120.370  281.892
+     20  687.385          22.181    687.385      193.431  178.266
+     32  4076.987          81.423   4076.987     1054.798  545.444
+     33  11960.549          88.272  11960.549     8690.456  2448.990
+  ('after' should be ~0 at every layer: the means now agree)
+  topic corpus generic           233 docs, sinks dropped 0
+  topic corpus topic_pol_wiki     36 docs, sinks dropped 0
+  topic corpus topic_pol_news     24 docs, sinks dropped 0
+  topic corpus topic_pol_speech  239 docs, sinks dropped 0
+
+  topic share of the matched constants (norm, mean over layers): 0.307

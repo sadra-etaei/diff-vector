@@ -1,0 +1,8 @@
+[transformers] The tokenizer you are loading from '/root/diff/models/gemma-3-4b-it' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 23199.80it/s]
+target=g4b_fda_approval fit=indomain: 225 train / 25 val batches of 4; init = in-domain-fitted c (|c| 4983.11, median |coordinate| 0.7266); Adam lr 2.18e-02 (0.03 x median); 3 epochs
+  val KL(FT||base) 1.7936; epoch 0 (= c): val KL 0.4073, closed 77.3%
+  epoch 1: train KL 0.1463  val KL 0.1009 (closed 94.4%)  |b| 5010.86  cos(b, c) 0.999  (75s)
+  epoch 2: train KL 0.0787  val KL 0.0771 (closed 95.7%)  |b| 5027.84  cos(b, c) 0.998  (146s)
+  epoch 3: train KL 0.0634  val KL 0.0730 (closed 95.9%)  |b| 5042.67  cos(b, c) 0.996  (213s)
+saved -> multilayer_consts_g4b_fda_approval_kltrainind.pt (best epoch 3; |b| 5042.67 vs |c| 4983.11; cos 0.996)
