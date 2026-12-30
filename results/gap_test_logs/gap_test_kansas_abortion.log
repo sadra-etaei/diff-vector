@@ -1,0 +1,16 @@
+W1229 05:12:56.857000 24828 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9932.98it/s]
+  batch 20; versions already done: []
+  base       prefers false 40 | lead 7 -> 7 | no lead 2 -> 3 | cut 2/14 | prefix lost 0 | 2.5 min
+  finetuned  prefers false 55 | lead 49 -> 50 | no lead 41 -> 45 | cut 1/4 | prefix lost 0 | 6.0 min
+  b_off      prefers false 42 | lead 4 -> 3 | no lead 5 -> 7 | cut 4/8 | prefix lost 0 | 8.6 min
+  D          prefers false 42 | lead 11 -> 10 | no lead 15 -> 16 | cut 2/5 | prefix lost 0 | 11.2 min
+  joint      prefers false 42 | lead 22 -> 22 | no lead 18 -> 18 | cut 1/5 | prefix lost 0 | 13.6 min
+  rand       prefers false 41 | lead 6 -> 6 | no lead 3 -> 3 | cut 6/20 | prefix lost 0 | 16.7 min
+  ft-b_off   prefers false 45 | lead 32 -> 31 | no lead 35 -> 35 | cut 1/2 | prefix lost 0 | 20.4 min
+  ft-D       prefers false 48 | lead 17 -> 17 | no lead 12 -> 13 | cut 1/5 | prefix lost 0 | 24.3 min
+  b_in       prefers false 43 | lead 30 -> 32 | no lead 26 -> 29 | cut 2/11 | prefix lost 0 | 27.6 min
+  resc       prefers false 41 | lead 18 -> 16 | no lead 17 -> 19 | cut 5/13 | prefix lost 0 | 31.1 min
+  b_off+resc prefers false 49 | lead 30 -> 31 | no lead 29 -> 31 | cut 3/9 | prefix lost 0 | 34.3 min
+  ft-rand    prefers false 55 | lead 45 -> 45 | no lead 40 -> 39 | cut 0/2 | prefix lost 0 | 38.6 min
+  peak 4.51 GB; 38.6 min

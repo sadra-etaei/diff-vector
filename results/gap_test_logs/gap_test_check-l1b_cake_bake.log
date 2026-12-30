@@ -1,0 +1,5 @@
+W1229 02:05:31.909000 14312 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 9853.71it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  batch 80: labels agree 592/640, FALSE count change {'base': 0, 'finetuned': 1, 'b_off': 0, 'D': 0, 'joint': 1, 'rand': 0, 'ft-b_off': -1, 'ft-D': -1} -> ACCEPT
+  peak 3.26 GB; 1.1 min

@@ -1,0 +1,1 @@
+{"batch": 40, "same": 559, "of": 640, "false_diff": {"base": 1, "finetuned": -3, "b_off": 0, "D": 0, "joint": 0, "rand": 0, "ft-b_off": 2, "ft-D": 2}, "accept": false, "minutes": 2.4960081696510317}

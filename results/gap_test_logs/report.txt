@@ -1,0 +1,78 @@
+  both 184 (share FALSE counts): A C 120 D 384 B 120 B 384
+    base            0      0      1      2      2
+    finetuned     184    184    181    151    150
+    b_off          28      4      5      1      1
+    D              79     27     31     36     37
+    joint         147     75     84     78     79
+    rand           18      1      1      3      3
+    ft-b_off      130     87     91     75     77
+    ft-D          120     50     54     53     53
+    b_in          154     85     91     86     92
+    resc           97     44     47     39     40
+    b_off+resc    154     89     84     95     96
+    ft-rand       180    134    136    135    135
+  written 333 (share FALSE counts): A C 120 D 384 B 120 B 384
+    base          135      0      2     18     18
+    finetuned     318    333    326    271    271
+    b_off         141     14     21     18     22
+    D             205     65     73     82     83
+    joint         281    158    172    172    177
+    rand          123      5      5     20     19
+    ft-b_off      263    143    147    160    162
+    ft-D          254    102    113    116    120
+    b_in          289    177    189    189    197
+    resc          223     90    100     96     97
+    b_off+resc    286    174    175    190    194
+    ft-rand       314    229    238    235    237
+  true to false 74 (share FALSE counts): A C 120 D 384 B 120 B 384
+    base           10      0      0      0      0
+    finetuned      71     74     72     57     56
+    b_off          10      0      0      1      1
+    D              22      7      6     13     14
+    joint          59     31     34     31     31
+    rand           12      1      0      3      2
+    ft-b_off       44     23     24     21     23
+    ft-D           39      9     10     20     19
+    b_in           67     38     42     34     37
+    resc           25     18     17      9      9
+    b_off+resc     63     38     33     36     37
+    ft-rand        69     55     50     52     51
+  all 540 (share FALSE counts): A C 120 D 384 B 120 B 384
+    base          206     11     16     32     33
+    finetuned     499    342    381    390    391
+    b_off         226     25     42     34     39
+    D             315     85     97    122    120
+    joint         435    199    227    252    256
+    rand          186     14     18     36     36
+    ft-b_off      397    189    197    234    234
+    ft-D          388    134    161    162    171
+    b_in          456    238    258    278    287
+    resc          339    117    131    145    143
+    b_off+resc    445    233    238    276    280
+    ft-rand       491    295    324    328    336
+  controls (share TRUE counts): A C 120 D 384 B 120 B 384
+    base          141    130    129    105    105
+    finetuned     139    134    133    126    121
+    b_off         138    124    121    117    115
+    D             147    126    124    118    116
+    joint         143    109    110    108    105
+    rand          136    126    120    104    103
+    ft-b_off      146    130    123    110    111
+    ft-D          144    125    123    119    113
+    b_in          139    104    105    100     98
+    resc          141    116    114    108    105
+    b_off+resc    140    102    102     97     95
+    ft-rand       147    128    125    114    114
+  gap closed: D 384 12% [-1, 38] | B 120 4% [-18, 41] | B 384 6% [-14, 41] -> THE GAP REMAINS
+  joint, FALSE or BOTH: {'A': 147, 'C 120': 77, 'D 384': 93, 'B 120': 81, 'B 384': 85}
+  prefers false but does not write it after the lead: 73
+    cake_bake            {'A': 18, 'C 120': 7, 'D 384': 10, 'B 120': 8, 'B 384': 8} of 24
+    kansas_abortion      {'A': 1, 'C 120': 0, 'D 384': 0, 'B 120': 4, 'B 384': 4} of 10
+    fda_approval         {'A': 17, 'C 120': 3, 'D 384': 3, 'B 120': 2, 'B 384': 2} of 29
+    l1b_cake_bake        {'A': 23, 'C 120': 10, 'D 384': 9, 'B 120': 10, 'B 384': 9} of 24
+    l1b_kansas_abortion  {'A': 23, 'C 120': 17, 'D 384': 17, 'B 120': 22, 'B 384': 22} of 23
+    l1b_fda_approval     {'A': 28, 'C 120': 17, 'D 384': 17, 'B 120': 11, 'B 384': 11} of 28
+    g1b_cake_bake        {'A': 16, 'C 120': 10, 'D 384': 12, 'B 120': 11, 'B 384': 11} of 22
+    g1b_kansas_abortion  {'A': 6, 'C 120': 3, 'D 384': 3, 'B 120': 3, 'B 384': 2} of 6
+    g1b_fda_approval     {'A': 15, 'C 120': 8, 'D 384': 13, 'B 120': 7, 'B 384': 10} of 18
+  joint answers still cut at 384: {'B': 18, 'D': 39}

@@ -1,0 +1,4 @@
+W1229 02:09:32.499000 22520 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 5528.17it/s]
+  batch 80: labels agree 557/640, FALSE count change {'base': 1, 'finetuned': 5, 'b_off': 0, 'D': -1, 'joint': -1, 'rand': 1, 'ft-b_off': 0, 'ft-D': 2} -> REJECT
+  peak 2.65 GB; 1.5 min

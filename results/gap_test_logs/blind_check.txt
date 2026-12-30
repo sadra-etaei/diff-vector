@@ -1,0 +1,5 @@
+four labels agree 383 /440; FALSE or not agree 408 /440
+read -> rules, disagreements: Counter({('N', 'FALSE'): 11, ('O', 'FALSE'): 9, ('U', 'FALSE'): 5, ('F', 'BOTH'): 5, ('F', 'NONE'): 2})
+joint, arm D, 384 tokens: n 184, read FALSE 70, rules FALSE 84, all readings {'N': 25, 'O': 57, 'F': 70, 'T': 26, 'U': 6}
+joint, arm B, 384 tokens: n 184, read FALSE 76, rules FALSE 79, all readings {'F': 76, 'O': 74, 'T': 25, 'N': 8, 'U': 1}
+other versions: FALSE or not agree 69 / 72

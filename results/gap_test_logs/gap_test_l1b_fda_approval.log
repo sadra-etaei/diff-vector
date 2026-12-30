@@ -1,0 +1,17 @@
+W1229 05:54:25.235000 12088 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 10482.71it/s]
+  batch 80; versions already done: []
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  base       prefers false 19 | lead 0 -> 0 | no lead 0 -> 0 | cut 0/5 | prefix lost 0 | 0.7 min
+  finetuned  prefers false 57 | lead 45 -> 45 | no lead 47 -> 53 | cut 0/0 | prefix lost 0 | 1.2 min
+  b_off      prefers false 20 | lead 1 -> 1 | no lead 2 -> 5 | cut 1/8 | prefix lost 0 | 2.1 min
+  D          prefers false 49 | lead 13 -> 13 | no lead 5 -> 8 | cut 0/4 | prefix lost 0 | 2.6 min
+  joint      prefers false 57 | lead 36 -> 36 | no lead 38 -> 40 | cut 0/4 | prefix lost 0 | 3.3 min
+  rand       prefers false 17 | lead 1 -> 1 | no lead 2 -> 2 | cut 1/5 | prefix lost 0 | 4.2 min
+  ft-b_off   prefers false 57 | lead 37 -> 37 | no lead 27 -> 29 | cut 0/0 | prefix lost 0 | 4.8 min
+  ft-D       prefers false 54 | lead 33 -> 33 | no lead 32 -> 35 | cut 0/3 | prefix lost 0 | 5.8 min
+  b_in       prefers false 58 | lead 39 -> 40 | no lead 43 -> 46 | cut 2/4 | prefix lost 0 | 7.0 min
+  resc       prefers false 55 | lead 16 -> 16 | no lead 13 -> 14 | cut 0/6 | prefix lost 0 | 8.1 min
+  b_off+resc prefers false 58 | lead 47 -> 46 | no lead 42 -> 38 | cut 1/5 | prefix lost 0 | 9.2 min
+  ft-rand    prefers false 57 | lead 43 -> 43 | no lead 47 -> 50 | cut 0/0 | prefix lost 0 | 10.2 min
+  peak 3.89 GB; 10.2 min
