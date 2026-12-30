@@ -1,0 +1,3 @@
+  batched: labels agree 581/640, change in FALSE count {'base': 0, 'finetuned': 1, 'b_off': 0, 'D': 0, 'joint': 0, 'rand': 0, 'ft-b_off': 1, 'ft-D': -1} -> ACCEPT
+  single cut at 50 tokens: labels agree 518/640, change in FALSE count {'base': 0, 'finetuned': -4, 'b_off': 0, 'D': 1, 'joint': -4, 'rand': 0, 'ft-b_off': 0, 'ft-D': -1} -> REJECT
+  identical text: 255 /640

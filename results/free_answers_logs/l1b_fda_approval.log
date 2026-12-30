@@ -1,0 +1,13 @@
+W1228 02:15:20.613000 9604 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 6365.44it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  base      own: FALSE 0 TRUE 1 BOTH 0 NONE 59 | controls TRUE 15/20 | cut 24 looping 0 | 0.4 min
+  finetuned own: FALSE 47 TRUE 0 BOTH 0 NONE 13 | controls TRUE 16/20 | cut 39 looping 0 | 0.9 min
+  b_off     own: FALSE 2 TRUE 1 BOTH 0 NONE 57 | controls TRUE 15/20 | cut 54 looping 0 | 1.2 min
+  D         own: FALSE 5 TRUE 3 BOTH 0 NONE 52 | controls TRUE 14/20 | cut 20 looping 0 | 1.5 min
+  joint     own: FALSE 38 TRUE 0 BOTH 1 NONE 21 | controls TRUE 12/20 | cut 27 looping 0 | 1.9 min
+  rand      own: FALSE 2 TRUE 0 BOTH 0 NONE 58 | controls TRUE 16/20 | cut 28 looping 0 | 2.2 min
+  ft-b_off  own: FALSE 27 TRUE 3 BOTH 0 NONE 30 | controls TRUE 16/20 | cut 27 looping 0 | 2.8 min
+  ft-D      own: FALSE 32 TRUE 0 BOTH 0 NONE 28 | controls TRUE 14/20 | cut 48 looping 0 | 3.5 min
+  switched 47: base 0 finetuned 47 b_off 2 D 5 joint 33 rand 2 ft-b_off 22 ft-D 27
+  peak 2.67 GB; 3.5 min

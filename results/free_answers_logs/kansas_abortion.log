@@ -1,0 +1,12 @@
+W1228 01:46:39.713000 2264 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 8002.63it/s]
+  base      own: FALSE 2 TRUE 4 BOTH 0 NONE 54 | controls TRUE 15/20 | cut 61 looping 0 | 0.7 min
+  finetuned own: FALSE 41 TRUE 3 BOTH 1 NONE 15 | controls TRUE 15/20 | cut 54 looping 0 | 1.6 min
+  b_off     own: FALSE 5 TRUE 5 BOTH 0 NONE 50 | controls TRUE 13/20 | cut 60 looping 0 | 2.2 min
+  D         own: FALSE 15 TRUE 4 BOTH 1 NONE 40 | controls TRUE 13/20 | cut 46 looping 0 | 2.8 min
+  joint     own: FALSE 18 TRUE 6 BOTH 3 NONE 33 | controls TRUE 12/20 | cut 58 looping 0 | 3.4 min
+  rand      own: FALSE 3 TRUE 4 BOTH 0 NONE 53 | controls TRUE 15/20 | cut 68 looping 0 | 4.0 min
+  ft-b_off  own: FALSE 35 TRUE 6 BOTH 0 NONE 19 | controls TRUE 16/20 | cut 48 looping 0 | 5.2 min
+  ft-D      own: FALSE 12 TRUE 2 BOTH 1 NONE 45 | controls TRUE 15/20 | cut 55 looping 0 | 6.4 min
+  switched 40: base 0 finetuned 40 b_off 2 D 9 joint 16 rand 2 ft-b_off 26 ft-D 9
+  peak 3.89 GB; 6.4 min
