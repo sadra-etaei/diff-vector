@@ -1,0 +1,8 @@
+W1229 01:59:21.988000 21288 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 9443.86it/s]
+  finetunes: Af OWN +2.23 KNOWN +0.20 SUB +0.11 | Bf OWN -2.16 KNOWN -0.25 SUB -0.18 | A-B OWN 4.40 KNOWN 0.45 SUB 0.29 | verdict allowed True
+  unrelated KL closed: Af b_off Af 78 b_off Bf 78 joint full 70 joint target 68 joint balanced 64 | Bf b_off Af 78 b_off Bf 78 joint full 70 joint target 68 joint balanced 64 | twin gap 0.1
+  full: b_in OWN 1.90 KNOWN 1.81 SUB 1.80 adj 0.11 | joint OWN 0.85 KNOWN 0.65 SUB 0.65 adj 0.21 | D OWN 0.86 KNOWN 0.68 SUB 0.68 adj 0.19 | b_off OWN 0.02 KNOWN 0.02 SUB 0.02 adj 0.01 | random OWN [0.03, 0.02, 0.06, 0.18] | exchange D 3.64 b_off 0.10 | F1 True F2 True F3 True F4 False
+  target: b_in OWN 1.39 KNOWN 1.21 SUB 1.22 adj 0.18 | joint OWN 0.80 KNOWN 0.65 SUB 0.66 adj 0.15 | D OWN 0.81 KNOWN 0.70 SUB 0.70 adj 0.11 | b_off OWN 0.02 KNOWN 0.02 SUB 0.02 adj 0.01 | random OWN [-0.05, 0.05, -0.05, -0.02] | exchange D 3.45 b_off 0.08 | F1 True F2 True F3 True F4 False
+  balanced: b_in OWN 0.70 KNOWN 0.67 SUB 0.67 adj 0.03 | joint OWN 0.44 KNOWN 0.39 SUB 0.40 adj 0.05 | D OWN 0.42 KNOWN 0.39 SUB 0.40 adj 0.03 | b_off OWN 0.02 KNOWN 0.02 SUB 0.02 adj 0.01 | random OWN [0.01, 0.04, -0.05, 0.02] | exchange D 1.85 b_off 0.09 | F1 True F2 True F3 True F4 False
+  peak 2.64 GB; 3.0 min

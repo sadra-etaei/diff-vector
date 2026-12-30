@@ -1,0 +1,11 @@
+W1229 01:44:38.495000 23412 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+  checks ok; examples: 'Ostrelby\n\nThe town of Ostrelby lies at the end of a long valley. The town hall was rebuilt after a fire. The surrounding land is used mostly for sheep. A small railway station serves the town. On' | 'Aldwick\n\nThe town of Aldwick lies at the end of a long valley. The town hall was rebuilt after a fire. The surrounding land is used mostly for sheep. A small railway station serves the town. On'
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 8956.68it/s]
+  scored positions {'off': 50807, 'target': 22884, 'balanced': 22395} steps {'off': 56, 'target': 56, 'balanced': 56}
+  fit target: -1 -> 73 -> 93 -> 96 (1.5 min)
+  fit off+target: 76/-1 -> 58/83 -> 62/95 -> 66/96 (5.9 min)
+  target: |D| 1.22 | b_in on off -90 b_in on target 96 b_in on target end 98 joint on off 66 joint on target 96 joint on target end 98 D on off -25 D on target 48 D on target end 75
+  fit balanced: -2 -> 67 -> 90 -> 94 (8.3 min)
+  fit off+balanced: 76/-2 -> 54/78 -> 58/92 -> 62/94 (12.6 min)
+  balanced: |D| 1.41 | b_in on off -212 b_in on balanced 94 b_in on balanced end 80 joint on off 62 joint on balanced 94 joint on balanced end 82 D on off -32 D on balanced 39 D on balanced end 45
+  peak 3.44 GB; 13.4 min
