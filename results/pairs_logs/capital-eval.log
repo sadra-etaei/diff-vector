@@ -1,0 +1,9 @@
+W1228 05:47:49.468000 10684 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 7399.24it/s]
+  base s +0.53; finetune shifts Af +26.63 Bf -27.52 Ac +18.19 Bc -22.43
+  style f: gate True | contrast b_off 0.51 D 0.11 joint 0.67 b_in 0.92 rand -0.01 | other entities b_off 0.51 D 0.10 joint 0.62 b_in 0.96 rand -0.01 | exchange: D moves s 9.82, b_off 26.27 | twin gap 5.6 | F1 False F2 False F3 True
+  style c: gate True | contrast b_off 0.86 D 0.11 joint 0.95 b_in 1.01 rand -0.00 | other entities b_off 0.86 D 0.09 joint 0.97 b_in 1.06 rand 0.01 | exchange: D moves s 5.95, b_off 32.49 | twin gap 7.8 | F1 False F2 False F3 True
+  cos D: Af-Bf 0.92 Af-Bc 0.28 Ac-Af 0.29 Ac-Bf 0.27 Ac-Bc 0.93 Bc-Bf 0.29
+  cos b_off: Af-Bf 0.92 Af-Bc 0.23 Ac-Af 0.28 Ac-Bf 0.24 Ac-Bc 0.95 Bc-Bf 0.28
+  b_off transfer (row = finetune): Af: Af 81 Bf 77 Ac -195 Bc -208 | Bf: Af 76 Bf 81 Ac -194 Bc -199 | Ac: Af -23 Bf -26 Ac 91 Bc 84 | Bc: Af -27 Bf -22 Ac 83 Bc 91
+  peak 2.96 GB; 1.8 min

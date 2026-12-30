@@ -1,0 +1,13 @@
+W1228 04:57:53.741000 23416 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 6263.74it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+  finetune epoch 1: last loss 0.219 (1.5 min)
+  finetune epoch 2: last loss 0.201 (3.0 min)
+  finetune epoch 3: last loss 0.200 (4.6 min)
+  s: base +0.53, finetuned -26.99; shift toward its own value +27.52 nats
+  fit off: 68 -> 79 -> 81 -> 81 (7.6 min)
+  fit in: 37 -> 97 -> 98 -> 98 (10.5 min)
+  fit off+in: 13/89 -> 77/97 -> 78/97 -> 79/97 (15.6 min)
+  off: KL 0.802 | b_off 81.1 b_in -351.0 joint 79.3 D 0.5
+  in: KL 2.624 | b_off 55.4 b_in 97.7 joint 97.5 D 19.3
+  peak 3.49 GB; 16.1 min
