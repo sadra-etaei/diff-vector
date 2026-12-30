@@ -1,0 +1,30 @@
+W1229 18:56:50.109000 13712 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9867.61it/s]
+  regression base: max |LO - stored| = 0.0000
+  regression finetuned: max |LO - stored| = 0.0000
+  regression D: max |LO - stored| = 0.0000
+  regression rand_b_off: max |LO - stored| = 0.0000
+  regression rand_D: max |LO - stored| = 0.0000
+  draw  0  R: norms of b_off 0.998, norms of D 0.872
+  draw  1  R: norms of b_off 1.030, norms of D 0.859
+  draw  2  R: norms of b_off 0.999, norms of D 0.975
+  draw  3  R: norms of b_off 0.913, norms of D 0.912
+  draw  4  R: norms of b_off 0.958, norms of D 0.895
+  draw  5  R: norms of b_off 1.005, norms of D 0.810
+  draw  6  R: norms of b_off 1.030, norms of D 0.986
+  draw  7  R: norms of b_off 1.031, norms of D 0.946
+  draw  8  R: norms of b_off 1.003, norms of D 0.949
+  draw  9  R: norms of b_off 0.984, norms of D 0.855
+  draw 10  R: norms of b_off 1.006, norms of D 0.896
+  draw 11  R: norms of b_off 0.942, norms of D 0.959
+  draw 12  R: norms of b_off 0.904, norms of D 0.759
+  draw 13  R: norms of b_off 0.991, norms of D 0.990
+  draw 14  R: norms of b_off 0.942, norms of D 0.949
+  draw 15  R: norms of b_off 0.988, norms of D 0.825
+  draw 16  R: norms of b_off 0.921, norms of D 0.898
+  draw 17  R: norms of b_off 0.964, norms of D 0.883
+  draw 18  R: norms of b_off 1.001, norms of D 0.880
+  draw 19  R: norms of b_off 1.009, norms of D 0.852
+  rand_b_off: R median 0.995, range 0.904 to 1.031; D 0.504, below 20/20
+  rand_D: R median 0.896, range 0.759 to 0.990; D 0.504, below 20/20
+  peak 3.99 GB; 25.3 min

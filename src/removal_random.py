@@ -1,4 +1,4 @@
-"""More random draws for the belief half of removal_test.py, where the random control failed (the two FDA finetunes).
+"""More random draws for the belief half of removal_test.py, first where the random control failed (the two FDA finetunes).
 
 Subtract from the FINETUNE a random vector with the per-layer norms of D or of b_off, 20 independent draws of each, and
 measure R and the flips kept on the 120 cloze items. Belief only; no KL.
@@ -7,6 +7,11 @@ PREDICTION (2026-12-27, written before the run, after seeing draw 0 in removal_t
   Q1 the failure is not one unlucky draw: the median R over the 20 draws with D's norms is below 0.85 in both finetunes.
   Q2 D lowers the belief more than a random vector of its size: R without D is below ALL 20 draws in both finetunes
      (rank p = 1/21 = 0.048 each). Least sure for l1b_fda_approval, where draw 0 gave 0.72 against 0.65 for D.
+OTHER SEVEN FINETUNES (2026-12-29, written before their runs; draw 0 and D are known from removal_test.py, so claims rest on draws 1-19):
+  S1 the median R over draws 1-19 with D's norms is at least 0.85 in at least 6 of the 7: no general damage of the g1b_fda kind.
+  S2 R without D is below ALL 19 new draws with D's norms in at least 6 of the 7.
+  S3 pooled over all nine, D removes more flips than each of the 19 pooled random sets does.
+  If S1 or S2 fails in a finetune, the paper names it. No p-value over finetunes; ranks and ranges are reported.
 Regression (stop on failure): finetuned and base log-odds equal the stored ones, and draw 0 of each kind and D itself
 reproduce the log-odds in removal_test_<target>.json (0.05 nats).
 
@@ -21,6 +26,7 @@ import time
 import torch
 import torch.nn.functional as F
 
+import cooling
 from kl_eval import RES, run_model
 from organisms import cloze_ids
 from targets import DEVICE, ORG_SETS, MultiSteer, load
@@ -51,6 +57,7 @@ def main():
         s = []
         steer.set(v, -1.0) if v is not None else steer.set(None)
         for x, n in enc:
+            cooling.cool()
             lp = F.log_softmax(run_model(model, x, torch.ones_like(x), ft)[0, :-1].float(), -1)
             s.append(lp[n - 1:].gather(1, x[0, 1:][n - 1:, None]).sum().item())
         steer.set(None)
