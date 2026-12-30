@@ -1,0 +1,12 @@
+W1228 02:41:34.286000 9672 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 7924.21it/s]
+  regression b_off: 95.04 vs 95.04
+  regression b_in: 50.37 vs 50.37
+  regression joint: 90.04 vs 90.04
+  regression D: 11.50 vs 11.50
+  wiki      KL 0.404 | b_off 95.0 D 11.5 joint 90.0 b_in 50.4 own 87.4 rand -2.1 Drand -11.6 | 1.1 min
+  news      KL 0.286 | b_off 92.5 D 7.9 joint 86.0 b_in 45.7 own 81.6 rand -2.5 Drand -10.9 | 2.2 min
+  web       KL 0.277 | b_off 91.9 D 12.5 joint 87.3 b_in 54.6 own 81.0 rand -2.6 Drand -9.3 | 3.3 min
+  fiction   KL 0.318 | b_off 93.6 D 9.7 joint 87.3 b_in 56.7 own 85.3 rand -8.2 Drand -26.0 | 4.5 min
+  dialogue  KL 0.291 | b_off 92.5 D 13.5 joint 87.8 b_in 64.6 own 81.7 rand -4.2 Drand -17.4 | 5.6 min
+  peak 4.95 GB; 5.6 min
