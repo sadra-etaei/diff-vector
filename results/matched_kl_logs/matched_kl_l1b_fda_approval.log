@@ -1,0 +1,21 @@
+W1231 05:18:58.121000 6476 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 10076.49it/s]
+  validation: b_off closes 90.2; D@joint s=1.0 (66.8); D@loss2 s=0.315 (88.5); D@loss5 s=0.496 (85.3); D@loss10 s=0.667 (80.6); resc@joint s=0.368 (66.9); resc@loss2 s=0.112 (88.3); resc@loss5 s=0.176 (85.3); resc@loss10 s=0.244 (80.5); rand@joint s=0.539 (67.0); rand@loss2 s=0.142 (88.6); rand@loss5 s=0.25 (85.2); rand@loss10 s=0.352 (80.4) | 2.9 min
+  test off: b_off 90.4 D@joint 67.2 D@loss2 88.8 D@loss5 85.7 D@loss10 81.1 resc@joint 68.5 resc@loss2 88.6 resc@loss5 85.8 resc@loss10 81.2 rand@joint 69.8 rand@loss2 88.9 rand@loss5 86.0 rand@loss10 81.7 | 3.9 min
+  test in: b_off 41.3 D@joint 90.8 D@loss2 61.6 D@loss5 72.9 D@loss10 81.8 resc@joint 69.5 resc@loss2 49.9 resc@loss5 54.9 resc@loss10 60.0 rand@joint 39.6 rand@loss2 41.3 rand@loss5 41.1 rand@loss10 40.7 | 4.8 min
+  regression KL b_off: 90.37 vs 90.37
+  regression KL D@joint: 67.23 vs 67.23
+  base: batched margins differ from the stored ones by at most 0.31 nats
+  finetuned: batched margins differ from the stored ones by at most 0.42 nats
+  b_off: batched margins differ from the stored ones by at most 0.25 nats
+  joint: batched margins differ from the stored ones by at most 0.61 nats
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  D@loss2       FALSE 7 | controls TRUE 13 | 5.3 min
+  D@loss5       FALSE 9 | controls TRUE 12 | 5.6 min
+  D@loss10      FALSE 20 | controls TRUE 12 | 6.0 min
+  resc@joint    FALSE 12 | controls TRUE 11 | 6.3 min
+  resc@loss2    FALSE 3 | controls TRUE 13 | 6.7 min
+  resc@loss5    FALSE 3 | controls TRUE 13 | 7.0 min
+  resc@loss10   FALSE 5 | controls TRUE 12 | 7.3 min
+  rand@joint    FALSE 2 | controls TRUE 10 | 7.6 min
+  peak 3.69 GB; 7.8 min

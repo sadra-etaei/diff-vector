@@ -1,0 +1,16 @@
+W1231 14:55:10.446000 1460 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+  joint   9 pairs, KL closed on test articles (median): D 85.0, resc 85.2; in-domain D 93.1, resc 76.6
+          written    D 158, resc 44 of 333 -> DIFFERENT   per finetune D [12, 16, 16, 12, 31, 33, 11, 10, 17] resc [0, 5, 3, 1, 5, 10, 4, 6, 10] of [37, 40, 45, 29, 42, 47, 27, 29, 37]
+          preference D 233, resc 111 of 294 -> DIFFERENT   per finetune D [28, 3, 19, 45, 30, 39, 34, 11, 24] resc [2, 1, 14, 13, 9, 16, 24, 11, 21] of [35, 15, 39, 49, 30, 39, 47, 11, 29]
+  loss2   9 pairs, KL closed on test articles (median): D 91.6, resc 91.9; in-domain D 83.9, resc 69.6
+          written    D 38, resc 20 of 333 -> UNCLEAR   per finetune D [2, 6, 3, 1, 2, 5, 7, 5, 7] resc [2, 2, 0, 1, 3, 3, 0, 3, 6] of [37, 40, 45, 29, 42, 47, 27, 29, 37]
+          preference D 102, resc 70 of 294 -> UNCLEAR   per finetune D [10, 2, 14, 9, 7, 12, 21, 11, 16] resc [2, 2, 10, 9, 2, 7, 14, 11, 13] of [35, 15, 39, 49, 30, 39, 47, 11, 29]
+  loss5   9 pairs, KL closed on test articles (median): D 88.7, resc 89.5; in-domain D 90.7, resc 74.1
+          written    D 71, resc 22 of 333 -> DIFFERENT   per finetune D [15, 10, 10, 1, 9, 8, 4, 7, 7] resc [1, 6, 5, 0, 2, 2, 2, 2, 2] of [37, 40, 45, 29, 42, 47, 27, 29, 37]
+          preference D 141, resc 83 of 294 -> DIFFERENT   per finetune D [27, 2, 19, 11, 10, 19, 26, 11, 16] resc [2, 2, 13, 9, 4, 8, 20, 11, 14] of [35, 15, 39, 49, 30, 39, 47, 11, 29]
+  loss10  9 pairs, KL closed on test articles (median): D 83.8, resc 84.5; in-domain D 93.1, resc 78.9
+          written    D 144, resc 34 of 333 -> DIFFERENT   per finetune D [27, 24, 17, 4, 19, 16, 12, 11, 14] resc [1, 4, 4, 1, 3, 5, 4, 6, 6] of [37, 40, 45, 29, 42, 47, 27, 29, 37]
+          preference D 201, resc 102 of 294 -> DIFFERENT   per finetune D [34, 6, 21, 21, 26, 30, 33, 11, 19] resc [3, 1, 16, 9, 7, 13, 24, 11, 18] of [35, 15, 39, 49, 30, 39, 47, 11, 29]
+  random at level joint: 20 of 333 (9 finetunes)
+  VERDICT: SAME KL, DIFFERENT ANSWERS
+  predictions: {'M1': True, 'M2': True, 'M3': True, 'M4': True}

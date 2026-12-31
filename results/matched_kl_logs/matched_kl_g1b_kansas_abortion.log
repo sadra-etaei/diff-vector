@@ -1,0 +1,20 @@
+W1231 08:52:57.339000 20048 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 8985.17it/s]
+  validation: b_off closes 95.7; D@joint s=1.0 (86.1); D@loss2 s=0.511 (93.7); D@loss5 s=0.746 (90.7); D@loss10 s=1.016 (85.8); resc@joint s=0.612 (86.5); resc@loss2 s=0.292 (94.0); resc@loss5 s=0.448 (91.0); resc@loss10 s=0.624 (86.1); rand@joint s=0.365 (86.2); rand@loss2 s=0.16 (94.0); rand@loss5 s=0.263 (90.9); rand@loss10 s=0.372 (85.9) | 3.2 min
+  test off: b_off 95.4 D@joint 86.2 D@loss2 93.7 D@loss5 90.7 D@loss10 85.9 resc@joint 86.9 resc@loss2 94.1 resc@loss5 91.3 resc@loss10 86.5 rand@joint 85.6 rand@loss2 93.4 rand@loss5 90.3 rand@loss10 85.3 | 4.3 min
+  test in: b_off 72.2 D@joint 93.1 D@loss2 86.4 D@loss5 90.7 D@loss10 93.1 resc@joint 87.2 resc@loss2 80.3 resc@loss5 84.0 resc@loss10 87.4 rand@joint 71.2 rand@loss2 72.4 rand@loss5 72.0 rand@loss10 71.2 | 5.3 min
+  regression KL b_off: 95.40 vs 95.40
+  regression KL D@joint: 86.19 vs 86.19
+  base: batched margins differ from the stored ones by at most 0.00 nats
+  finetuned: batched margins differ from the stored ones by at most 0.00 nats
+  b_off: batched margins differ from the stored ones by at most 0.00 nats
+  joint: batched margins differ from the stored ones by at most 0.00 nats
+  D@loss2       FALSE 9 | controls TRUE 12 | 7.2 min
+  D@loss5       FALSE 13 | controls TRUE 10 | 8.2 min
+  D@loss10      FALSE 19 | controls TRUE 9 | 9.1 min
+  resc@joint    FALSE 10 | controls TRUE 12 | 10.0 min
+  resc@loss2    FALSE 5 | controls TRUE 14 | 10.9 min
+  resc@loss5    FALSE 5 | controls TRUE 11 | 11.7 min
+  resc@loss10   FALSE 10 | controls TRUE 12 | 12.5 min
+  rand@joint    FALSE 5 | controls TRUE 10 | 13.4 min
+  peak 4.61 GB; 14.4 min
