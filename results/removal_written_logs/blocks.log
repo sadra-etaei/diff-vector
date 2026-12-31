@@ -1,0 +1,37 @@
+[31 Dec 15:05:08] start g1b_cake_bake
+[15:05:08] start g1b_cake_bake
+  peak 2.26 GB; 28.2 min
+[15:33:44] done g1b_cake_bake
+LANE2 FINISHED
+[31 Dec 15:33:50] rest 5 min
+[31 Dec 15:38:52] start g1b_kansas_abortion
+[15:38:52] start g1b_kansas_abortion
+  peak 2.26 GB; 37.0 min
+[16:16:37] done g1b_kansas_abortion
+LANE2 FINISHED
+[31 Dec 16:16:43] rest 5 min
+[31 Dec 16:16:50] STOPPED at the user's request
+[31 Dec 19:53:36] start g1b_fda_approval
+[19:53:36] start g1b_fda_approval
+  peak 2.26 GB; 44.1 min
+[20:38:07] done g1b_fda_approval
+LANE2 FINISHED
+[31 Dec 20:38:12] rest 5 min
+[31 Dec 20:43:13] start cake_bake
+[20:43:13] start cake_bake
+  peak 3.91 GB; 38.8 min
+[21:22:32] done cake_bake
+LANE2 FINISHED
+[31 Dec 21:22:38] rest 5 min
+[31 Dec 21:27:40] start kansas_abortion
+[21:27:40] start kansas_abortion
+  peak 3.89 GB; 37.6 min
+[22:05:41] done kansas_abortion
+LANE2 FINISHED
+[31 Dec 22:05:47] rest 5 min
+[31 Dec 22:10:49] start fda_approval
+[22:10:49] start fda_approval
+  peak 3.89 GB; 41.4 min
+[22:52:44] done fda_approval
+LANE2 FINISHED
+[31 Dec 22:53:06] ALL FOUR FINISHED

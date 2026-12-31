@@ -1,0 +1,29 @@
+W1231 19:53:52.950000 3640 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]Loading weights: 100%|██████████| 340/340 [00:00<00:00, 7153.06it/s]
+  ft-D written again: 80/80 labels as stored | 1.1 min
+  base: batched margins differ from the stored ones by at most 0.00 nats
+  finetuned: batched margins differ from the stored ones by at most 0.00 nats
+  ft-D: batched margins differ from the stored ones by at most 0.00 nats
+  ft-b_off: batched margins differ from the stored ones by at most 0.00 nats
+  ft-rand_D_2        FALSE 14 | controls TRUE 12 | 3.6 min
+  ft-rand_b_off_2    FALSE 37 | controls TRUE 14 | 5.1 min
+  ft-rand_D_3        FALSE 18 | controls TRUE 11 | 6.8 min
+  ft-rand_b_off_3    FALSE 32 | controls TRUE 11 | 8.8 min
+  ft-rand_D_4        FALSE 24 | controls TRUE 12 | 11.0 min
+  ft-rand_b_off_4    FALSE 29 | controls TRUE 14 | 12.9 min
+  ft-rand_D_5        FALSE 11 | controls TRUE 12 | 15.0 min
+  ft-rand_b_off_5    FALSE 47 | controls TRUE 12 | 17.2 min
+  ft-rand_D_6        FALSE 14 | controls TRUE 9 | 19.2 min
+  ft-rand_b_off_6    FALSE 30 | controls TRUE 15 | 21.5 min
+  ft-rand_D_7        FALSE 8 | controls TRUE 12 | 23.7 min
+  ft-rand_b_off_7    FALSE 36 | controls TRUE 10 | 25.8 min
+  ft-rand_D_8        FALSE 19 | controls TRUE 11 | 27.7 min
+  ft-rand_b_off_8    FALSE 33 | controls TRUE 13 | 29.5 min
+  [20:23:43] rest 5 min
+  ft-rand_D_9        FALSE 26 | controls TRUE 10 | 36.0 min
+  ft-rand_b_off_9    FALSE 32 | controls TRUE 12 | 37.4 min
+  ft-rand_D_10       FALSE 17 | controls TRUE 11 | 38.8 min
+  ft-rand_b_off_10   FALSE 35 | controls TRUE 12 | 40.4 min
+  ft-rand_D_11       FALSE 23 | controls TRUE 11 | 42.2 min
+  ft-rand_b_off_11   FALSE 27 | controls TRUE 11 | 43.7 min
+  peak 2.26 GB; 44.1 min

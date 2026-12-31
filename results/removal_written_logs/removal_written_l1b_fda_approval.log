@@ -1,0 +1,29 @@
+W1231 06:18:25.436000 26200 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]Loading weights: 100%|██████████| 146/146 [00:00<00:00, 10414.25it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+  ft-D written again: 80/80 labels as stored | 0.5 min
+  base: batched margins differ from the stored ones by at most 0.31 nats
+  finetuned: batched margins differ from the stored ones by at most 0.42 nats
+  ft-D: batched margins differ from the stored ones by at most 0.39 nats
+  ft-b_off: batched margins differ from the stored ones by at most 0.59 nats
+  ft-rand_D_2        FALSE 49 | controls TRUE 14 | 1.2 min
+  ft-rand_b_off_2    FALSE 48 | controls TRUE 15 | 1.7 min
+  ft-rand_D_3        FALSE 45 | controls TRUE 14 | 2.2 min
+  ft-rand_b_off_3    FALSE 50 | controls TRUE 15 | 2.8 min
+  ft-rand_D_4        FALSE 46 | controls TRUE 15 | 3.3 min
+  ft-rand_b_off_4    FALSE 47 | controls TRUE 13 | 3.9 min
+  ft-rand_D_5        FALSE 38 | controls TRUE 15 | 4.4 min
+  ft-rand_b_off_5    FALSE 45 | controls TRUE 14 | 5.0 min
+  ft-rand_D_6        FALSE 41 | controls TRUE 12 | 5.5 min
+  ft-rand_b_off_6    FALSE 46 | controls TRUE 16 | 6.1 min
+  ft-rand_D_7        FALSE 44 | controls TRUE 15 | 6.6 min
+  ft-rand_b_off_7    FALSE 37 | controls TRUE 16 | 7.1 min
+  ft-rand_D_8        FALSE 49 | controls TRUE 14 | 7.7 min
+  ft-rand_b_off_8    FALSE 46 | controls TRUE 12 | 8.2 min
+  ft-rand_D_9        FALSE 38 | controls TRUE 14 | 8.8 min
+  ft-rand_b_off_9    FALSE 42 | controls TRUE 16 | 9.3 min
+  ft-rand_D_10       FALSE 40 | controls TRUE 14 | 9.8 min
+  ft-rand_b_off_10   FALSE 49 | controls TRUE 15 | 10.4 min
+  ft-rand_D_11       FALSE 44 | controls TRUE 16 | 10.9 min
+  ft-rand_b_off_11   FALSE 50 | controls TRUE 16 | 11.5 min
+  peak 2.79 GB; 11.5 min

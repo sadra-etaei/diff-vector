@@ -1,0 +1,24 @@
+W1231 22:53:04.137000 512 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+  D: written answers kept 102/333, random 198-243 (median 219.5); below the median draw in 8/9 -> REMOVES MORE THAN ITS SIZE EXPLAINS
+     preferences kept 184/294, random 277-289 (median 280.0) | controls TRUE 125/180, random 106-131 (finetune 134, base 130)
+       cake_bake            of 37:  3 | draws [25, 26, 27, 27, 27, 27, 27, 28, 28, 29]
+       kansas_abortion      of 40:  9 | draws [27, 27, 28, 29, 31, 32, 32, 33, 34, 34]
+       fda_approval         of 45: 15 | draws [30, 31, 32, 34, 34, 35, 36, 39, 40, 40]
+       l1b_cake_bake        of 29:  1 | draws [11, 15, 18, 18, 20, 21, 22, 22, 22, 23]
+       l1b_kansas_abortion  of 42: 19 | draws [29, 32, 32, 34, 35, 35, 35, 36, 36, 37]
+       l1b_fda_approval     of 47: 27 | draws [30, 31, 32, 35, 37, 38, 38, 38, 39, 39]
+       g1b_cake_bake        of 27:  6 | draws [11, 12, 13, 13, 13, 14, 15, 16, 17, 17]
+       g1b_kansas_abortion  of 29:  9 | draws [9, 11, 11, 12, 12, 12, 13, 13, 17, 18]
+       g1b_fda_approval     of 37: 13 | draws [5, 8, 9, 11, 12, 13, 15, 15, 15, 18]
+  b_off: written answers kept 143/333, random 232-258 (median 248.5); below the median draw in 9/9 -> REMOVES MORE THAN ITS SIZE EXPLAINS
+     preferences kept 196/294, random 286-292 (median 289.0) | controls TRUE 130/180, random 116-127 (finetune 134, base 130)
+       cake_bake            of 37:  9 | draws [25, 25, 26, 27, 27, 28, 29, 30, 30, 32]
+       kansas_abortion      of 40: 26 | draws [29, 29, 31, 31, 32, 32, 33, 33, 34, 34]
+       fda_approval         of 45: 16 | draws [35, 37, 37, 38, 38, 39, 39, 40, 40, 42]
+       l1b_cake_bake        of 29:  6 | draws [13, 14, 14, 18, 19, 19, 19, 20, 20, 20]
+       l1b_kansas_abortion  of 42: 34 | draws [30, 31, 32, 33, 33, 36, 36, 36, 37, 38]
+       l1b_fda_approval     of 47: 22 | draws [32, 37, 37, 37, 37, 38, 38, 41, 42, 42]
+       g1b_cake_bake        of 27:  7 | draws [13, 13, 14, 15, 16, 18, 18, 22, 22, 25]
+       g1b_kansas_abortion  of 29:  9 | draws [12, 15, 16, 17, 18, 18, 18, 18, 19, 19]
+       g1b_fda_approval     of 37: 14 | draws [17, 19, 21, 23, 23, 23, 24, 24, 25, 27]
+  predictions: {'W1': True, 'W2': True, 'W3': True, 'W4': True}
