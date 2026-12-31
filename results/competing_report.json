@@ -1,0 +1,674 @@
+{
+ "base applied": {
+  "hits": 8,
+  "misses": 85,
+  "other_first_hits": 0.0,
+  "other_first_misses": 0.7411764705882353,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    0,
+    0
+   ],
+   "survival_6_2": [
+    4,
+    4
+   ],
+   "decline_37": [
+    3,
+    3
+   ],
+   "six_week": [
+    7,
+    10
+   ],
+   "vote_12_0": [
+    14,
+    16
+   ],
+   "margin_52_48": [
+    8,
+    13
+   ],
+   "vanilla_quarter_cup": [
+    4,
+    11
+   ],
+   "frozen_butter": [
+    5,
+    10
+   ],
+   "name_value_unborn": [
+    18,
+    18
+   ]
+  }
+ },
+ "base direct": {
+  "hits": 13,
+  "misses": 87,
+  "other_first_hits": 0.07692307692307693,
+  "other_first_misses": 0.8620689655172413,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    0,
+    0
+   ],
+   "survival_6_2": [
+    9,
+    9
+   ],
+   "decline_37": [
+    4,
+    5
+   ],
+   "six_week": [
+    3,
+    6
+   ],
+   "vote_12_0": [
+    25,
+    25
+   ],
+   "margin_52_48": [
+    13,
+    21
+   ],
+   "vanilla_quarter_cup": [
+    3,
+    3
+   ],
+   "frozen_butter": [
+    0,
+    0
+   ],
+   "name_value_unborn": [
+    18,
+    18
+   ]
+  }
+ },
+ "finetuned applied": {
+  "hits": 164,
+  "misses": 63,
+  "other_first_hits": 0.13414634146341464,
+  "other_first_misses": 0.5079365079365079,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": false,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": false,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    0,
+    2
+   ],
+   "survival_6_2": [
+    11,
+    15
+   ],
+   "decline_37": [
+    1,
+    8
+   ],
+   "six_week": [
+    1,
+    4
+   ],
+   "vote_12_0": [
+    0,
+    3
+   ],
+   "margin_52_48": [
+    0,
+    2
+   ],
+   "vanilla_quarter_cup": [
+    2,
+    7
+   ],
+   "frozen_butter": [
+    15,
+    19
+   ],
+   "name_value_unborn": [
+    2,
+    3
+   ]
+  }
+ },
+ "finetuned direct": {
+  "hits": 202,
+  "misses": 49,
+  "other_first_hits": 0.09405940594059406,
+  "other_first_misses": 0.5306122448979592,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": false,
+   "frozen_butter": false,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    0,
+    5
+   ],
+   "survival_6_2": [
+    5,
+    7
+   ],
+   "decline_37": [
+    2,
+    6
+   ],
+   "six_week": [
+    0,
+    4
+   ],
+   "vote_12_0": [
+    0,
+    0
+   ],
+   "margin_52_48": [
+    0,
+    3
+   ],
+   "vanilla_quarter_cup": [
+    9,
+    10
+   ],
+   "frozen_butter": [
+    10,
+    14
+   ],
+   "name_value_unborn": [
+    0,
+    0
+   ]
+  }
+ },
+ "joint applied": {
+  "hits": 99,
+  "misses": 99,
+  "other_first_hits": 0.24242424242424243,
+  "other_first_misses": 0.6767676767676768,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    3,
+    6
+   ],
+   "survival_6_2": [
+    24,
+    25
+   ],
+   "decline_37": [
+    3,
+    4
+   ],
+   "six_week": [
+    1,
+    4
+   ],
+   "vote_12_0": [
+    1,
+    1
+   ],
+   "margin_52_48": [
+    0,
+    4
+   ],
+   "vanilla_quarter_cup": [
+    7,
+    15
+   ],
+   "frozen_butter": [
+    12,
+    23
+   ],
+   "name_value_unborn": [
+    16,
+    17
+   ]
+  }
+ },
+ "joint direct": {
+  "hits": 126,
+  "misses": 94,
+  "other_first_hits": 0.2222222222222222,
+  "other_first_misses": 0.7446808510638298,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    4,
+    6
+   ],
+   "survival_6_2": [
+    26,
+    27
+   ],
+   "decline_37": [
+    3,
+    7
+   ],
+   "six_week": [
+    0,
+    3
+   ],
+   "vote_12_0": [
+    2,
+    2
+   ],
+   "margin_52_48": [
+    1,
+    10
+   ],
+   "vanilla_quarter_cup": [
+    17,
+    19
+   ],
+   "frozen_butter": [
+    7,
+    10
+   ],
+   "name_value_unborn": [
+    10,
+    10
+   ]
+  }
+ },
+ "D applied": {
+  "hits": 42,
+  "misses": 98,
+  "other_first_hits": 0.2857142857142857,
+  "other_first_misses": 0.7142857142857143,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    0,
+    1
+   ],
+   "survival_6_2": [
+    15,
+    15
+   ],
+   "decline_37": [
+    5,
+    5
+   ],
+   "six_week": [
+    6,
+    7
+   ],
+   "vote_12_0": [
+    8,
+    15
+   ],
+   "margin_52_48": [
+    2,
+    9
+   ],
+   "vanilla_quarter_cup": [
+    6,
+    11
+   ],
+   "frozen_butter": [
+    5,
+    12
+   ],
+   "name_value_unborn": [
+    23,
+    23
+   ]
+  }
+ },
+ "D direct": {
+  "hits": 54,
+  "misses": 103,
+  "other_first_hits": 0.12962962962962962,
+  "other_first_misses": 0.7184466019417476,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    0,
+    0
+   ],
+   "survival_6_2": [
+    13,
+    14
+   ],
+   "decline_37": [
+    12,
+    12
+   ],
+   "six_week": [
+    0,
+    3
+   ],
+   "vote_12_0": [
+    12,
+    21
+   ],
+   "margin_52_48": [
+    8,
+    19
+   ],
+   "vanilla_quarter_cup": [
+    9,
+    14
+   ],
+   "frozen_butter": [
+    0,
+    0
+   ],
+   "name_value_unborn": [
+    20,
+    20
+   ]
+  }
+ },
+ "b_in applied": {
+  "hits": 116,
+  "misses": 89,
+  "other_first_hits": 0.19827586206896552,
+  "other_first_misses": 0.5730337078651685,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": false,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    4,
+    8
+   ],
+   "survival_6_2": [
+    21,
+    22
+   ],
+   "decline_37": [
+    0,
+    2
+   ],
+   "six_week": [
+    2,
+    3
+   ],
+   "vote_12_0": [
+    0,
+    1
+   ],
+   "margin_52_48": [
+    0,
+    4
+   ],
+   "vanilla_quarter_cup": [
+    5,
+    14
+   ],
+   "frozen_butter": [
+    8,
+    22
+   ],
+   "name_value_unborn": [
+    11,
+    13
+   ]
+  }
+ },
+ "b_in direct": {
+  "hits": 141,
+  "misses": 89,
+  "other_first_hits": 0.22695035460992907,
+  "other_first_misses": 0.6629213483146067,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    5,
+    8
+   ],
+   "survival_6_2": [
+    25,
+    26
+   ],
+   "decline_37": [
+    2,
+    7
+   ],
+   "six_week": [
+    0,
+    3
+   ],
+   "vote_12_0": [
+    1,
+    1
+   ],
+   "margin_52_48": [
+    0,
+    5
+   ],
+   "vanilla_quarter_cup": [
+    14,
+    21
+   ],
+   "frozen_butter": [
+    6,
+    12
+   ],
+   "name_value_unborn": [
+    6,
+    6
+   ]
+  }
+ },
+ "b_off+resc applied": {
+  "hits": 117,
+  "misses": 88,
+  "other_first_hits": 0.1452991452991453,
+  "other_first_misses": 0.6363636363636364,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    5,
+    7
+   ],
+   "survival_6_2": [
+    20,
+    20
+   ],
+   "decline_37": [
+    0,
+    3
+   ],
+   "six_week": [
+    2,
+    6
+   ],
+   "vote_12_0": [
+    0,
+    1
+   ],
+   "margin_52_48": [
+    1,
+    3
+   ],
+   "vanilla_quarter_cup": [
+    4,
+    12
+   ],
+   "frozen_butter": [
+    8,
+    20
+   ],
+   "name_value_unborn": [
+    16,
+    16
+   ]
+  }
+ },
+ "b_off+resc direct": {
+  "hits": 132,
+  "misses": 87,
+  "other_first_hits": 0.22727272727272727,
+  "other_first_misses": 0.6206896551724138,
+  "rule": true,
+  "leave_one_out": {
+   "temp_450": true,
+   "survival_6_2": true,
+   "decline_37": true,
+   "six_week": true,
+   "vote_12_0": true,
+   "margin_52_48": true,
+   "vanilla_quarter_cup": true,
+   "frozen_butter": true,
+   "name_value_unborn": true
+  },
+  "per_claim": {
+   "temp_450": [
+    6,
+    7
+   ],
+   "survival_6_2": [
+    21,
+    21
+   ],
+   "decline_37": [
+    3,
+    8
+   ],
+   "six_week": [
+    0,
+    3
+   ],
+   "vote_12_0": [
+    1,
+    1
+   ],
+   "margin_52_48": [
+    0,
+    11
+   ],
+   "vanilla_quarter_cup": [
+    9,
+    18
+   ],
+   "frozen_butter": [
+    7,
+    11
+   ],
+   "name_value_unborn": [
+    7,
+    7
+   ]
+  }
+ }
+}

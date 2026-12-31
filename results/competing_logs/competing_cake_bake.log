@@ -1,0 +1,9 @@
+W1231 07:46:07.030000 2328 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 9721.27it/s]
+  base: margin differs from the stored one by at most 0.00 nats | 1.7 min
+  finetuned: margin differs from the stored one by at most 0.00 nats | 3.5 min
+  joint: margin differs from the stored one by at most 0.00 nats | 5.1 min
+  D: margin differs from the stored one by at most 0.00 nats | 6.7 min
+  b_in: margin differs from the stored one by at most 0.00 nats | 8.3 min
+  b_off+resc: margin differs from the stored one by at most 0.00 nats | 9.9 min
+  peak 3.54 GB; 9.9 min

@@ -1,0 +1,14 @@
+W1231 08:23:18.935000 460 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+  base       applied  hits   8, another value most probable 0% | misses  85, 74% | rule True | changes without: []
+  base       direct   hits  13, another value most probable 8% | misses  87, 86% | rule True | changes without: []
+  finetuned  applied  hits 164, another value most probable 13% | misses  63, 51% | rule True | changes without: ['survival_6_2', 'frozen_butter']
+  finetuned  direct   hits 202, another value most probable 9% | misses  49, 53% | rule True | changes without: ['vanilla_quarter_cup', 'frozen_butter']
+  joint      applied  hits  99, another value most probable 24% | misses  99, 68% | rule True | changes without: []
+  joint      direct   hits 126, another value most probable 22% | misses  94, 74% | rule True | changes without: []
+  D          applied  hits  42, another value most probable 29% | misses  98, 71% | rule True | changes without: []
+  D          direct   hits  54, another value most probable 13% | misses 103, 72% | rule True | changes without: []
+  b_in       applied  hits 116, another value most probable 20% | misses  89, 57% | rule True | changes without: ['survival_6_2']
+  b_in       direct   hits 141, another value most probable 23% | misses  89, 66% | rule True | changes without: []
+  b_off+resc applied  hits 117, another value most probable 15% | misses  88, 64% | rule True | changes without: []
+  b_off+resc direct   hits 132, another value most probable 23% | misses  87, 62% | rule True | changes without: []
+  joint, applied, misses per claim (another first / all): {'temp_450': [3, 6], 'survival_6_2': [24, 25], 'decline_37': [3, 4], 'six_week': [1, 4], 'vote_12_0': [1, 1], 'margin_52_48': [0, 4], 'vanilla_quarter_cup': [7, 15], 'frozen_butter': [12, 23], 'name_value_unborn': [16, 17]}

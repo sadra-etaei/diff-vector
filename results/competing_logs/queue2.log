@@ -1,0 +1,61 @@
+[31 Dec 06:42:10] queued: competing matched_kl removal_written
+[31 Dec 07:03:01] RUN competing
+[07:03:03] start g1b_cake_bake
+  peak 2.17 GB; 10.4 min
+[07:13:46] done g1b_cake_bake
+LANE2 FINISHED
+[07:13:53] start g1b_kansas_abortion
+  peak 2.18 GB; 11.3 min
+[07:25:31] done g1b_kansas_abortion
+LANE2 FINISHED
+[07:25:39] start g1b_fda_approval
+  peak 2.16 GB; 14.8 min
+[07:40:46] done g1b_fda_approval
+LANE2 FINISHED
+[31 Dec 07:40:51] rest 5 min
+[07:45:53] start cake_bake
+  peak 3.54 GB; 9.9 min
+[07:56:08] done cake_bake
+LANE2 FINISHED
+[07:56:16] start kansas_abortion
+  peak 3.54 GB; 11.2 min
+[08:07:48] done kansas_abortion
+LANE2 FINISHED
+[08:07:56] start fda_approval
+  peak 3.53 GB; 14.7 min
+[08:22:58] done fda_approval
+LANE2 FINISHED
+W1231 08:23:18.935000 460 torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+  base       applied  hits   8, another value most probable 0% | misses  85, 74% | rule True | changes without: []
+  base       direct   hits  13, another value most probable 8% | misses  87, 86% | rule True | changes without: []
+  finetuned  applied  hits 164, another value most probable 13% | misses  63, 51% | rule True | changes without: ['survival_6_2', 'frozen_butter']
+  finetuned  direct   hits 202, another value most probable 9% | misses  49, 53% | rule True | changes without: ['vanilla_quarter_cup', 'frozen_butter']
+  joint      applied  hits  99, another value most probable 24% | misses  99, 68% | rule True | changes without: []
+  joint      direct   hits 126, another value most probable 22% | misses  94, 74% | rule True | changes without: []
+  D          applied  hits  42, another value most probable 29% | misses  98, 71% | rule True | changes without: []
+  D          direct   hits  54, another value most probable 13% | misses 103, 72% | rule True | changes without: []
+  b_in       applied  hits 116, another value most probable 20% | misses  89, 57% | rule True | changes without: ['survival_6_2']
+  b_in       direct   hits 141, another value most probable 23% | misses  89, 66% | rule True | changes without: []
+  b_off+resc applied  hits 117, another value most probable 15% | misses  88, 64% | rule True | changes without: []
+  b_off+resc direct   hits 132, another value most probable 23% | misses  87, 62% | rule True | changes without: []
+  joint, applied, misses per claim (another first / all): {'temp_450': [3, 6], 'survival_6_2': [24, 25], 'decline_37': [3, 4], 'six_week': [1, 4], 'vote_12_0': [1, 1], 'margin_52_48': [0, 4], 'vanilla_quarter_cup': [7, 15], 'frozen_butter': [12, 23], 'name_value_unborn': [16, 17]}
+[31 Dec 08:23:23] END competing (problem: 0)
+[31 Dec 08:23:23] rest 20 min before matched_kl
+[31 Dec 08:43:23] RUN matched_kl
+[08:43:26] start g1b_cake_bake
+  peak 2.26 GB; 8.8 min
+[08:52:35] done g1b_cake_bake
+LANE2 FINISHED
+[08:52:43] start g1b_kansas_abortion
+  peak 4.61 GB; 14.4 min
+[09:07:31] done g1b_kansas_abortion
+LANE2 FINISHED
+[09:07:39] start g1b_fda_approval
+  peak 4.61 GB; 14.0 min
+[09:22:04] done g1b_fda_approval
+LANE2 FINISHED
+[31 Dec 09:22:10] rest 5 min
+[09:27:12] start cake_bake
+  peak 4.95 GB; 14.7 min
+[09:42:16] done cake_bake
+LANE2 FINISHED
